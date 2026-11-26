@@ -211,6 +211,7 @@
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Types.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.pas"/>
         <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.pas"/>
+        <DCCReference Include="..\..\Sources\Button\Soft4You.FMX.Controls.Button.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.ItemBase.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.Breakpoints.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.pas"/>
