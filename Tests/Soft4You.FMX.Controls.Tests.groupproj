@@ -18,6 +18,9 @@
         <Projects Include="Button\S4YButtonTests.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Expander\S4YExpanderTests.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -71,14 +74,23 @@
     <Target Name="S4YButtonTests:Make">
         <MSBuild Projects="Button\S4YButtonTests.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YExpanderTests">
+        <MSBuild Projects="Expander\S4YExpanderTests.dproj"/>
+    </Target>
+    <Target Name="S4YExpanderTests:Clean">
+        <MSBuild Projects="Expander\S4YExpanderTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YExpanderTests:Make">
+        <MSBuild Projects="Expander\S4YExpanderTests.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests"/>
+        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean"/>
+        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make"/>
+        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
