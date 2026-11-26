@@ -31,6 +31,7 @@ uses
   Soft4You.FMX.Controls.BlockScrollBox,
   Soft4You.FMX.Controls.Badge,
   Soft4You.FMX.Controls.Avatar,
+  Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
   Soft4You.FMX.Controls.Chip,
@@ -150,19 +151,19 @@ type
     TagsScrollBox: TVertScrollBox;
     TagsTitleLabel: TLabel;
     TagsLabel: TLabel;
-    TagsLayout: TFlowLayout;
+    TagsLayout: TS4YFlowLayout;
     UrgentTag: TS4YTag;
     DraftTag: TS4YTag;
     DeliveredTag: TS4YTag;
     ReviewTag: TS4YTag;
     FilterChipsLabel: TLabel;
-    FilterChipsLayout: TFlowLayout;
+    FilterChipsLayout: TS4YFlowLayout;
     OpenChip: TS4YChip;
     ProgressChip: TS4YChip;
     ClosedChip: TS4YChip;
     ChipsResultLabel: TLabel;
     RecipientChipsLabel: TLabel;
-    RecipientChipsLayout: TFlowLayout;
+    RecipientChipsLayout: TS4YFlowLayout;
     AnnaRecipientChip: TS4YChip;
     LucaRecipientChip: TS4YChip;
     SingleGroupLabel: TLabel;
@@ -231,7 +232,6 @@ type
     procedure CustomersGridFilter(Sender: TObject);
     procedure CustomersGridGetValue(Sender: TObject; const ACol, ARow: Integer; var Value: TValue);
     procedure CustomersGridSort(Sender: TObject);
-    procedure FlowLayoutResized(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormGesture(Sender: TObject; const EventInfo: TGestureEventInfo; var Handled: Boolean);
@@ -263,8 +263,6 @@ type
     procedure BuildCustomers;
     function CompareCustomers(const ALeft, ARight: TGalleryCustomer; const AColumn: TColumn): Integer;
     procedure CreateDots;
-    procedure FitFlowLayout(const ALayout: TFlowLayout);
-    procedure FitFlowLayouts;
     procedure RequestPhotoPermission;
     procedure ShowCustomers;
     procedure ShowPage(const AIndex: Integer);
@@ -493,40 +491,6 @@ end;
 procedure TMobileGalleryForm.CustomersGridSort(Sender: TObject);
 begin
   ShowCustomers;
-end;
-
-procedure TMobileGalleryForm.FitFlowLayout(const ALayout: TFlowLayout);
-var
-  LBottom: Single;
-  LChild: TControl;
-begin
-  // A flow layout wraps its controls on more lines but keeps the height it has: the height is brought to the bottom
-  // of the lowest control, so that what is below moves with it.
-  LBottom := 0;
-
-  for LChild in ALayout.Controls do
-  begin
-    if LChild.Visible then
-      LBottom := Max(LBottom, LChild.Position.Y + LChild.Height + LChild.Margins.Bottom);
-  end;
-
-  LBottom := LBottom + ALayout.Padding.Top + ALayout.Padding.Bottom;
-
-  if (LBottom > 0) and not SameValue(LBottom, ALayout.Height) then
-    ALayout.Height := LBottom;
-end;
-
-procedure TMobileGalleryForm.FitFlowLayouts;
-begin
-  FitFlowLayout(TagsLayout);
-  FitFlowLayout(FilterChipsLayout);
-  FitFlowLayout(RecipientChipsLayout);
-end;
-
-procedure TMobileGalleryForm.FlowLayoutResized(Sender: TObject);
-begin
-  // Fires after the controls are placed in the new width
-  FitFlowLayout(TFlowLayout(Sender));
 end;
 
 procedure TMobileGalleryForm.FormCreate(Sender: TObject);
@@ -813,17 +777,6 @@ begin
 
   if LTab = AvatarTab then
     RequestPhotoPermission;
-
-  // The tags and the chips take their width from the style, which is applied when the page is shown: the lines of the
-  // flow layouts are known only after that.
-  if LTab = TagsTab then
-  begin
-    TThread.ForceQueue(nil,
-      procedure
-      begin
-        FitFlowLayouts;
-      end);
-  end;
 end;
 
 procedure TMobileGalleryForm.VirtualKeyboardChanged(const Sender: TObject; const AMessage: TMessage);

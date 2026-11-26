@@ -12,7 +12,7 @@ Unit: `Soft4You.FMX.Controls.BlockScrollBox` (in `Sources\BlockScrollBox`).
 
 `TS4YBlockScrollBox` is part of the Soft4You FMX Control Suite. It is built into the runtime package `Soft4You.FMX.Controls.Suite`, and its registration into the design-time package `SuiteD`: see the README in the root of the repository. It appears in the Tool Palette page **Soft4You FMX Controls Suite**.
 
-Add the folder `Sources\BlockScrollBox` to the Delphi library path to compile your own projects with the unit. `TS4YFlexBox` uses the unit `Soft4You.FMX.Controls.BlockScrollBox.Abstracts`, so a project with the flexbox needs that folder too.
+Add the folder `Sources\BlockScrollBox` to the Delphi library path to compile your own projects with the unit. `TS4YFlexBox` uses the unit `Soft4You.FMX.Controls.BlockScrollBox.Abstracts`, so a project with the flexbox needs that folder too, and `Sources\Layouts` for the size limits of its items.
 
 ## Files
 
