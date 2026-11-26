@@ -55,6 +55,7 @@ contains
   Soft4You.FMX.Controls.Grid.Register in '..\..\Sources\Grid\Soft4You.FMX.Controls.Grid.Register.pas',
   Soft4You.FMX.Controls.Avatar.Register in '..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Register.pas',
   Soft4You.FMX.Controls.Tag.Register in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas',
-  Soft4You.FMX.Controls.Layouts.Register in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas';
+  Soft4You.FMX.Controls.Layouts.Register in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas',
+  Soft4You.FMX.Controls.ComboBox.Register in '..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas';
 
 end.

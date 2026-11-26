@@ -214,6 +214,7 @@
         <DCCReference Include="..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
+        <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas"/>
         <RcCompile Include="..\..\Graphics\HTMLEditor\HTMLEditorDesign.rc">
             <Form>HTMLEditorDesign.res</Form>
         </RcCompile>
@@ -252,6 +253,9 @@
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Layouts\LayoutsDesign.rc">
             <Form>LayoutsDesign.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Graphics\ComboBox\ComboBoxDesign.rc">
+            <Form>ComboBoxDesign.res</Form>
         </RcCompile>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
