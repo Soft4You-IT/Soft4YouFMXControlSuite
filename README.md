@@ -26,6 +26,7 @@ Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on W
 |  | `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit` | Short colored labels: the tag classifies; the chip is clicked, chosen alone or in a group, or closed by the user. Six kinds, three variants, an icon or a picture and a close button. The chip group makes chips from a list of texts to choose one, some or none; the chip edit is a text field where each entry becomes a chip, as the recipients of an email | [Docs\Tag](Docs/Tag/README.md)<br>[Screenshot](Docs/Screenshots/tag.png) |
 |  | `TS4YLayout`, `TS4YFlowLayout` | Layouts that take the size of their content. `TS4YLayout` is a `TLayout` with `AutoSize` and limits on its size; `TS4YFlowLayout` is a `TFlowLayout` whose height follows its lines of controls, so that what is below it moves when the controls wrap | [Docs\Layouts](Docs/Layouts/README.md) |
 |  | `TS4YComboBox` | A `TComboBox` that the user cannot change when it is read only or when its binding is not in edit mode: the mouse wheel, the drop down and the keys do nothing | [Docs\ComboBox](Docs/ComboBox/README.md) |
+|  | `TS4YButton` | A button that is both a `TButton` and a `TSpeedButton`: focus, `Default` and `Cancel`, toggle with groups of buttons that release each other, and it can be put inside a `TEdit` as one of its buttons | [Docs\Button](Docs/Button/README.md) |
 | **Indicators** | `TS4YBadge` | Badge like the notification counter of a smartphone icon: a number or a short text over another control | [Docs\Badge](Docs/Badge/README.md)<br>[Screenshot](Docs/Screenshots/badge.png) |
 |  | `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge` | Gauges that show a value in a range as a horizontal or vertical bar, or as a ring or an arc, that fills with the value, with a caption and the value written; the meters add a graduation along the bar or the arc, colored ranges, a target, a needle or a pointer; the look comes from a style, and the skin gauges are made only of the parts of their style, such as a dial and a needle or a thermometer drawn as images | [Docs\Gauges](Docs/Gauges/README.md)<br>[Screenshot](Docs/Screenshots/gauges.png) |
 |  | `TS4YStepProgressBar` | Progress indicator made of steps along a horizontal or vertical line, like the phases of an installation or the pages of a wizard; the look comes from a style | [Docs\StepProgressBar](Docs/StepProgressBar/README.md)<br>[Screenshot](Docs/Screenshots/stepprogressbar.png) |
@@ -48,6 +49,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Tag` | Units of the tag, the chip, the chip group and the chip edit (`TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`) and their types, with their styles and resource scripts |
 | `Sources\Layouts` | Units of the layouts (`TS4YLayout`, `TS4YFlowLayout`) and of the types shared by more controls (`TS4YSizeConstraints`), with the registration in the Tool Palette |
 | `Sources\ComboBox` | Unit of the combo box (`TS4YComboBox`), with the registration in the Tool Palette |
+| `Sources\Button` | Unit of the button (`TS4YButton`), with the registration in the Tool Palette |
 | `Sources\Expander` | Units of the Expander control (`TS4YExpander`), with its styles and resource scripts |
 | `Sources\ColorSelector` | Units of the ColorSelector control (`TS4YColorSelector`) and the types of its event |
 | `Sources\StepProgressBar` | Units of the StepProgressBar control (`TS4YStepProgressBar`) and its types, with its styles and resource scripts |
@@ -79,6 +81,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Docs\Tag` | Documentation of the tag, the chip, the chip group and the chip edit: [`README.md`](Docs/Tag/README.md) |
 | `Docs\Layouts` | Documentation of the layouts: [`README.md`](Docs/Layouts/README.md) |
 | `Docs\ComboBox` | Documentation of the combo box: [`README.md`](Docs/ComboBox/README.md) |
+| `Docs\Button` | Documentation of the button: [`README.md`](Docs/Button/README.md) |
 | `Docs\Expander` | Documentation of the Expander control: [`README.md`](Docs/Expander/README.md) |
 | `Docs\StepProgressBar` | Documentation of the StepProgressBar control: [`README.md`](Docs/StepProgressBar/README.md) |
 | `Docs\Gauges` | Documentation of the gauges: [`README.md`](Docs/Gauges/README.md) |
@@ -88,6 +91,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Tests\BlockScrollBox` | DUnitX tests of the block flow of `TS4YBlockScrollBox` |
 | `Tests\Layouts` | DUnitX tests of `TS4YLayout`, `TS4YFlowLayout` and `TS4YSizeConstraints` |
 | `Tests\ComboBox` | DUnitX tests of `TS4YComboBox` |
+| `Tests\Button` | DUnitX tests of `TS4YButton` |
 
 ---
 
@@ -112,7 +116,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 
@@ -170,7 +174,7 @@ The public API of every control is documented with DocXML comments (`/// <summar
 
 The suite is the work of Carlo Marona (Soft4You), who designs and directs it. Artificial intelligence was used for part of the controls, through [Claude](https://www.anthropic.com/claude) (Anthropic) and Claude Code:
 
-- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YGrid`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YLayout`, `TS4YFlowLayout` and `TS4YComboBox` were developed with the assistance of Claude from the start.
+- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YGrid`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YLayout`, `TS4YFlowLayout`, `TS4YComboBox` and `TS4YButton` were developed with the assistance of Claude from the start.
 - `TS4YBadge`, `TS4YExpander` and `TS4YColorSelector` were first written by Carlo Marona and later refined with the assistance of Claude, mainly `TS4YExpander`.
 
 ---
