@@ -63,6 +63,9 @@ type
     [Test] procedure Test_Cancel_ClicksOnEscape;
     [Test] procedure Test_NotDefault_DoesNotClickOnEnterFromTheDialog;
     [Test] procedure Test_EditControl_IsImplemented;
+    [Test] procedure Test_InsideAnEdit_ItIsMovedIntoTheButtonsOfTheEdit;
+    [Test] procedure Test_InsideAnEdit_ClickGivesTheFocusToTheEdit;
+    [Test] procedure Test_InsideAnEdit_WithFocusOfItsOwn_TakesTheFocus;
   end;
 
 implementation
@@ -357,6 +360,50 @@ begin
   FButton.Cancel := True;
   FButton.StaysPressed := True;
   Assert.IsFalse(FButton.Cancel);
+end;
+
+procedure TButtonTests.Test_InsideAnEdit_ClickGivesTheFocusToTheEdit;
+var
+  LEdit: TEdit;
+begin
+  LEdit := TEdit.Create(FForm);
+  LEdit.Parent := FForm;
+  FButton.Parent := LEdit;
+  FButton.CanFocus := False;
+  FButton.CanParentFocus := True;
+  Assert.IsFalse(LEdit.IsFocused);
+
+  ClickWithMouse(FButton);
+
+  Assert.IsTrue(LEdit.IsFocused);
+end;
+
+procedure TButtonTests.Test_InsideAnEdit_ItIsMovedIntoTheButtonsOfTheEdit;
+var
+  LEdit: TEdit;
+begin
+  LEdit := TEdit.Create(FForm);
+  LEdit.Parent := FForm;
+
+  FButton.Parent := LEdit;
+
+  Assert.IsTrue(FButton.Parent is TContentEdit);
+  Assert.AreSame(TObject(LEdit.ButtonsContent), TObject(FButton.Parent));
+  Assert.AreSame(TObject(LEdit), TObject(TContentEdit(FButton.Parent).Edit));
+end;
+
+procedure TButtonTests.Test_InsideAnEdit_WithFocusOfItsOwn_TakesTheFocus;
+var
+  LEdit: TEdit;
+begin
+  LEdit := TEdit.Create(FForm);
+  LEdit.Parent := FForm;
+  FButton.Parent := LEdit;
+  FButton.CanFocus := True;
+
+  ClickWithMouse(FButton);
+
+  Assert.IsFalse(LEdit.IsFocused);
 end;
 
 initialization

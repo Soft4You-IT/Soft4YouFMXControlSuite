@@ -59,4 +59,4 @@ The other properties are the ones of the `TButton`.
 
 ## Tests
 
-`Tests\Button` has DUnitX tests of the toggle, the group, `Default` and `Cancel`, the keys and `IEditControl`.
+`Tests\Button` has DUnitX tests of the toggle, the group, `Default` and `Cancel`, the keys, and the button inside a `TEdit`: it is moved into the buttons of the edit, and a click on it gives the focus to the edit.
