@@ -12,6 +12,9 @@
         <Projects Include="Layouts\S4YLayoutsTests.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="ComboBox\S4YComboBoxTests.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -47,14 +50,23 @@
     <Target Name="S4YLayoutsTests:Make">
         <MSBuild Projects="Layouts\S4YLayoutsTests.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YComboBoxTests">
+        <MSBuild Projects="ComboBox\S4YComboBoxTests.dproj"/>
+    </Target>
+    <Target Name="S4YComboBoxTests:Clean">
+        <MSBuild Projects="ComboBox\S4YComboBoxTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YComboBoxTests:Make">
+        <MSBuild Projects="ComboBox\S4YComboBoxTests.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests"/>
+        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean"/>
+        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make"/>
+        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
