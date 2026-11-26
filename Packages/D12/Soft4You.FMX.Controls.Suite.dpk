@@ -53,6 +53,7 @@ contains
   Soft4You.FMX.Controls.Types in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Types.pas',
   Soft4You.FMX.Controls.Layouts in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.pas',
   Soft4You.FMX.Controls.ComboBox in '..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.pas',
+  Soft4You.FMX.Controls.Button in '..\..\Sources\Button\Soft4You.FMX.Controls.Button.pas',
   Soft4You.FMX.Controls.FlexBox.ItemBase in '..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.ItemBase.pas',
   Soft4You.FMX.Controls.FlexBox.Breakpoints in '..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.Breakpoints.pas',
   Soft4You.FMX.Controls.FlexBox in '..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.pas',
