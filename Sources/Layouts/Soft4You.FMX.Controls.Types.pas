@@ -1,8 +1,8 @@
-unit Soft4You.FMX.Controls.FlexBox.SizeConstraints;
+unit Soft4You.FMX.Controls.Types;
 
 { *****************************************************************************
   Soft4You FMX Control Suite - FireMonkey (FMX) controls for Delphi
-  TS4YFlexBox - CSS FlexBox layout container
+  Types shared by more controls of the suite
   Copyright (c) 2026 Carlo Marona (Soft4You)
 
   This Source Code Form is subject to the terms of the Mozilla Public
@@ -11,8 +11,10 @@ unit Soft4You.FMX.Controls.FlexBox.SizeConstraints;
   ***************************************************************************** }
 
 {
-  Size limits of an item (CSS min-width, max-width, min-height, max-height),
-  grouped in a persistent property like Margins and Padding.
+  Types that serve more controls of the suite.
+
+  TS4YSizeConstraints: size limits of a control (minimum and maximum width and
+  height), grouped in a persistent property like Margins and Padding.
   0 = no limit.
 }
 
@@ -24,12 +26,12 @@ uses
 
 type
   /// <summary>
-  /// Size limits of a flexbox item: minimum and maximum width and height, like min-width, max-width, min-height and max-height in CSS.
+  /// Size limits of a control: minimum and maximum width and height, like min-width, max-width, min-height and max-height in CSS.
   /// </summary>
   /// <remarks>
   /// A limit of 0 means no limit.
   /// </remarks>
-  TS4YFlexSizeConstraints = class(TPersistent)
+  TS4YSizeConstraints = class(TPersistent)
   strict private
     FMaxHeight: Single;
     FMaxWidth: Single;
@@ -47,8 +49,14 @@ type
     procedure SetMinHeight(Value: Single);
     procedure SetMinWidth(Value: Single);
   public
-    /// <summary>Copies the limits from another TS4YFlexSizeConstraints; OnChange fires only if a value changes.</summary>
+    /// <summary>Copies the limits from another TS4YSizeConstraints; OnChange fires only if a value changes.</summary>
     procedure Assign(Source: TPersistent); override;
+
+    /// <summary>Brings a height within the limits: the maximum first, then the minimum, so that when the limits contradict each other the minimum wins, as in CSS.</summary>
+    function ConstrainHeight(const AHeight: Single): Single;
+
+    /// <summary>Brings a width within the limits: the maximum first, then the minimum, so that when the limits contradict each other the minimum wins, as in CSS.</summary>
+    function ConstrainWidth(const AWidth: Single): Single;
 
     /// <summary>True if no limit is set.</summary>
     function IsEmpty: Boolean;
@@ -56,27 +64,27 @@ type
     /// <summary>Fires when a limit changes.</summary>
     property OnChange: TNotifyEvent read FOnChange write FOnChange;
   published
-    /// <summary>Largest height of the item, in pixels. 0 means no limit.</summary>
+    /// <summary>Largest height of the control, in pixels. 0 means no limit.</summary>
     property MaxHeight: Single read FMaxHeight write SetMaxHeight stored IsMaxHeightStored;
-    /// <summary>Largest width of the item, in pixels. 0 means no limit.</summary>
+    /// <summary>Largest width of the control, in pixels. 0 means no limit.</summary>
     property MaxWidth: Single read FMaxWidth write SetMaxWidth stored IsMaxWidthStored;
-    /// <summary>Smallest height of the item, in pixels. 0 means no limit.</summary>
+    /// <summary>Smallest height of the control, in pixels. 0 means no limit.</summary>
     property MinHeight: Single read FMinHeight write SetMinHeight stored IsMinHeightStored;
-    /// <summary>Smallest width of the item, in pixels. 0 means no limit.</summary>
+    /// <summary>Smallest width of the control, in pixels. 0 means no limit.</summary>
     property MinWidth: Single read FMinWidth write SetMinWidth stored IsMinWidthStored;
   end;
 
 implementation
 
-{ TS4YFlexSizeConstraints }
+{ TS4YSizeConstraints }
 
-procedure TS4YFlexSizeConstraints.Assign(Source: TPersistent);
+procedure TS4YSizeConstraints.Assign(Source: TPersistent);
 var
-  LSource: TS4YFlexSizeConstraints;
+  LSource: TS4YSizeConstraints;
 begin
-  if Source is TS4YFlexSizeConstraints then
+  if Source is TS4YSizeConstraints then
   begin
-    LSource := TS4YFlexSizeConstraints(Source);
+    LSource := TS4YSizeConstraints(Source);
 
     if (FMaxHeight <> LSource.FMaxHeight) or (FMaxWidth <> LSource.FMaxWidth) or
       (FMinHeight <> LSource.FMinHeight) or (FMinWidth <> LSource.FMinWidth) then
@@ -94,7 +102,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexSizeConstraints.DoChange;
+procedure TS4YSizeConstraints.DoChange;
 begin
   if Assigned(FOnChange) then
   begin
@@ -102,32 +110,54 @@ begin
   end;
 end;
 
-function TS4YFlexSizeConstraints.IsEmpty: Boolean;
+function TS4YSizeConstraints.ConstrainHeight(const AHeight: Single): Single;
+begin
+  Result := AHeight;
+
+  if FMaxHeight > 0 then
+    Result := Min(Result, FMaxHeight);
+
+  if FMinHeight > 0 then
+    Result := Max(Result, FMinHeight);
+end;
+
+function TS4YSizeConstraints.ConstrainWidth(const AWidth: Single): Single;
+begin
+  Result := AWidth;
+
+  if FMaxWidth > 0 then
+    Result := Min(Result, FMaxWidth);
+
+  if FMinWidth > 0 then
+    Result := Max(Result, FMinWidth);
+end;
+
+function TS4YSizeConstraints.IsEmpty: Boolean;
 begin
   Result := (FMaxHeight = 0) and (FMaxWidth = 0) and (FMinHeight = 0) and (FMinWidth = 0);
 end;
 
-function TS4YFlexSizeConstraints.IsMaxHeightStored: Boolean;
+function TS4YSizeConstraints.IsMaxHeightStored: Boolean;
 begin
   Result := FMaxHeight <> 0;
 end;
 
-function TS4YFlexSizeConstraints.IsMaxWidthStored: Boolean;
+function TS4YSizeConstraints.IsMaxWidthStored: Boolean;
 begin
   Result := FMaxWidth <> 0;
 end;
 
-function TS4YFlexSizeConstraints.IsMinHeightStored: Boolean;
+function TS4YSizeConstraints.IsMinHeightStored: Boolean;
 begin
   Result := FMinHeight <> 0;
 end;
 
-function TS4YFlexSizeConstraints.IsMinWidthStored: Boolean;
+function TS4YSizeConstraints.IsMinWidthStored: Boolean;
 begin
   Result := FMinWidth <> 0;
 end;
 
-procedure TS4YFlexSizeConstraints.SetMaxHeight(Value: Single);
+procedure TS4YSizeConstraints.SetMaxHeight(Value: Single);
 begin
   Value := Max(0, Value);
 
@@ -138,7 +168,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexSizeConstraints.SetMaxWidth(Value: Single);
+procedure TS4YSizeConstraints.SetMaxWidth(Value: Single);
 begin
   Value := Max(0, Value);
 
@@ -149,7 +179,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexSizeConstraints.SetMinHeight(Value: Single);
+procedure TS4YSizeConstraints.SetMinHeight(Value: Single);
 begin
   Value := Max(0, Value);
 
@@ -160,7 +190,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexSizeConstraints.SetMinWidth(Value: Single);
+procedure TS4YSizeConstraints.SetMinWidth(Value: Single);
 begin
   Value := Max(0, Value);
 

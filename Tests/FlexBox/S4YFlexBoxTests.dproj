@@ -79,7 +79,7 @@
         <DCCReference Include="Soft4You.FMX.Controls.FlexBox.Engine.Tests.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.Breakpoints.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.ItemBase.pas"/>
-        <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.SizeConstraints.pas"/>
+        <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Types.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.Strings.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.Types.pas"/>
         <DCCReference Include="..\..\Sources\FlexBox\Soft4You.FMX.Controls.FlexBox.pas"/>

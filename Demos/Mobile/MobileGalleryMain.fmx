@@ -718,14 +718,13 @@ object MobileGalleryForm: TMobileGalleryForm
             Text = 'Tags: kinds and variants'
             TabOrder = 1
           end
-          object TagsLayout: TFlowLayout
+          object TagsLayout: TS4YFlowLayout
             Align = Top
             Margins.Top = 8
             Size.Width = 368
             Size.Height = 48
             Size.PlatformDefault = False
             TabOrder = 2
-            OnResized = FlowLayoutResized
             HorizontalGap = 8
             VerticalGap = 8
             object UrgentTag: TS4YTag
@@ -755,14 +754,13 @@ object MobileGalleryForm: TMobileGalleryForm
             Text = 'Chips: choose several'
             TabOrder = 3
           end
-          object FilterChipsLayout: TFlowLayout
+          object FilterChipsLayout: TS4YFlowLayout
             Align = Top
             Margins.Top = 8
             Size.Width = 368
             Size.Height = 48
             Size.PlatformDefault = False
             TabOrder = 4
-            OnResized = FlowLayoutResized
             HorizontalGap = 8
             VerticalGap = 8
             object OpenChip: TS4YChip
@@ -804,14 +802,13 @@ object MobileGalleryForm: TMobileGalleryForm
             Text = 'Chips that can be closed'
             TabOrder = 6
           end
-          object RecipientChipsLayout: TFlowLayout
+          object RecipientChipsLayout: TS4YFlowLayout
             Align = Top
             Margins.Top = 8
             Size.Width = 368
             Size.Height = 48
             Size.PlatformDefault = False
             TabOrder = 7
-            OnResized = FlowLayoutResized
             HorizontalGap = 8
             VerticalGap = 8
             object AnnaRecipientChip: TS4YChip
