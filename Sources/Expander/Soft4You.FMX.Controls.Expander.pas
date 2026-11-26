@@ -129,8 +129,11 @@ type
     FAnimated: Boolean;
     FAnimationDuration: Single;
     FGlyph: TGlyph;
+    FExpandedChangedPending: Boolean;
     FHeightAnimation: TFloatAnimation;
     FImageLink: TGlyphImageLink;
+    FIsReplacingAnimation: Boolean;
+    FOnExpandedChanged: TNotifyEvent;
     FShowIcon: Boolean;
     function GetImageIndex: TImageIndex;
     function GetImageList: TBaseImageList;
@@ -147,6 +150,7 @@ type
     procedure EnsureHeightAnimation;
     procedure AnimateToHeight(const AStartHeight, ATargetHeight: Single);
     procedure BadgeSettingsChangedHandler(Sender: TObject);
+    procedure DoExpandedChangedEvent;
     procedure HeightAnimationFinished(Sender: TObject);
     procedure StyleResourceFreed(AObject: TObject);
     procedure UpdateIcon;
@@ -160,7 +164,7 @@ type
     procedure ApplyStyle; override;
     /// <summary>Called when a badge setting changes: it applies the settings to the badge. A descendant can override it.</summary>
     procedure BadgeChanged; virtual;
-    /// <summary>Sets the height of the control after it expanded or collapsed, with the animation if Animated is True.</summary>
+    /// <summary>Sets the height of the control after it expanded or collapsed, with the animation if Animated is True, and then fires OnExpandedChanged.</summary>
     procedure DoExpandedChanged; override;
     /// <summary>Remembers the height before the change, from which the animation starts.</summary>
     procedure DoExpandedChanging; override;
@@ -202,6 +206,16 @@ type
     property Images: TCustomImageList read GetImages write SetImages;
     /// <summary>True shows the icon of the header, when Images and ImageIndex point to an image. The default is True.</summary>
     property ShowIcon: Boolean read FShowIcon write SetShowIcon default True;
+
+    /// <summary>
+    /// Fires after the control expanded or collapsed, when its height is the final one.
+    /// </summary>
+    /// <remarks>
+    /// Without the animation it fires at once. With Animated = True it fires when the animation ends, so that Height is the final height.
+    /// If the user changes the state again while the animation runs, the animation of the first change is replaced and the event fires once, when the last one ends.
+    /// It replaces the event of the TExpander, which fires before the height is set.
+    /// </remarks>
+    property OnExpandedChanged: TNotifyEvent read FOnExpandedChanged write FOnExpandedChanged;
   end;
 
 implementation
@@ -358,7 +372,17 @@ begin
     end
     else
       Height := EffectiveHeaderHeight;
+
+    DoExpandedChangedEvent;
   end;
+end;
+
+procedure TS4YExpander.DoExpandedChangedEvent;
+begin
+  FExpandedChangedPending := False;
+
+  if Assigned(FOnExpandedChanged) then
+    FOnExpandedChanged(Self);
 end;
 
 procedure TS4YExpander.DoExpandedChanging;
@@ -555,8 +579,15 @@ begin
   EnsureHeightAnimation;
 
   // An animation still running is stopped where it is (its end restores the state
-  // that is set up again below)
-  FHeightAnimation.StopAtCurrent;
+  // that is set up again below). It is replaced: the event waits for the new one.
+  FIsReplacingAnimation := True;
+  try
+    FHeightAnimation.StopAtCurrent;
+  finally
+    FIsReplacingAnimation := False;
+  end;
+
+  FExpandedChangedPending := True;
 
   // While the height changes the content has to stay visible and must not draw
   // outside the control: the base class hides or shows it at once
@@ -582,6 +613,9 @@ begin
 
   if FContent <> nil then
     FContent.Visible := IsExpanded;
+
+  if FExpandedChangedPending and not FIsReplacingAnimation then
+    DoExpandedChangedEvent;
 end;
 
 procedure TS4YExpander.HandleHeaderClick(Sender: TObject);

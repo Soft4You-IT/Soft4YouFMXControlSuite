@@ -38,6 +38,7 @@ The expander uses the style named by `StyleLookup` or, when it is empty or no st
 | `Images`, `ImageIndex` | none, -1 | Image list and image shown in the icon of the header |
 | `ShowIcon` | `True` | Shows or hides the icon |
 | `BadgeSettings` | see below | Badge of the header |
+| `OnExpandedChanged` | | Fires after the control expanded or collapsed, when `Height` is the final one: at once, or, with `Animated`, when the animation ends. A change made while an animation runs replaces it, and the event fires once, when the last animation ends. It replaces the event of `TExpander`, which fires before the height is set |
 
 The properties of `TExpander` (`IsExpanded`, `Text`, `Align`, `Margins`, ...) work as usual.
 
