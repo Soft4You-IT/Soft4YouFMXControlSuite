@@ -1,0 +1,38 @@
+object TLayout
+  StyleName = 'S4YToastStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 360.000000000000000000
+  Size.Height = 48.000000000000000000
+  Size.PlatformDefault = False
+  object TRectangle
+    StyleName = 'background'
+    Align = Client
+    HitTest = False
+    Size.Width = 360.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xFF322F35
+    Stroke.Kind = None
+    XRadius = 4.000000000000000000
+    YRadius = 4.000000000000000000
+  end
+  object TText
+    StyleName = 'message'
+    Align = Client
+    HitTest = False
+    Margins.Left = 16.000000000000000000
+    Margins.Top = 14.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 14.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 24.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Message'
+    TextSettings.Font.Size = 14.000000000000000000
+    TextSettings.FontColor = xFFF5EFF7
+    TextSettings.HorzAlign = Leading
+    TextSettings.Trimming = Character
+    TextSettings.WordWrap = True
+  end
+end

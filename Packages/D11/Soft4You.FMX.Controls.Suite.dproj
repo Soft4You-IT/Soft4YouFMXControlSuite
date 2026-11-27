@@ -260,6 +260,10 @@
         <DCCReference Include="..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Types.pas"/>
         <DCCReference Include="..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.pas"/>
         <DCCReference Include="..\..\Sources\Card\Soft4You.FMX.Controls.Card.pas"/>
+        <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Queue.pas"/>
+        <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Engine.pas"/>
+        <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -434,6 +438,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Card\Soft4You.FMX.Controls.Card.iOS.rc">
             <Form>Soft4You.FMX.Controls.Card.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Mac.rc">
+            <Form>Soft4You.FMX.Controls.Toast.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Win.rc">
+            <Form>Soft4You.FMX.Controls.Toast.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Android.rc">
+            <Form>Soft4You.FMX.Controls.Toast.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.iOS.rc">
+            <Form>Soft4You.FMX.Controls.Toast.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>
