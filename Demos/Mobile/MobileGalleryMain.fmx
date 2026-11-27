@@ -1669,7 +1669,108 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object ToastTab: TTabItem
+        IsSelected = False
+        Text = 'Toast'
+        object ToastScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object ToastTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YToast'
+          end
+          object ToastHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'A short message over the form, which goes away by itself. Tap it to close it.'
+          end
+          object ShowToastButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show a message'
+            OnClick = ShowToastButtonClick
+          end
+          object QueueToastButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show three messages'
+            OnClick = QueueToastButtonClick
+          end
+          object LongToastButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show a long message'
+            OnClick = LongToastButtonClick
+          end
+          object StickyToastButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show until tapped'
+            OnClick = StickyToastButtonClick
+          end
+          object NativeToastCheckBox: TCheckBox
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 24
+            Size.PlatformDefault = False
+            Text = 'Use the toast of Android (only text)'
+            OnChange = NativeToastCheckBoxChange
+          end
+          object CloseToastButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Close all'
+            OnClick = CloseToastButtonClick
+          end
+          object ToastResultLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'No toast has gone yet'
+          end
+        end
+      end
     end
+  end
+  object GalleryToast: TS4YToast
+    OnClose = GalleryToastClose
+    Left = 24
+    Top = 24
   end
   object StepsTimer: TTimer
     Enabled = False
