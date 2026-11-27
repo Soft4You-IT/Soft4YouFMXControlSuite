@@ -21,6 +21,9 @@
         <Projects Include="Expander\S4YExpanderTests.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Card\S4YCardTests.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -83,14 +86,23 @@
     <Target Name="S4YExpanderTests:Make">
         <MSBuild Projects="Expander\S4YExpanderTests.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YCardTests">
+        <MSBuild Projects="Card\S4YCardTests.dproj"/>
+    </Target>
+    <Target Name="S4YCardTests:Clean">
+        <MSBuild Projects="Card\S4YCardTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YCardTests:Make">
+        <MSBuild Projects="Card\S4YCardTests.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests"/>
+        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests;S4YCardTests"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean"/>
+        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean;S4YCardTests:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make"/>
+        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make;S4YCardTests:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
