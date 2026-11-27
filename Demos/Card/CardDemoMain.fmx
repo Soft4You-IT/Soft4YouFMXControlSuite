@@ -1,0 +1,438 @@
+object CardDemoForm: TCardDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YCard demo'
+  Position = ScreenCenter
+  ClientHeight = 700
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 700.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object DemoCard: TS4YCard
+      FooterControls = <
+        item
+          Control = CancelButton
+        end
+        item
+          Control = SaveButton
+        end>
+      HeaderStartControls = <
+        item
+          Control = DemoAvatar
+        end>
+      Position.X = 32.000000000000000000
+      Position.Y = 32.000000000000000000
+      ShowFooter = True
+      ShowMenuButton = True
+      Size.Width = 460.000000000000000000
+      Size.Height = 240.000000000000000000
+      Size.PlatformDefault = False
+      Subtitle = 'Placed today'
+      Title = 'Order 1042'
+      OnClick = DemoCardClick
+      OnMenuButtonClick = DemoCardMenuButtonClick
+      object DemoAvatar: TS4YAvatar
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Anna Verdi'
+      end
+      object CancelButton: TButton
+        Size.Width = 88.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Cancel'
+      end
+      object SaveButton: TButton
+        Size.Width = 88.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Save'
+      end
+      object ContentLabel: TLabel
+        Align = Client
+        Size.Width = 428.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = True
+        Text =
+          'The controls put on the card go to the content. The avatar and the buttons of the footer are in ' +
+          'the lists of their parts: the card places them. The three dots open a menu.'
+      end
+    end
+    object ClickResultLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 292.000000000000000000
+      Size.Width = 460.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Check Clickable, then click the card.'
+      TabOrder = 1
+    end
+    object ActionResultLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 316.000000000000000000
+      Size.Width = 240.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open the menu of the card.'
+      TabOrder = 2
+    end
+    object RestoreButton: TButton
+      Position.X = 284.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Restore the card'
+      TabOrder = 3
+      Visible = False
+      OnClick = RestoreButtonClick
+    end
+    object ElevationTitleLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 344.000000000000000000
+      Size.Width = 460.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Elevation 0, 2 and 3'
+      TabOrder = 4
+    end
+    object FlatCard: TS4YCard
+      Elevation = 0
+      Position.X = 32.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 136.000000000000000000
+      Size.Height = 72.000000000000000000
+      Size.PlatformDefault = False
+      Title = 'Flat'
+    end
+    object RaisedCard: TS4YCard
+      Elevation = 2
+      Position.X = 184.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 136.000000000000000000
+      Size.Height = 72.000000000000000000
+      Size.PlatformDefault = False
+      Title = 'Raised'
+    end
+    object HighCard: TS4YCard
+      Elevation = 3
+      Position.X = 336.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 136.000000000000000000
+      Size.Height = 72.000000000000000000
+      Size.PlatformDefault = False
+      Title = 'High'
+    end
+    object HintLabel: TLabel
+      Align = Bottom
+      Margins.Left = 32.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 32.000000000000000000
+      Position.Y = 588.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 96.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      Text =
+        'The header is shown when the card has a title, a subtitle or a control; the footer with ShowFooter. ' +
+        'The line under the header appears when the card has content. The shadow is drawn by the style: ' +
+        'Elevation goes from 0 to 3.'
+      TabOrder = 5
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 700.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object TitleLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Title'
+    end
+    object TitleEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Order 1042'
+      OnChangeTracking = TitleEditChangeTracking
+    end
+    object SubtitleLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 68.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Subtitle'
+    end
+    object SubtitleEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Placed today'
+      OnChangeTracking = SubtitleEditChangeTracking
+    end
+    object ElevationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Elevation'
+    end
+    object ElevationComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        '0 (flat)'
+        '1'
+        '2'
+        '3')
+      ItemIndex = 1
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = ElevationComboBoxChange
+    end
+    object ColorsLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Colors'
+    end
+    object ColorsComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Style'
+        'Cream'
+        'Sky')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 200.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      OnChange = ColorsComboBoxChange
+    end
+    object CornerRadiusLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 236.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'CornerRadius (-1: the one of the style)'
+    end
+    object CornerRadiusSpinBox: TSpinBox
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 256.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Cursor = crIBeam
+      Max = 32.000000000000000000
+      Min = -1.000000000000000000
+      Value = -1.000000000000000000
+      OnChange = CornerRadiusSpinBoxChange
+    end
+    object ControlSpacingLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 292.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'ControlSpacing'
+    end
+    object ControlSpacingSpinBox: TSpinBox
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Cursor = crIBeam
+      Max = 32.000000000000000000
+      Min = 0.000000000000000000
+      Value = 8.000000000000000000
+      OnChange = ControlSpacingSpinBoxChange
+    end
+    object ShowFooterCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 352.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      Text = 'ShowFooter'
+      OnChange = ShowFooterCheckBoxChange
+    end
+    object ClickableCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 380.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 13
+      Text = 'Clickable'
+      OnChange = ClickableCheckBoxChange
+    end
+    object ShowAvatarCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 408.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 14
+      Text = 'The avatar (HeaderStartControls)'
+      OnChange = ShowAvatarCheckBoxChange
+    end
+    object ShowMenuCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 436.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 15
+      Text = 'ShowMenuButton (the three dots)'
+      OnChange = ShowMenuCheckBoxChange
+    end
+    object AddButtonButton: TButton
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 468.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 16
+      Text = 'Add a button to the footer'
+      OnClick = AddButtonButtonClick
+    end
+    object RemoveButtonButton: TButton
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 504.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      Text = 'Remove the last one added'
+      OnClick = RemoveButtonButtonClick
+    end
+  end
+  object ActionsPopupMenu: TPopupMenu
+    Left = 64
+    Top = 600
+    object ShipMenuItem: TMenuItem
+      Text = 'Mark as shipped'
+      OnClick = ShipMenuItemClick
+    end
+    object DuplicateMenuItem: TMenuItem
+      Text = 'Duplicate'
+      OnClick = DuplicateMenuItemClick
+    end
+    object DeleteMenuItem: TMenuItem
+      Text = 'Delete'
+      OnClick = DeleteMenuItemClick
+    end
+  end
+end
