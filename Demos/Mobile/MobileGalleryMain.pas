@@ -32,6 +32,7 @@ uses
   Soft4You.FMX.Controls.Badge,
   Soft4You.FMX.Controls.Avatar,
   Soft4You.FMX.Controls.Card,
+  Soft4You.FMX.Controls.Toast,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -181,6 +182,18 @@ type
     AnimationBar: TS4YStepProgressBar;
     VerticalStepsLabel: TLabel;
     TrackingBar: TS4YStepProgressBar;
+    ToastTab: TTabItem;
+    ToastScrollBox: TVertScrollBox;
+    ToastTitleLabel: TLabel;
+    ToastHintLabel: TLabel;
+    ShowToastButton: TButton;
+    QueueToastButton: TButton;
+    LongToastButton: TButton;
+    StickyToastButton: TButton;
+    NativeToastCheckBox: TCheckBox;
+    CloseToastButton: TButton;
+    ToastResultLabel: TLabel;
+    GalleryToast: TS4YToast;
     StepsTimer: TTimer;
     TrackingTimer: TTimer;
     GaugesTab: TTabItem;
@@ -264,16 +277,23 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormGesture(Sender: TObject; const EventInfo: TGestureEventInfo; var Handled: Boolean);
+    procedure CloseToastButtonClick(Sender: TObject);
     procedure GalleryTabControlChange(Sender: TObject);
+    procedure GalleryToastClose(Sender: TObject; const AMessage: string);
     procedure GaugesTimerTimer(Sender: TObject);
     procedure HeaderLayoutMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Single);
     procedure HeaderLayoutMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Single);
     procedure ItalicButtonClick(Sender: TObject);
+    procedure LongToastButtonClick(Sender: TObject);
+    procedure NativeToastCheckBoxChange(Sender: TObject);
     procedure NumbersButtonClick(Sender: TObject);
+    procedure QueueToastButtonClick(Sender: TObject);
     procedure RecipientsChipEditChange(Sender: TObject; const Text: string; Index: Integer);
     procedure RecipientsChipEditValidate(Sender: TObject; const Text: string; var Accept: Boolean;
       var Kind: TS4YTagKind);
+    procedure ShowToastButtonClick(Sender: TObject);
     procedure StepsTimerTimer(Sender: TObject);
+    procedure StickyToastButtonClick(Sender: TObject);
     procedure TableButtonClick(Sender: TObject);
     procedure TrackingTimerTimer(Sender: TObject);
     procedure UnderlineButtonClick(Sender: TObject);
@@ -592,6 +612,44 @@ begin
         Handled := True;
       end;
   end;
+end;
+
+procedure TMobileGalleryForm.CloseToastButtonClick(Sender: TObject);
+begin
+  GalleryToast.CloseAll;
+end;
+
+procedure TMobileGalleryForm.GalleryToastClose(Sender: TObject; const AMessage: string);
+begin
+  ToastResultLabel.Text := 'Gone: ' + AMessage;
+end;
+
+procedure TMobileGalleryForm.LongToastButtonClick(Sender: TObject);
+begin
+  GalleryToast.Show('The export has finished: 1,248 rows were written to the file and 3 rows were skipped because ' +
+    'they had no customer.');
+end;
+
+procedure TMobileGalleryForm.NativeToastCheckBoxChange(Sender: TObject);
+begin
+  GalleryToast.UseNativeOnAndroid := NativeToastCheckBox.IsChecked;
+end;
+
+procedure TMobileGalleryForm.QueueToastButtonClick(Sender: TObject);
+begin
+  GalleryToast.Show('First message');
+  GalleryToast.Show('Second message');
+  GalleryToast.Show('Third message');
+end;
+
+procedure TMobileGalleryForm.ShowToastButtonClick(Sender: TObject);
+begin
+  GalleryToast.Show('Saved');
+end;
+
+procedure TMobileGalleryForm.StickyToastButtonClick(Sender: TObject);
+begin
+  GalleryToast.Show('This toast stays until it is tapped', 0);
 end;
 
 procedure TMobileGalleryForm.GalleryTabControlChange(Sender: TObject);

@@ -1,0 +1,310 @@
+object ToastDemoForm: TToastDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YToast demo'
+  Position = ScreenCenter
+  ClientHeight = 640
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object DemoToast: TS4YToast
+    Left = 24
+    Top = 24
+    OnClose = DemoToastClose
+  end
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ShowButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 15
+      Text = 'Show the message'
+      OnClick = ShowButtonClick
+    end
+    object QueueButton: TButton
+      Position.X = 224.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 16
+      Text = 'Show five messages'
+      OnClick = QueueButtonClick
+    end
+    object LongButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      Text = 'Show a long message'
+      OnClick = LongButtonClick
+    end
+    object StickyButton: TButton
+      Position.X = 224.000000000000000000
+      Position.Y = 76.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 18
+      Text = 'Show until tapped'
+      OnClick = StickyButtonClick
+    end
+    object NotifyButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 19
+      Text = 'Notify (class procedure)'
+      OnClick = NotifyButtonClick
+    end
+    object CloseAllButton: TButton
+      Position.X = 224.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 20
+      Text = 'Close all'
+      OnClick = CloseAllButtonClick
+    end
+    object ClosedLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 21
+      Text = 'No toast has gone yet'
+    end
+    object HintLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 208.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      TabOrder = 22
+      Text = 'The toasts are stacked from the edge of the position, up to the number of visible ones; the others wait. Click on a toast to close it; with the mouse over it the time does not run.'
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MessageLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Message'
+    end
+    object MessageEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Saved'
+    end
+    object PositionLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Position'
+    end
+    object PositionComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Auto'
+        'Top'
+        'Center'
+        'Bottom'
+        'Top right'
+        'Bottom right')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = PositionComboBoxChange
+    end
+    object DurationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Duration (ms, 0 = until tapped)'
+    end
+    object DurationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 5
+      Cursor = crIBeam
+      Max = 20000.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 500.000000000000000000
+      Value = 3000.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = DurationSpinBoxChange
+    end
+    object MaxVisibleLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Visible together (0 = auto)'
+    end
+    object MaxVisibleSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 7
+      Cursor = crIBeam
+      Max = 10.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 1.000000000000000000
+      Value = 0.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = MaxVisibleSpinBoxChange
+    end
+    object WidthLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Width (0 = auto)'
+    end
+    object WidthSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 9
+      Cursor = crIBeam
+      Max = 800.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 20.000000000000000000
+      Value = 0.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = WidthSpinBoxChange
+    end
+    object MarginLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Margin'
+    end
+    object MarginSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 11
+      Cursor = crIBeam
+      Max = 100.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 4.000000000000000000
+      Value = 16.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = MarginSpinBoxChange
+    end
+    object AnimationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      Text = 'Animation (ms)'
+    end
+    object AnimationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 13
+      Cursor = crIBeam
+      Max = 1000.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 50.000000000000000000
+      Value = 200.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = AnimationSpinBoxChange
+    end
+    object PauseCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 14
+      IsChecked = True
+      Text = 'Pause while the mouse is over'
+      OnChange = PauseCheckBoxChange
+    end
+  end
+end

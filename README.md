@@ -25,6 +25,7 @@ Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on W
 | **Content** | `TS4YAvatar` | Picture of a person, or the initials of the name on a color chosen from it, round or square, with a ring, a status dot and a camera button to change the picture | [Docs\Avatar](Docs/Avatar/README.md)<br>[Screenshot](Docs/Screenshots/avatar.png) |
 |  | `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit` | Short colored labels: the tag classifies; the chip is clicked, chosen alone or in a group, or closed by the user. Six kinds, three variants, an icon or a picture and a close button. The chip group makes chips from a list of texts to choose one, some or none; the chip edit is a text field where each entry becomes a chip, as the recipients of an email | [Docs\Tag](Docs/Tag/README.md)<br>[Screenshot](Docs/Screenshots/tag.png) |
 |  | `TS4YCard` | A card: a container with a header (title, subtitle and controls at its start and its end), a content area, a footer and a shadow of three heights, that can also work as a button. The controls of the header and of the footer are chosen from the form in lists of the card | [Docs\Card](Docs/Card/README.md) |
+|  | `TS4YToast` | A toast: a short text message that appears over the form, stays for a few seconds and goes away by itself. The messages that arrive together are stacked, the others wait in a queue; position, time, animation and look (a style for each platform) can be set, and a tap closes the toast | [Docs\Toast](Docs/Toast/README.md) |
 |  | `TS4YLayout`, `TS4YFlowLayout` | Layouts that take the size of their content. `TS4YLayout` is a `TLayout` with `AutoSize` and limits on its size; `TS4YFlowLayout` is a `TFlowLayout` whose height follows its lines of controls, so that what is below it moves when the controls wrap | [Docs\Layouts](Docs/Layouts/README.md) |
 |  | `TS4YComboBox` | A `TComboBox` that the user cannot change when it is read only or when its binding is not in edit mode: the mouse wheel, the drop down and the keys do nothing | [Docs\ComboBox](Docs/ComboBox/README.md) |
 |  | `TS4YButton` | A button that is both a `TButton` and a `TSpeedButton`: focus, `Default` and `Cancel`, toggle with groups of buttons that release each other, and it can be put inside a `TEdit` as one of its buttons | [Docs\Button](Docs/Button/README.md) |
@@ -52,6 +53,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\ComboBox` | Unit of the combo box (`TS4YComboBox`), with the registration in the Tool Palette |
 | `Sources\Button` | Unit of the button (`TS4YButton`), with the registration in the Tool Palette |
 | `Sources\Card` | Unit of the card (`TS4YCard`), with its styles and resource scripts |
+| `Sources\Toast` | Unit of the toast (`TS4YToast`), with its queue, its layer over the form, its styles and resource scripts |
 | `Sources\Expander` | Units of the Expander control (`TS4YExpander`), with its styles and resource scripts |
 | `Sources\ColorSelector` | Units of the ColorSelector control (`TS4YColorSelector`) and the types of its event |
 | `Sources\StepProgressBar` | Units of the StepProgressBar control (`TS4YStepProgressBar`) and its types, with its styles and resource scripts |
@@ -60,7 +62,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Gauges` | Units of the gauges (`TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`) and their types, with their styles and resource scripts |
 | `Sources\Design` | Design-time unit shared by all the controls of the suite (IDE splash screen and About box) |
 | `Packages\D11`, `D12`, `D13` | Runtime and design-time packages and their project group, one folder for each Delphi version (11, 12, 13) |
-| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
+| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Toast, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
 | `Graphics` | Source artwork: one folder for each control with its Tool Palette icon (24x24 bitmap, its SVG master and the resource script `XxxDesign.rc` compiled into the design-time package); `Soft4YouFMXControlSuite.svg` is the master of the icon of the suite, shown in the IDE splash screen and About box (`S4YSplash.bmp` and `S4YAbout.bmp`, 24x24), compiled with `Soft4You.FMX.Controls.SuiteD.rc` into `Soft4You.FMX.Controls.SuiteD.dcr` of each `Packages` folder |
 | `Demos\HTMLEditor` | Sample FMX applications: `Desktop` (full demo), `Test` (HTML test files), `Icons` (toolbar icons of the desktop demo) |
 | `Demos\FlexBox` | Sample FMX dashboard built with `TS4YFlexBox` |
@@ -73,6 +75,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Demos\Charts` | Sample FMX applications with `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`: the settings of the charts, and a gallery of examples with a tab for the LiveBindings |
 | `Demos\Tag` | Sample FMX application with `TS4YTag`, `TS4YChip`, `TS4YChipGroup` and `TS4YChipEdit`: the six kinds and the three variants, chips that choose several or one of a group, recipients with a picture that can be closed and added, tags and chips with an icon or a picture, chip groups that choose one or several, a chip edit for recipients, and the settings to change a sample tag |
 | `Demos\Card` | Sample FMX application with `TS4YCard`: a card with a title, a subtitle, an avatar and a button in the header and two buttons in the footer, the elevations, a clickable card, and the settings to change them, with buttons that add and remove controls of the footer |
+| `Demos\Toast` | Sample FMX application with `TS4YToast`: buttons that show a message, five messages together, a long one, one that stays until it is tapped and one without a component, and the settings (position, time, number of toasts together, width, margin, animation, pause) |
 | `Demos\Mobile` | Gallery of all the controls for the phones (Android, and Windows to try it on the computer): one page for each family of controls, changed with a swipe, with the HTML editor and the virtual keyboard, the filters of the grid, the expanders and the camera button of the avatar to use by hand, and gauges, charts and steps moved by timers |
 | `Demos\Grid` | Sample FMX application with `TS4YGrid`: a list of objects filtered by the application with the operators of the filters, with the settings of the filter row, of the footer and of the order, a `TFDMemTable` filtered and sorted through the LiveBindings, and a dark style of a style book |
 | `Docs\HTMLEditor` | Documentation of the HTML editor: [`README.md`](Docs/HTMLEditor/README.md) (installation, properties, methods, events), [`DeveloperGuide.md`](Docs/HTMLEditor/DeveloperGuide.md) (how to use the control, behaviour and warnings), `Architecture.md` (internals) |
@@ -86,6 +89,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Docs\ComboBox` | Documentation of the combo box: [`README.md`](Docs/ComboBox/README.md) |
 | `Docs\Button` | Documentation of the button: [`README.md`](Docs/Button/README.md) |
 | `Docs\Card` | Documentation of the card: [`README.md`](Docs/Card/README.md) |
+| `Docs\Toast` | Documentation of the toast: [`README.md`](Docs/Toast/README.md) |
 | `Docs\Expander` | Documentation of the Expander control: [`README.md`](Docs/Expander/README.md) |
 | `Docs\StepProgressBar` | Documentation of the StepProgressBar control: [`README.md`](Docs/StepProgressBar/README.md) |
 | `Docs\Gauges` | Documentation of the gauges: [`README.md`](Docs/Gauges/README.md) |
@@ -98,6 +102,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Tests\Button` | DUnitX tests of `TS4YButton` |
 | `Tests\Expander` | DUnitX tests of `TS4YExpander` |
 | `Tests\Card` | DUnitX tests of `TS4YCard` |
+| `Tests\Toast` | DUnitX tests of `TS4YToast` |
 
 ---
 
@@ -122,7 +127,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 
