@@ -212,6 +212,7 @@
         <DCCReference Include="..\..\Sources\Charts\Soft4You.FMX.Controls.Charts.Register.pas"/>
         <DCCReference Include="..\..\Sources\Grid\Soft4You.FMX.Controls.Grid.Register.pas"/>
         <DCCReference Include="..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Register.pas"/>
+        <DCCReference Include="..\..\Sources\Card\Soft4You.FMX.Controls.Card.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
         <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas"/>
@@ -248,6 +249,9 @@
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Avatar\AvatarDesign.rc">
             <Form>AvatarDesign.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Graphics\Card\CardDesign.rc">
+            <Form>CardDesign.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Tag\TagDesign.rc">
             <Form>TagDesign.res</Form>

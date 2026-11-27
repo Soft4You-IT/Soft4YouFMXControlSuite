@@ -1449,6 +1449,226 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object CardTab: TTabItem
+        IsSelected = False
+        Text = 'Card'
+        object CardScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object CardTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YCard'
+          end
+          object SimpleCardLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Title, subtitle and content'
+          end
+          object SimpleCard: TS4YCard
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 112
+            Size.PlatformDefault = False
+            Subtitle = 'Placed today'
+            Title = 'Order 1042'
+            object SimpleCardText: TLabel
+              Align = Client
+              Size.Width = 336
+              Size.Height = 40
+              Size.PlatformDefault = False
+              TextSettings.WordWrap = True
+              Text = 'Two items, to be delivered on Friday.'
+            end
+          end
+          object HeaderCardLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Header with an avatar and the menu button'
+          end
+          object HeaderCard: TS4YCard
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 128
+            Size.PlatformDefault = False
+            HeaderStartControls = <
+              item
+                Control = HeaderAvatar
+              end>
+            ShowMenuButton = True
+            Subtitle = 'Customer since 2021'
+            Title = 'Anna Verdi'
+            object HeaderAvatar: TS4YAvatar
+              Text = 'Anna Verdi'
+              Size.Width = 40
+              Size.Height = 40
+              Size.PlatformDefault = False
+            end
+            object HeaderCardText: TLabel
+              Align = Client
+              Size.Width = 336
+              Size.Height = 40
+              Size.PlatformDefault = False
+              TextSettings.WordWrap = True
+              Text = 'The avatar is in a list of the card, the three dots are drawn by its style.'
+            end
+          end
+          object FooterCardLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Footer with two buttons'
+          end
+          object FooterSwitchLayout: TLayout
+            Align = Top
+            Margins.Top = 4
+            Size.Width = 368
+            Size.Height = 32
+            Size.PlatformDefault = False
+            object FooterSwitchLabel: TLabel
+              Align = Client
+              Size.Width = 290
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'Show the footer'
+            end
+            object FooterSwitch: TSwitch
+              Align = Right
+              IsChecked = True
+              Size.Width = 74
+              Size.Height = 32
+              Size.PlatformDefault = False
+              OnSwitch = FooterSwitchSwitch
+            end
+          end
+          object FooterCard: TS4YCard
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 176
+            Size.PlatformDefault = False
+            FooterControls = <
+              item
+                Control = CancelCardButton
+              end
+              item
+                Control = SaveCardButton
+              end>
+            ShowFooter = True
+            Title = 'Delete the draft?'
+            object CancelCardButton: TButton
+              Size.Width = 88
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'Cancel'
+            end
+            object SaveCardButton: TButton
+              Size.Width = 88
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'Save'
+            end
+            object FooterCardText: TLabel
+              Align = Client
+              Size.Width = 336
+              Size.Height = 40
+              Size.PlatformDefault = False
+              TextSettings.WordWrap = True
+              Text = 'The draft will be lost. Switch the footer off to hide the buttons.'
+            end
+          end
+          object ClickCardLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Clickable card'
+          end
+          object ClickCard: TS4YCard
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 72
+            Size.PlatformDefault = False
+            Clickable = True
+            Subtitle = 'It works as a button'
+            Title = 'Tap this card'
+            OnClick = ClickCardClick
+          end
+          object ClickCardResultLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Not tapped yet'
+          end
+          object ElevationLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Elevation: 0, 2 and 3'
+          end
+          object ElevationLayout: TLayout
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 96
+            Size.PlatformDefault = False
+            object FlatCard: TS4YCard
+              Elevation = 0
+              Position.Y = 8
+              Size.Width = 112
+              Size.Height = 64
+              Size.PlatformDefault = False
+              Title = 'Flat'
+            end
+            object RaisedCard: TS4YCard
+              Elevation = 2
+              Position.X = 128
+              Position.Y = 8
+              Size.Width = 112
+              Size.Height = 64
+              Size.PlatformDefault = False
+              Title = 'Raised'
+            end
+            object HighCard: TS4YCard
+              Elevation = 3
+              Position.X = 256
+              Position.Y = 8
+              Size.Width = 112
+              Size.Height = 64
+              Size.PlatformDefault = False
+              Title = 'High'
+            end
+          end
+        end
+      end
     end
   end
   object StepsTimer: TTimer

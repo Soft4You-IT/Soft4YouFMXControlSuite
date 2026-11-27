@@ -31,6 +31,7 @@ uses
   Soft4You.FMX.Controls.BlockScrollBox,
   Soft4You.FMX.Controls.Badge,
   Soft4You.FMX.Controls.Avatar,
+  Soft4You.FMX.Controls.Card,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -220,6 +221,32 @@ type
     DefaultColorSelector: TS4YColorSelector;
     WarmColorSelector: TS4YColorSelector;
     CoolColorSelector: TS4YColorSelector;
+    CardTab: TTabItem;
+    CardScrollBox: TVertScrollBox;
+    CardTitleLabel: TLabel;
+    SimpleCardLabel: TLabel;
+    SimpleCard: TS4YCard;
+    SimpleCardText: TLabel;
+    HeaderCardLabel: TLabel;
+    HeaderCard: TS4YCard;
+    HeaderAvatar: TS4YAvatar;
+    HeaderCardText: TLabel;
+    FooterCardLabel: TLabel;
+    FooterSwitchLayout: TLayout;
+    FooterSwitchLabel: TLabel;
+    FooterSwitch: TSwitch;
+    FooterCard: TS4YCard;
+    CancelCardButton: TButton;
+    SaveCardButton: TButton;
+    FooterCardText: TLabel;
+    ClickCardLabel: TLabel;
+    ClickCard: TS4YCard;
+    ClickCardResultLabel: TLabel;
+    ElevationLabel: TLabel;
+    ElevationLayout: TLayout;
+    FlatCard: TS4YCard;
+    RaisedCard: TS4YCard;
+    HighCard: TS4YCard;
     GalleryActionList: TActionList;
     TakePhotoFromLibraryAction: TTakePhotoFromLibraryAction;
     GalleryGestureManager: TGestureManager;
@@ -229,9 +256,11 @@ type
     procedure ChartsTimerTimer(Sender: TObject);
     procedure ChipCheckedChange(Sender: TObject);
     procedure ChipGroupChange(Sender: TObject);
+    procedure ClickCardClick(Sender: TObject);
     procedure CustomersGridFilter(Sender: TObject);
     procedure CustomersGridGetValue(Sender: TObject; const ACol, ARow: Integer; var Value: TValue);
     procedure CustomersGridSort(Sender: TObject);
+    procedure FooterSwitchSwitch(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormGesture(Sender: TObject; const EventInfo: TGestureEventInfo; var Handled: Boolean);
@@ -249,6 +278,7 @@ type
     procedure TrackingTimerTimer(Sender: TObject);
     procedure UnderlineButtonClick(Sender: TObject);
   private
+    FCardClicks: Integer;
     FCustomers: TObjectList<TGalleryCustomer>;
     FDots: TArray<TCircle>;
     FHeaderPressed: Boolean;
@@ -449,6 +479,17 @@ begin
     LSelected := 'none';
 
   ChipsResultLabel.Text := 'Selected: ' + LSelected;
+end;
+
+procedure TMobileGalleryForm.ClickCardClick(Sender: TObject);
+begin
+  Inc(FCardClicks);
+  ClickCardResultLabel.Text := 'Tapped ' + IntToStr(FCardClicks) + ' times';
+end;
+
+procedure TMobileGalleryForm.FooterSwitchSwitch(Sender: TObject);
+begin
+  FooterCard.ShowFooter := FooterSwitch.IsChecked;
 end;
 
 procedure TMobileGalleryForm.ChipGroupChange(Sender: TObject);
