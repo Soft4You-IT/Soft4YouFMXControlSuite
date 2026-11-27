@@ -246,8 +246,8 @@ object BlockScrollBoxDemoForm: TBlockScrollBoxDemoForm
     end
   end
   object SettingsPanel: TPanel
-    Align = Right
-    Position.X = 700.000000000000000000
+    Align = Left
+    Position.X = 0.000000000000000000
     Size.Width = 260.000000000000000000
     Size.Height = 600.000000000000000000
     Size.PlatformDefault = False
