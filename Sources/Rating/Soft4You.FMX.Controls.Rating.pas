@@ -14,6 +14,7 @@ interface
 
 uses
   System.Classes,
+  System.Rtti,
   System.Types,
   System.UITypes,
 
@@ -30,6 +31,7 @@ type
   /// <remarks>
   /// <c>Value</c> can have any decimals. <c>Step</c> is how the user chooses it: 1 whole stars, 0.5 half stars, 0.1 tenths, 0 any value, following the pointer. A value set by the code is never rounded. When the value changes the stars fill smoothly (<c>AnimationDuration</c>), one after the other; while the user drags it follows the pointer without delay.
   /// With the mouse the stars up to the pointer show a preview before the click; on a phone the finger chooses by tapping and by dragging over the stars. Touching again the value that is already chosen clears it (<c>AllowClear</c>). The arrow keys change the value by <c>Step</c>, Home clears it, End gives the maximum and a digit sets it.
+  /// The value can be bound with the LiveBindings, as the one of a track bar (a link to a field of a dataset, or to a property of an object): the changes of the user are sent to the link at once when it has Track, else when the rating loses the focus, and the dataset goes into edit mode as with the other controls. The values that come from the link are not sent back.
   /// The shape of the star and the colors come from the style <c>S4YRatingStyle</c>: the parts star (a path that gives the shape and the default size), emptycolor, filledcolor, hovercolor (rectangles whose fill is the color) and focus. A style with another path in the part star gives another shape, such as a heart.
   /// </remarks>
   TS4YRating = class(TStyledControl)
@@ -69,14 +71,17 @@ type
     function ActualStarSize: Single;
     procedure AnimateDisplay(const ATarget: Single; const AAnimate: Boolean);
     procedure AnimationProcess(Sender: TObject);
-    procedure ApplyValue(const AValue: Single; const AAnimate: Boolean);
+    function ApplyValue(const AValue: Single; const AAnimate: Boolean): Boolean;
+    function ChangeByUser(const AValue: Single; const AAnimate: Boolean): Boolean;
     function ContentLeft: Single;
     function IsAnimationDurationStored: Boolean;
+    function IsLinkReadOnly: Boolean;
     function IsSpacingStored: Boolean;
     function IsStarSizeStored: Boolean;
     function IsStepStored: Boolean;
     function IsValueStored: Boolean;
     function KeyStep: Single;
+    procedure NotifyLinks;
     procedure SetAllowClear(const Value: Boolean);
     procedure SetAnimationDuration(const Value: Integer);
     procedure SetAutoSize(const Value: Boolean);
@@ -95,11 +100,13 @@ type
     function ValueAt(const AX: Single): Single;
   protected
     procedure ApplyStyle; override;
+    function CanObserve(const ID: Integer): Boolean; override;
     procedure DoChange; virtual;
     procedure DoEnter; override;
     procedure DoExit; override;
     procedure DoMouseLeave; override;
     procedure FreeStyle; override;
+    function GetData: TValue; override;
     function GetDefaultSize: TSizeF; override;
     procedure KeyDown(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState); override;
     procedure Loaded; override;
@@ -107,6 +114,7 @@ type
     procedure MouseMove(Shift: TShiftState; X, Y: Single); override;
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
     procedure Paint; override;
+    procedure SetData(const Value: TValue); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -172,6 +180,8 @@ uses
   System.Math,
   System.SysUtils,
 
+  Data.Bind.Components,
+
   FMX.Styles;
 
 {$IF DEFINED(IOS)}
@@ -186,6 +196,7 @@ uses
 
 const
   // The star of the unit, as a path on a 24 x 24 square (the Material star): used when the style has no part star
+  C_FRAMEWORK_EXTENSION = 'FMX';                    // Not localize
   C_DEFAULT_STAR_PATH = 'M12,17.27L18.18,21l-1.64,-7.03L22,9.24l-7.19,-0.61L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21z';
   C_DEFAULT_EMPTY_COLOR = $FFD2D0CE;
   C_DEFAULT_FILLED_COLOR = $FFE8A200;
@@ -340,13 +351,14 @@ begin
   Repaint;
 end;
 
-procedure TS4YRating.ApplyValue(const AValue: Single; const AAnimate: Boolean);
+function TS4YRating.ApplyValue(const AValue: Single; const AAnimate: Boolean): Boolean;
 var
   LValue: Single;
 begin
   LValue := SimpleRoundTo(EnsureRange(AValue, 0, FMaxValue), C_VALUE_DECIMALS);
+  Result := not SameValue(FValue, LValue, C_TOLERANCE);
 
-  if SameValue(FValue, LValue, C_TOLERANCE) then
+  if not Result then
   begin
     Exit;
   end;
@@ -354,6 +366,41 @@ begin
   FValue := LValue;
   AnimateDisplay(FValue, AAnimate);
   DoChange;
+end;
+
+function TS4YRating.CanObserve(const ID: Integer): Boolean;
+begin
+  // The link that gives the value (ControlValue), the one of a dataset (EditLink): as the value of a track bar
+  Result := (ID = TObserverMapping.EditLinkID) or (ID = TObserverMapping.ControlValueID);
+end;
+
+function TS4YRating.ChangeByUser(const AValue: Single; const AAnimate: Boolean): Boolean;
+var
+  LValue: Single;
+begin
+  Result := False;
+  LValue := SimpleRoundTo(EnsureRange(AValue, 0, FMaxValue), C_VALUE_DECIMALS);
+
+  if SameValue(FValue, LValue, C_TOLERANCE) then
+  begin
+    Exit;
+  end;
+
+  // A dataset that is not in edit mode, or that cannot be edited, does not take the change: the value stays
+  if Observers.IsObserving(TObserverMapping.EditLinkID) then
+  begin
+    if TLinkObservers.EditLinkIsReadOnly(Observers) or not TLinkObservers.EditLinkEdit(Observers) then
+    begin
+      Exit;
+    end;
+  end;
+
+  Result := ApplyValue(LValue, AAnimate);
+
+  if Result then
+  begin
+    NotifyLinks;
+  end;
 end;
 
 function TS4YRating.ContentLeft: Single;
@@ -386,6 +433,17 @@ end;
 
 procedure TS4YRating.DoExit;
 begin
+  // A link without Track receives the value here, when the rating loses the focus
+  if Observers.IsObserving(TObserverMapping.EditLinkID) and TLinkObservers.EditLinkIsModified(Observers) then
+  begin
+    TLinkObservers.EditLinkUpdate(Observers);
+  end;
+
+  if Observers.IsObserving(TObserverMapping.ControlValueID) then
+  begin
+    TLinkObservers.ControlValueUpdate(Observers);
+  end;
+
   inherited;
 
   UpdateFocusEffect;
@@ -410,6 +468,11 @@ begin
   inherited;
 end;
 
+function TS4YRating.GetData: TValue;
+begin
+  Result := FValue;
+end;
+
 function TS4YRating.GetDefaultSize: TSizeF;
 begin
   Result := TSizeF.Create(C_DEFAULT_MAX_VALUE * C_DEFAULT_STAR_SIZE + (C_DEFAULT_MAX_VALUE - 1) * C_DEFAULT_SPACING,
@@ -419,6 +482,11 @@ end;
 function TS4YRating.IsAnimationDurationStored: Boolean;
 begin
   Result := FAnimationDuration <> C_DEFAULT_ANIMATION_DURATION;
+end;
+
+function TS4YRating.IsLinkReadOnly: Boolean;
+begin
+  Result := Observers.IsObserving(TObserverMapping.EditLinkID) and TLinkObservers.EditLinkIsReadOnly(Observers);
 end;
 
 function TS4YRating.IsSpacingStored: Boolean;
@@ -443,7 +511,7 @@ end;
 
 procedure TS4YRating.KeyDown(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState);
 begin
-  if FReadOnly then
+  if FReadOnly or IsLinkReadOnly then
   begin
     inherited;
     Exit;
@@ -510,7 +578,7 @@ var
 begin
   inherited;
 
-  if FReadOnly or (Button <> TMouseButton.mbLeft) then
+  if FReadOnly or IsLinkReadOnly or (Button <> TMouseButton.mbLeft) then
   begin
     Exit;
   end;
@@ -525,7 +593,7 @@ begin
 
   if not FClearPending then
   begin
-    ApplyValue(LValue, True);
+    ChangeByUser(LValue, True);
   end;
 end;
 
@@ -535,7 +603,7 @@ var
 begin
   inherited;
 
-  if FReadOnly then
+  if FReadOnly or IsLinkReadOnly then
   begin
     Exit;
   end;
@@ -548,7 +616,7 @@ begin
     if not SameValue(LValue, FValue, C_TOLERANCE) then
     begin
       FClearPending := False;
-      ApplyValue(LValue, False);
+      ChangeByUser(LValue, False);
     end;
   end
   else if not (ssTouch in Shift) and not SameValue(LValue, FHoverValue, C_TOLERANCE) then
@@ -573,7 +641,23 @@ begin
   if FClearPending then
   begin
     FClearPending := False;
-    ApplyValue(0, True);
+    ChangeByUser(0, True);
+  end;
+end;
+
+procedure TS4YRating.NotifyLinks;
+begin
+  // The links learn that the value changed: they take it at once with Track, else when the rating loses the focus
+  if Observers.IsObserving(TObserverMapping.EditLinkID) then
+  begin
+    TLinkObservers.EditLinkModified(Observers);
+    TLinkObservers.EditLinkTrackUpdate(Observers);
+  end;
+
+  if Observers.IsObserving(TObserverMapping.ControlValueID) then
+  begin
+    TLinkObservers.ControlValueModified(Observers);
+    TLinkObservers.ControlValueTrackUpdate(Observers);
   end;
 end;
 
@@ -678,6 +762,26 @@ begin
   FAutoSize := Value;
   UpdateSize;
   Repaint;
+end;
+
+procedure TS4YRating.SetData(const Value: TValue);
+begin
+  if Value.IsOrdinal then
+  begin
+    Self.Value := Value.AsOrdinal;
+  end
+  else if Value.IsType<Single> then
+  begin
+    Self.Value := Value.AsType<Single>;
+  end
+  else if Value.IsType<Double> then
+  begin
+    Self.Value := Value.AsType<Double>;
+  end
+  else
+  begin
+    Self.Value := 0;
+  end;
 end;
 
 procedure TS4YRating.SetEmptyColor(const Value: TAlphaColor);
@@ -788,7 +892,7 @@ end;
 
 procedure TS4YRating.UserValue(const AValue: Single);
 begin
-  ApplyValue(AValue, True);
+  ChangeByUser(AValue, True);
 end;
 
 function TS4YRating.ValueAt(const AX: Single): Single;
@@ -830,5 +934,12 @@ begin
 
   Result := EnsureRange(LIndex + LFraction, 0, FMaxValue);
 end;
+
+initialization
+  // The value of the rating is the one that the links take and give, as the Value of a track bar
+  RegisterObservableMember(TArray<TClass>.Create(TS4YRating), 'Value', C_FRAMEWORK_EXTENSION);
+
+finalization
+  UnRegisterObservableMember(TArray<TClass>.Create(TS4YRating));
 
 end.

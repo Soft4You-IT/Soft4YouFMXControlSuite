@@ -3,16 +3,18 @@ object RatingDemoForm: TRatingDemoForm
   Top = 0
   Caption = 'TS4YRating demo'
   Position = ScreenCenter
-  ClientHeight = 640
+  ClientHeight = 680
   ClientWidth = 900
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
   DesignerMasterStyle = 0
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
   object DemoLayout: TLayout
     Align = Client
     Size.Width = 580.000000000000000000
-    Size.Height = 640.000000000000000000
+    Size.Height = 680.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     object DemoRating: TS4YRating
@@ -158,9 +160,64 @@ object RatingDemoForm: TRatingDemoForm
       Value = 2.5
       TabOrder = 31
     end
-    object HintLabel: TLabel
+    object BoundLabel: TLabel
       Position.X = 32.000000000000000000
       Position.Y = 440.000000000000000000
+      Size.Width = 500.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TabOrder = 60
+      Text = 'Bound to a list of objects (LiveBindings)'
+    end
+    object BoundNameLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 472.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 61
+      Text = 'Name'
+    end
+    object BoundRating: TS4YRating
+      Position.X = 200.000000000000000000
+      Position.Y = 472.000000000000000000
+      TabOrder = 62
+    end
+    object PriorButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 508.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 63
+      Text = 'Previous'
+      OnClick = PriorButtonClick
+    end
+    object NextButton: TButton
+      Position.X = 144.000000000000000000
+      Position.Y = 508.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 64
+      Text = 'Next'
+      OnClick = NextButtonClick
+    end
+    object BoundResultLabel: TLabel
+      Position.X = 256.000000000000000000
+      Position.Y = 514.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 65
+      Text = 'The field is changed by the rating'
+    end
+    object HintLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 560.000000000000000000
       Size.Width = 500.000000000000000000
       Size.Height = 80.000000000000000000
       Size.PlatformDefault = False
@@ -173,7 +230,7 @@ object RatingDemoForm: TRatingDemoForm
     Align = Left
     Position.X = 0.000000000000000000
     Size.Width = 320.000000000000000000
-    Size.Height = 640.000000000000000000
+    Size.Height = 680.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 1
     object ValueLabel: TLabel

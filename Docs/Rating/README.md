@@ -7,6 +7,7 @@ A rating: a row of stars that shows a value or lets the user choose it, for the 
 - **Smooth fill**: when the value changes the stars fill (or empty) smoothly, one after the other, up to the new value (`AnimationDuration`).
 - **Mouse, finger and keyboard**: with the mouse the stars up to the pointer show a preview before the click; on a phone the finger chooses by tapping and by dragging over the stars; the arrow keys, Home, End and the digits change the value. Touching again the value that is already chosen clears it (`AllowClear`).
 - **Read only**: `ReadOnly` shows the value without mouse, touch, keyboard or focus.
+- **LiveBindings**: `Value` is the value that the links take and give, as the one of a track bar (see below).
 - **Look from the style**: the shape of the star, its size and the colors come from a style `S4YRatingStyle` for each platform; another path in the style gives another shape, for example a heart.
 
 Unit: `Soft4You.FMX.Controls.Rating` (in `Sources\Rating`).
@@ -66,6 +67,27 @@ ProductRating.Value := 4.3;   // four stars and three tenths of the fifth
 | Member | Meaning |
 |---|---|
 | `DisplayValue` | The value that the stars show now, which goes from the old value to the new one while the animation runs |
+
+## LiveBindings
+
+The `Value` of the rating can be bound to a field of a dataset or of a list of objects, with a link to a field (`TLinkControlToField`) or a quick binding: in the LiveBindings designer, drag the field onto the rating. The control follows the protocol of the standard controls:
+
+- the field gives the value to the rating, and the rating shows the value of the current record; a value that comes from the link is not sent back;
+- the change of the user goes to the field at once when the link has `Track` on, else when the rating loses the focus;
+- the dataset goes into edit mode when the user changes the value (and the change is refused if the dataset cannot be edited), as with the other controls.
+
+In code:
+
+```delphi
+Link := TLinkControlToField.Create(Self);
+Link.DataSource := BindSource;
+Link.FieldName := 'Stars';
+Link.Control := Rating;
+Link.Track := True;
+Link.Active := True;
+```
+
+The animation and the steps work as without a link; with a `Step` of 1 and a field with decimals the rating shows the decimals and the user chooses whole stars.
 
 ## Keyboard
 

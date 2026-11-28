@@ -12,8 +12,11 @@ interface
 
 uses
   System.Classes,
+  System.Generics.Collections,
   System.SysUtils,
   System.UITypes,
+  Data.Bind.Components,
+  Data.Bind.ObjectScope,
   DUnitX.TestFramework,
   FMX.Controls,
   FMX.Forms,
@@ -21,6 +24,18 @@ uses
   Soft4You.FMX.Controls.Rating;
 
 type
+  // The data that the rating is bound to
+  TProductItem = class
+  private
+    FName: string;
+    FStars: Single;
+  public
+    constructor Create(const AName: string; const AStars: Single);
+
+    property Name: string read FName write FName;
+    property Stars: Single read FStars write FStars;
+  end;
+
   // Counts the changes
   TChangeCounter = class
   private
@@ -103,11 +118,46 @@ type
     procedure TestStreaming;
   end;
 
+  [TestFixture]
+  TRatingBindingTests = class
+  private
+    FAdapter: TListBindSourceAdapter<TProductItem>;
+    FBindings: TBindingsList;
+    FForm: TForm;
+    FItems: TObjectList<TProductItem>;
+    FLink: TLinkControlToField;
+    FRating: TS4YRating;
+    FSource: TAdapterBindSource;
+
+    // Helper: a click of the left button at X, as the mouse does
+    procedure ClickAt(const X: Single);
+
+    // Helper: binds the rating to the field Stars, with or without Track
+    procedure Bind(const ATrack: Boolean);
+  public
+    [Setup]
+    procedure Setup;
+    [TearDown]
+    procedure TearDown;
+
+    [Test]
+    procedure TestValueComesFromTheField;
+    [Test]
+    procedure TestValueFollowsTheCurrentRecord;
+    [Test]
+    procedure TestChangeOfTheUserGoesToTheFieldWithTrack;
+    [Test]
+    procedure TestChangeOfTheUserGoesToTheFieldWhenTheFocusIsLost;
+    [Test]
+    procedure TestValueFromTheLinkIsNotSentBack;
+  end;
+
 implementation
 
 uses
   System.Math,
-  System.Types;
+  System.Types,
+  Fmx.Bind.Editors;
 
 type
   // Reaches the protected members that the tests need
@@ -117,7 +167,18 @@ type
     procedure Move(const X: Single; const Pressed: Boolean);
     procedure Up(const X: Single);
     procedure Key(var AKey: Word; var AKeyChar: Char);
+    procedure LoseFocus;
   end;
+
+{ TProductItem }
+
+constructor TProductItem.Create(const AName: string; const AStars: Single);
+begin
+  inherited Create;
+
+  FName := AName;
+  FStars := AStars;
+end;
 
 { TRatingAccess }
 
@@ -129,6 +190,11 @@ end;
 procedure TRatingAccess.Key(var AKey: Word; var AKeyChar: Char);
 begin
   KeyDown(AKey, AKeyChar, []);
+end;
+
+procedure TRatingAccess.LoseFocus;
+begin
+  DoExit;
 end;
 
 procedure TRatingAccess.Move(const X: Single; const Pressed: Boolean);
@@ -500,7 +566,111 @@ begin
   Assert.AreEqual(2.25, Double(FRating.Value), 0.0001);
 end;
 
+{ TRatingBindingTests }
+
+procedure TRatingBindingTests.Bind(const ATrack: Boolean);
+begin
+  FLink := TLinkControlToField.Create(FForm);
+  FLink.Category := 'Quick Bindings';
+  FLink.DataSource := FSource;
+  FLink.FieldName := 'Stars';
+  FLink.Control := FRating;
+  FLink.Track := ATrack;
+  FLink.Active := True;
+end;
+
+procedure TRatingBindingTests.ClickAt(const X: Single);
+begin
+  TRatingAccess(FRating).Down(X);
+  TRatingAccess(FRating).Up(X);
+end;
+
+procedure TRatingBindingTests.Setup;
+begin
+  FForm := TForm.CreateNew(nil);
+  FForm.SetBounds(0, 0, 400, 300);
+
+  FRating := TS4YRating.Create(FForm);
+  FRating.Parent := FForm;
+  FRating.AnimationDuration := 0;
+
+  FItems := TObjectList<TProductItem>.Create(True);
+  FItems.Add(TProductItem.Create('Lamp', 2.5));
+  FItems.Add(TProductItem.Create('Chair', 4.2));
+  FAdapter := TListBindSourceAdapter<TProductItem>.Create(FForm, FItems, False);
+  FSource := TAdapterBindSource.Create(FForm);
+  FSource.Adapter := FAdapter;
+  FSource.Active := True;
+
+  FBindings := TBindingsList.Create(FForm);
+end;
+
+procedure TRatingBindingTests.TearDown;
+begin
+  FForm.Free;
+  FItems.Free;
+end;
+
+procedure TRatingBindingTests.TestChangeOfTheUserGoesToTheFieldWhenTheFocusIsLost;
+begin
+  Bind(False);
+
+  ClickAt(60);
+
+  // Without Track the field is not changed yet
+  Assert.AreEqual(2.5, Double(FItems[0].Stars), 0.0001);
+
+  TRatingAccess(FRating).LoseFocus;
+  FSource.Post;
+
+  Assert.AreEqual(3.0, Double(FItems[0].Stars), 0.0001);
+end;
+
+procedure TRatingBindingTests.TestChangeOfTheUserGoesToTheFieldWithTrack;
+begin
+  Bind(True);
+
+  // The third star: 3
+  ClickAt(60);
+  FSource.Post;
+
+  Assert.AreEqual(3.0, Double(FItems[0].Stars), 0.0001);
+end;
+
+procedure TRatingBindingTests.TestValueComesFromTheField;
+begin
+  Bind(True);
+
+  Assert.AreEqual(2.5, Double(FRating.Value), 0.0001);
+end;
+
+procedure TRatingBindingTests.TestValueFollowsTheCurrentRecord;
+begin
+  Bind(True);
+
+  FSource.Next;
+
+  Assert.AreEqual(4.2, Double(FRating.Value), 0.0001);
+
+  FSource.Prior;
+
+  Assert.AreEqual(2.5, Double(FRating.Value), 0.0001);
+end;
+
+procedure TRatingBindingTests.TestValueFromTheLinkIsNotSentBack;
+begin
+  Bind(True);
+
+  FSource.Next;
+  FSource.Prior;
+
+  // The field gave the value: the dataset is not in edit mode because of it
+  Assert.IsFalse(FSource.Editing);
+  Assert.AreEqual(2.5, Double(FItems[0].Stars), 0.0001);
+end;
+
 initialization
   TDUnitX.RegisterTestFixture(TRatingTests);
+  TDUnitX.RegisterTestFixture(TRatingBindingTests);
 
 end.
