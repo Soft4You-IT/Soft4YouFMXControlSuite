@@ -1,0 +1,399 @@
+object RatingDemoForm: TRatingDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YRating demo'
+  Position = ScreenCenter
+  ClientHeight = 640
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object DemoRating: TS4YRating
+      Position.X = 32.000000000000000000
+      Position.Y = 48.000000000000000000
+      Value = 3.4
+      TabOrder = 16
+      OnChange = DemoRatingChange
+    end
+    object ValueResultLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 500.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      Text = 'Value: 3.4'
+    end
+    object RandomButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 18
+      Text = 'Go to a random value'
+      OnClick = RandomButtonClick
+    end
+    object ClearButton: TButton
+      Position.X = 244.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 19
+      Text = 'Clear'
+      OnClick = ClearButtonClick
+    end
+    object ProductsLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 500.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TabOrder = 20
+      Text = 'Read only, with decimals'
+    end
+      object ProductALabel: TLabel
+        Position.X = 32.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Desk lamp'
+        TabOrder = 21
+      end
+      object ProductARating: TS4YRating
+        Position.X = 200.000000000000000000
+        Position.Y = 220.000000000000000000
+        ReadOnly = True
+        Value = 4.3
+        TabOrder = 22
+      end
+      object ProductACountLabel: TLabel
+        Position.X = 340.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = '4.3 (128)'
+        TabOrder = 23
+      end
+      object ProductBLabel: TLabel
+        Position.X = 32.000000000000000000
+        Position.Y = 252.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Chair'
+        TabOrder = 24
+      end
+      object ProductBRating: TS4YRating
+        Position.X = 200.000000000000000000
+        Position.Y = 252.000000000000000000
+        ReadOnly = True
+        Value = 3.75
+        TabOrder = 25
+      end
+      object ProductBCountLabel: TLabel
+        Position.X = 340.000000000000000000
+        Position.Y = 252.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = '3.75 (64)'
+        TabOrder = 26
+      end
+      object ProductCLabel: TLabel
+        Position.X = 32.000000000000000000
+        Position.Y = 284.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Notebook'
+        TabOrder = 27
+      end
+      object ProductCRating: TS4YRating
+        Position.X = 200.000000000000000000
+        Position.Y = 284.000000000000000000
+        ReadOnly = True
+        Value = 4.9
+        TabOrder = 28
+      end
+      object ProductCCountLabel: TLabel
+        Position.X = 340.000000000000000000
+        Position.Y = 284.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = '4.9 (301)'
+        TabOrder = 29
+      end
+    object LargeLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 340.000000000000000000
+      Size.Width = 500.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TabOrder = 30
+      Text = 'Large, as on a phone, with half stars'
+    end
+    object LargeRating: TS4YRating
+      Position.X = 32.000000000000000000
+      Position.Y = 372.000000000000000000
+      Step = 0.5
+      StarSize = 40.000000000000000000
+      Value = 2.5
+      TabOrder = 31
+    end
+    object HintLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 440.000000000000000000
+      Size.Width = 500.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      TabOrder = 32
+      Text = 'Click or drag on the stars, or use the arrow keys, Home, End and the digits. With the mouse over the stars a preview shows where the click would arrive. The fill moves smoothly when the value changes.'
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object ValueLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Value'
+    end
+    object ValueSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 1
+      Cursor = crIBeam
+      DecimalDigits = 2
+      Max = 20.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 0.1
+      Value = 3.4
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = ValueSpinBoxChange
+    end
+    object MaxValueLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Number of stars'
+    end
+    object MaxValueSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 3
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 20.000000000000000000
+      Min = 1.000000000000000000
+      Increment = 1
+      Value = 5
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = MaxValueSpinBoxChange
+    end
+    object StepLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Step of the user'
+    end
+    object StepComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        '1 (whole stars)'
+        '0.5 (half stars)'
+        '0.1 (tenths)'
+        '0 (any value)')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = StepComboBoxChange
+    end
+    object StarSizeLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Size of a star (0 = style)'
+    end
+    object StarSizeSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 7
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 80.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 2
+      Value = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = StarSizeSpinBoxChange
+    end
+    object SpacingLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Space between the stars'
+    end
+    object SpacingSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 9
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 40.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 1
+      Value = 4
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = SpacingSpinBoxChange
+    end
+    object AnimationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Animation (ms)'
+    end
+    object AnimationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 11
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 2000.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 50
+      Value = 200
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = AnimationSpinBoxChange
+    end
+    object ColorsLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      Text = 'Colors'
+    end
+    object ColorsComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Style'
+        'Green'
+        'Rose')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 13
+      OnChange = ColorsComboBoxChange
+    end
+    object AllowClearCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 14
+      IsChecked = True
+      Text = 'A second tap clears the value'
+      OnChange = AllowClearCheckBoxChange
+    end
+    object ReadOnlyCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 15
+      IsChecked = False
+      Text = 'Read only'
+      OnChange = ReadOnlyCheckBoxChange
+    end
+  end
+end

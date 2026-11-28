@@ -37,6 +37,7 @@ uses
   Soft4You.FMX.Controls.Snackbar,
   Soft4You.FMX.Controls.Snackbar.Types,
   Soft4You.FMX.Controls.Skeleton,
+  Soft4You.FMX.Controls.Rating,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -222,6 +223,19 @@ type
     SkeletonDescriptionLabel: TLabel;
     SkeletonPhoto: TRectangle;
     SkeletonButton: TButton;
+    RatingTab: TTabItem;
+    RatingScrollBox: TVertScrollBox;
+    RatingTitleLabel: TLabel;
+    RatingHintLabel: TLabel;
+    GalleryRatingLabel: TLabel;
+    GalleryRatingHolder: TLayout;
+    GalleryRating: TS4YRating;
+    GalleryRatingValueLabel: TLabel;
+    ReadOnlyRatingLabel: TLabel;
+    ReadOnlyRatingHolder: TLayout;
+    ReadOnlyRating: TS4YRating;
+    RatingRandomButton: TButton;
+    RatingClearButton: TButton;
     GallerySkeleton: TS4YSkeleton;
     SkeletonTimer: TTimer;
     GallerySnackbar: TS4YSnackbar;
@@ -316,6 +330,9 @@ type
     procedure SavingSnackbarButtonClick(Sender: TObject);
     procedure SuccessSnackbarButtonClick(Sender: TObject);
     procedure CloseToastButtonClick(Sender: TObject);
+    procedure GalleryRatingChange(Sender: TObject);
+    procedure RatingClearButtonClick(Sender: TObject);
+    procedure RatingRandomButtonClick(Sender: TObject);
     procedure SkeletonLoadButtonClick(Sender: TObject);
     procedure SkeletonTimerTimer(Sender: TObject);
     procedure SkeletonToggleButtonClick(Sender: TObject);
@@ -727,6 +744,22 @@ procedure TMobileGalleryForm.SkeletonToggleButtonClick(Sender: TObject);
 begin
   SkeletonTimer.Enabled := False;
   GallerySkeleton.Active := not GallerySkeleton.Active;
+end;
+
+procedure TMobileGalleryForm.GalleryRatingChange(Sender: TObject);
+begin
+  GalleryRatingValueLabel.Text := 'Value: ' + FormatFloat('0.##', GalleryRating.Value);
+end;
+
+procedure TMobileGalleryForm.RatingClearButtonClick(Sender: TObject);
+begin
+  GalleryRating.Value := 0;
+end;
+
+procedure TMobileGalleryForm.RatingRandomButtonClick(Sender: TObject);
+begin
+  // The stars fill one after the other up to the new value
+  ReadOnlyRating.Value := Random(501) / 100;
 end;
 
 procedure TMobileGalleryForm.CloseToastButtonClick(Sender: TObject);
