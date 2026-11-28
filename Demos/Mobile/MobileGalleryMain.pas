@@ -33,6 +33,9 @@ uses
   Soft4You.FMX.Controls.Avatar,
   Soft4You.FMX.Controls.Card,
   Soft4You.FMX.Controls.Toast,
+  Soft4You.FMX.Controls.Toast.Types,
+  Soft4You.FMX.Controls.Snackbar,
+  Soft4You.FMX.Controls.Snackbar.Types,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -193,6 +196,19 @@ type
     NativeToastCheckBox: TCheckBox;
     CloseToastButton: TButton;
     ToastResultLabel: TLabel;
+    SnackbarTab: TTabItem;
+    SnackbarScrollBox: TVertScrollBox;
+    SnackbarTitleLabel: TLabel;
+    SnackbarHintLabel: TLabel;
+    SuccessSnackbarButton: TButton;
+    ActionSnackbarButton: TButton;
+    KindsSnackbarButton: TButton;
+    SavingSnackbarButton: TButton;
+    DoneSnackbarButton: TButton;
+    CloseSnackbarButton: TButton;
+    SnackbarActionLabel: TLabel;
+    SnackbarClosedLabel: TLabel;
+    GallerySnackbar: TS4YSnackbar;
     GalleryToast: TS4YToast;
     StepsTimer: TTimer;
     TrackingTimer: TTimer;
@@ -277,7 +293,15 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormGesture(Sender: TObject; const EventInfo: TGestureEventInfo; var Handled: Boolean);
+    procedure ActionSnackbarButtonClick(Sender: TObject);
+    procedure CloseSnackbarButtonClick(Sender: TObject);
+    procedure DoneSnackbarButtonClick(Sender: TObject);
+    procedure KindsSnackbarButtonClick(Sender: TObject);
+    procedure SavingSnackbarButtonClick(Sender: TObject);
+    procedure SuccessSnackbarButtonClick(Sender: TObject);
     procedure CloseToastButtonClick(Sender: TObject);
+    procedure GallerySnackbarAction(Sender: TObject; const AId: Integer);
+    procedure GallerySnackbarClose(Sender: TObject; const AId: Integer; const AReason: TS4YToastCloseReason);
     procedure GalleryTabControlChange(Sender: TObject);
     procedure GalleryToastClose(Sender: TObject; const AMessage: string);
     procedure GaugesTimerTimer(Sender: TObject);
@@ -299,6 +323,7 @@ type
     procedure UnderlineButtonClick(Sender: TObject);
   private
     FCardClicks: Integer;
+    FSavingId: Integer;
     FCustomers: TObjectList<TGalleryCustomer>;
     FDots: TArray<TCircle>;
     FHeaderPressed: Boolean;
@@ -612,6 +637,58 @@ begin
         Handled := True;
       end;
   end;
+end;
+
+procedure TMobileGalleryForm.ActionSnackbarButtonClick(Sender: TObject);
+begin
+  GallerySnackbar.Show('Customer deleted', sbkWarning, -1, 'Undo',
+    procedure
+    begin
+      SnackbarActionLabel.Text := 'Undo pressed: the customer is restored';
+    end);
+end;
+
+procedure TMobileGalleryForm.DoneSnackbarButtonClick(Sender: TObject);
+begin
+  GallerySnackbar.Close(FSavingId);
+  GallerySnackbar.Show('Saved', sbkSuccess);
+end;
+
+procedure TMobileGalleryForm.GallerySnackbarAction(Sender: TObject; const AId: Integer);
+begin
+  SnackbarActionLabel.Text := 'Action of message #' + IntToStr(AId);
+end;
+
+procedure TMobileGalleryForm.GallerySnackbarClose(Sender: TObject; const AId: Integer;
+  const AReason: TS4YToastCloseReason);
+const
+  C_REASONS: array[TS4YToastCloseReason] of string = ('time was over', 'closed by the user', 'action pressed',
+    'closed by the code');
+begin
+  SnackbarClosedLabel.Text := 'Message #' + IntToStr(AId) + ' has gone: ' + C_REASONS[AReason];
+end;
+
+procedure TMobileGalleryForm.KindsSnackbarButtonClick(Sender: TObject);
+begin
+  GallerySnackbar.Show('Something happened', sbkInformation);
+  GallerySnackbar.Show('The file was saved', sbkSuccess);
+  GallerySnackbar.Show('The disk is almost full', sbkWarning);
+  GallerySnackbar.Show('The connection was lost', sbkDanger, -1, 'Retry');
+end;
+
+procedure TMobileGalleryForm.SavingSnackbarButtonClick(Sender: TObject);
+begin
+  FSavingId := GallerySnackbar.Show('Saving...', sbkInformation, 0);
+end;
+
+procedure TMobileGalleryForm.SuccessSnackbarButtonClick(Sender: TObject);
+begin
+  GallerySnackbar.Show('Settings saved', sbkSuccess);
+end;
+
+procedure TMobileGalleryForm.CloseSnackbarButtonClick(Sender: TObject);
+begin
+  GallerySnackbar.CloseAll;
 end;
 
 procedure TMobileGalleryForm.CloseToastButtonClick(Sender: TObject);
