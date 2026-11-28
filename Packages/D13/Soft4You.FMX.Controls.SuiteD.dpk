@@ -57,6 +57,7 @@ contains
   Soft4You.FMX.Controls.Card.Register in '..\..\Sources\Card\Soft4You.FMX.Controls.Card.Register.pas',
   Soft4You.FMX.Controls.Toast.Register in '..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Register.pas',
   Soft4You.FMX.Controls.Snackbar.Register in '..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Register.pas',
+  Soft4You.FMX.Controls.Skeleton.Register in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas',
   Soft4You.FMX.Controls.Tag.Register in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas',
   Soft4You.FMX.Controls.Layouts.Register in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas',
   Soft4You.FMX.Controls.ComboBox.Register in '..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas',

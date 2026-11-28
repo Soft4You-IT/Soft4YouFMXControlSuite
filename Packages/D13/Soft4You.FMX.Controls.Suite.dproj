@@ -256,6 +256,9 @@
         <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Types.pas"/>
         <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.View.pas"/>
         <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.pas"/>
+        <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Engine.pas"/>
+        <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
