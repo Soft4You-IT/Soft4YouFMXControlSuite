@@ -27,6 +27,12 @@ uses
   Soft4You.FMX.Controls.Skeleton.Types;
 
 type
+  // Puts a skeleton in design time, which the tests cannot get from the IDE
+  TSkeletonAccess = class(TS4YSkeleton)
+  public
+    procedure EnterDesignTime;
+  end;
+
   // Changes the shape of a button from the event
   TShapeChanger = class
   public
@@ -54,6 +60,9 @@ type
 
     // Helper: how many shapes come from the control
     function CountShapesOf(const AControl: TControl): Integer;
+
+    // Helper: the skeleton is in design time, as in the form designer
+    procedure EnterDesignTime;
   public
     [Setup]
     procedure Setup;
@@ -116,6 +125,22 @@ type
     procedure TestClockRunsWhileASkeletonIsActive;
     [Test]
     procedure TestManyControlsDoNotOverflowTheLayoutCheck;
+    [Test]
+    procedure TestPreviewDoesNothingAtRunTime;
+    [Test]
+    procedure TestPreviewIsShownAtDesignTime;
+    [Test]
+    procedure TestPreviewIsStillAndDoesNotTakeTheMouse;
+    [Test]
+    procedure TestPreviewIsNotPartOfTheForm;
+    [Test]
+    procedure TestPreviewFollowsTheSettings;
+    [Test]
+    procedure TestHidingThePreviewFreesTheCover;
+    [Test]
+    procedure TestActiveDoesNotShowAnythingAtDesignTime;
+    [Test]
+    procedure TestPreviewIsGoneWhenTheTargetIsFreed;
   end;
 
 implementation
@@ -123,6 +148,13 @@ implementation
 uses
   System.Math,
   System.Types;
+
+{ TSkeletonAccess }
+
+procedure TSkeletonAccess.EnterDesignTime;
+begin
+  SetDesigning(True, False);
+end;
 
 { TShapeChanger }
 
@@ -150,6 +182,11 @@ begin
       Inc(Result);
     end;
   end;
+end;
+
+procedure TSkeletonTests.EnterDesignTime;
+begin
+  TSkeletonAccess(FSkeleton).EnterDesignTime;
 end;
 
 function TSkeletonTests.FindCover: TS4YSkeletonCover;
@@ -574,6 +611,106 @@ begin
     FSkeleton.OnGetShape := nil;
     LChanger.Free;
   end;
+end;
+
+procedure TSkeletonTests.TestActiveDoesNotShowAnythingAtDesignTime;
+begin
+  EnterDesignTime;
+
+  FSkeleton.Active := True;
+
+  // At design time Active only keeps its value: the preview is shown by the command of the editor
+  Assert.IsNull(FindCover);
+  Assert.IsFalse(FSkeleton.PreviewVisible);
+end;
+
+procedure TSkeletonTests.TestHidingThePreviewFreesTheCover;
+begin
+  EnterDesignTime;
+  FSkeleton.ShowPreview;
+
+  FSkeleton.HidePreview;
+
+  Assert.IsNull(FindCover);
+  Assert.IsFalse(FSkeleton.PreviewVisible);
+  Assert.AreEqual(0, FSkeleton.ShapeCount);
+
+  // It can be shown again
+  FSkeleton.ShowPreview;
+
+  Assert.IsNotNull(FindCover);
+end;
+
+procedure TSkeletonTests.TestPreviewDoesNothingAtRunTime;
+begin
+  FSkeleton.ShowPreview;
+
+  Assert.IsNull(FindCover);
+  Assert.IsFalse(FSkeleton.PreviewVisible);
+end;
+
+procedure TSkeletonTests.TestPreviewFollowsTheSettings;
+begin
+  EnterDesignTime;
+  FSkeleton.ShowPreview;
+
+  Assert.AreEqual(Double(TS4YSkeleton.C_DEFAULT_CORNER_RADIUS), Double(ShapeOf(FButton).CornerRadius), 0.01);
+
+  // What is changed in the Object Inspector is seen at once
+  FSkeleton.CornerRadius := 12;
+
+  Assert.AreEqual(12.0, Double(ShapeOf(FButton).CornerRadius), 0.01);
+
+  FSkeleton.BaseColor := TAlphaColors.Red;
+
+  Assert.IsTrue(FindCover.BaseColor = TAlphaColors.Red);
+end;
+
+procedure TSkeletonTests.TestPreviewIsGoneWhenTheTargetIsFreed;
+begin
+  EnterDesignTime;
+  FSkeleton.ShowPreview;
+
+  FTarget.Free;
+
+  Assert.IsNull(FindCover);
+  Assert.IsFalse(FSkeleton.PreviewVisible);
+end;
+
+procedure TSkeletonTests.TestPreviewIsNotPartOfTheForm;
+var
+  LCover: TS4YSkeletonCover;
+begin
+  EnterDesignTime;
+  FSkeleton.ShowPreview;
+
+  LCover := FindCover;
+
+  // Not stored and not owned by the form: the designer does not list it and nothing of it goes to the .fmx
+  Assert.IsFalse(LCover.Stored);
+  Assert.IsNull(LCover.Owner);
+end;
+
+procedure TSkeletonTests.TestPreviewIsShownAtDesignTime;
+begin
+  EnterDesignTime;
+
+  FSkeleton.ShowPreview;
+
+  Assert.IsNotNull(FindCover);
+  Assert.IsTrue(FSkeleton.PreviewVisible);
+  Assert.IsTrue(FSkeleton.ShapeCount > 0);
+  Assert.AreEqual(1.0, Double(FindCover.Opacity), 0.01, 'No fade: it is there at once');
+end;
+
+procedure TSkeletonTests.TestPreviewIsStillAndDoesNotTakeTheMouse;
+begin
+  FSkeleton.Animation := saShimmer;
+  EnterDesignTime;
+  FSkeleton.ShowPreview;
+
+  Assert.IsTrue(FindCover.Animation = saNone, 'The preview does not move');
+  Assert.IsFalse(FindCover.HitTest, 'The controls under it can be selected');
 end;
 
 procedure TSkeletonTests.TestRefreshFollowsTheText;

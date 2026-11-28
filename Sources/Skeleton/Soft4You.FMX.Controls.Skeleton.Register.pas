@@ -24,7 +24,9 @@ implementation
 
 uses
   System.Classes,
-  Soft4You.FMX.Controls.Skeleton;
+  DesignIntf,
+  Soft4You.FMX.Controls.Skeleton,
+  Soft4You.FMX.Controls.Skeleton.Design;
 
 procedure Register;
 begin
@@ -32,6 +34,7 @@ begin
   // matches the class name in upper case ('TS4YSKELETON'), compiled into the
   // .res from SkeletonDesign.rc.
   RegisterComponents('Soft4You FMX Controls Suite', [TS4YSkeleton]);
+  RegisterComponentEditor(TS4YSkeleton, TS4YSkeletonEditor);
 end;
 
 end.

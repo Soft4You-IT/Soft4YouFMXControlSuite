@@ -23,7 +23,9 @@ Add the folder `Sources\Skeleton` to the Delphi library path to compile your own
 | `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.pas` | The component `TS4YSkeleton`, its rules and its manual shapes |
 | `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Engine.pas` | The clock shared by the skeletons and the cover that draws the shapes (internal) |
 | `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Types.pas` | The types: animation, direction, kind of shape, unit, shape |
-| `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas` | Registration in the Tool Palette |
+| `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Design.pas` | The component editor with the command that shows the preview (design-time package) |
+| `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Strings.pas` | The texts of the command |
+| `Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas` | Registration in the Tool Palette and of the component editor |
 | `Graphics\Skeleton` | Icon of the Tool Palette |
 | `Tests\Skeleton` | DUnitX tests |
 
@@ -42,7 +44,13 @@ LoadProfileAsync(
   end);
 ```
 
-`Active` can also be set in the Object Inspector: the skeleton starts when the form is loaded. At design time nothing is shown.
+`Active` can also be set in the Object Inspector: the skeleton starts when the form is loaded. At design time `Active` only keeps its value; to see the skeleton in the form designer use the preview (next section).
+
+## Preview in the form designer
+
+The context menu of the component (right click on its icon in the form or in the Structure view) has the command **Show preview** (**Hide preview** while it is shown; a double click on the component runs the same command). The preview draws the skeleton over the target in the designer, so that the rules, the manual shapes and the look can be set while they are seen: what is changed in the Object Inspector is drawn at once, and the preview follows the target when its controls move or change size.
+
+The preview is still (no shimmer) and does not take the mouse, so that the controls under it can still be selected. It is made when it is shown and freed when it is hidden: it is not part of the form, it is not in the Structure view and nothing of it is saved in the `.fmx`; it is always hidden when the form is opened. It needs a target that has a parent.
 
 ## How the shapes are made
 
@@ -98,4 +106,4 @@ The skeleton does not change the controls: it puts a cover over the target, with
 - Over a form that has a style with a dark background, set `BackgroundColor` (and, if you want, the colors): the skeleton finds the color of the background from the fill of the form or from the part `backgroundstyle` of the active style, and it can fail with a style of your own.
 - A control that draws its content by itself, such as a list view or a grid, is a rectangle: its rows are not seen. Use `ManualShapes` or a rule with `sskChildren` for a container whose rows you want as lines.
 - The cover has the same parent as the target: a target whose parent scrolls is covered together with its parent.
-- An editor to build the shapes visually in the form designer is not available yet.
+- The preview shows the shapes, but they are still set with the Object Inspector. An editor to select, move and resize them with the mouse is not available yet.

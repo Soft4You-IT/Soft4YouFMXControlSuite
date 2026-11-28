@@ -94,6 +94,8 @@ type
     /// <summary>Called by the clock at every tick.</summary>
     procedure Tick(const ACount: Integer);
 
+    /// <summary>How the shapes move.</summary>
+    property Animation: TS4YSkeletonAnimation read FAnimation;
     /// <summary>The color of the shapes.</summary>
     property BaseColor: TAlphaColor read FBaseColor;
     /// <summary>The color of the band of light.</summary>
