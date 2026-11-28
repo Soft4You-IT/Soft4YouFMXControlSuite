@@ -206,7 +206,7 @@ type
   /// A skeleton: grey shapes, with a band of light that crosses them, that take the place of the content of a container while its data are loaded, as the placeholders of the lists of the mobile apps.
   /// </summary>
   /// <remarks>
-  /// The component is not visual. <c>Target</c> is the container to cover; <c>Active</c> shows and hides the skeleton, with a fade. The shapes are made from the controls of the target when the skeleton starts: a label gets lines (as many as its text takes, the last one shorter), a circle or an avatar a circle, any other control without controls inside a rounded rectangle, a container its controls. The controls are not touched: the skeleton is drawn by a control that is put over the target, on its parent, so that a container that lays out its controls (such as the flexbox) does not see it. At design time nothing is shown.
+  /// The component is not visual. <c>Target</c> is the container to cover; <c>Active</c> shows and hides the skeleton, with a fade. The shapes are made from the controls of the target when the skeleton starts: a label gets lines (as many as its text takes, the last one shorter), a circle or an avatar a circle, any other control without controls inside a rounded rectangle, a container its controls. The controls are not touched: the skeleton is drawn by a control that is put over the target, on its parent, so that a container that lays out its controls (such as the flexbox) does not see it. At design time the command Show preview of the context menu of the component draws the skeleton still over the target, to set the rules and the shapes while they are seen.
   /// <c>Rules</c> and <c>ClassRules</c> choose another shape for a control or for a class, <c>OnGetShape</c> does it from the code, and <c>ManualShapes</c> add shapes tied to a control. The shimmer is the same for all the skeletons, so that the light is in step. The colors are automatic (light grey, or dark grey over a dark background) until they are set.
   /// </remarks>
   TS4YSkeleton = class(TComponent)
@@ -243,7 +243,7 @@ type
     FShapes: TArray<TS4YSkeletonShape>;
     FTarget: TControl;
 
-    procedure Activate;
+    procedure Activate(const AFade: Boolean);
     procedure AddControl(const AControl: TControl; const AShapes: TList<TS4YSkeletonShape>);
     procedure AddLines(const AControl: TControl; const ALines, ARadius: Integer; const AShapes: TList<TS4YSkeletonShape>);
     procedure AddManualShapes(const AShapes: TList<TS4YSkeletonShape>);
@@ -255,6 +255,7 @@ type
     function BuildShapes: TArray<TS4YSkeletonShape>;
     procedure CoverTick(const ACover: TS4YSkeletonCover; const ACount: Integer);
     procedure Deactivate;
+    function GetPreviewVisible: Boolean;
     function ControlSignature(const AControl: TControl): Int64;
     function GetShape(Index: Integer): TS4YSkeletonShape;
     function GetShapeCount: Integer;
@@ -289,15 +290,22 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
 
+    /// <summary>Shows the skeleton over the target at design time, still and without the input blocked, so that the rules, the manual shapes and the look can be set while it is seen. It is not part of the form: nothing is saved. It does nothing at run time (use <c>Active</c>) or without a target.</summary>
+    procedure ShowPreview;
+    /// <summary>Hides the preview of the skeleton at design time.</summary>
+    procedure HidePreview;
     /// <summary>Makes the shapes again from the controls of the target, for example after the text of a label has changed. It does nothing while the skeleton is not active.</summary>
     procedure Refresh;
+
+    /// <summary>True while the preview is shown at design time.</summary>
+    property PreviewVisible: Boolean read GetPreviewVisible;
 
     /// <summary>The number of shapes that the skeleton draws now.</summary>
     property ShapeCount: Integer read GetShapeCount;
     /// <summary>The shapes that the skeleton draws now, in the coordinates of the target.</summary>
     property Shapes[Index: Integer]: TS4YSkeletonShape read GetShape;
   published
-    /// <summary>True: the skeleton is shown over the target. At design time it only keeps the value: nothing is shown.</summary>
+    /// <summary>True: the skeleton is shown over the target. At design time it only keeps the value: the preview is shown with the command of the context menu of the component.</summary>
     property Active: Boolean read FActive write SetActive default False;
     /// <summary>How the shapes move: shimmer, pulse or nothing.</summary>
     property Animation: TS4YSkeletonAnimation read FAnimation write SetAnimation default saShimmer;
@@ -793,7 +801,7 @@ begin
   inherited;
 end;
 
-procedure TS4YSkeleton.Activate;
+procedure TS4YSkeleton.Activate(const AFade: Boolean);
 begin
   if (FTarget = nil) or (FCover <> nil) or (FTarget.Parent = nil) then
   begin
@@ -805,15 +813,24 @@ begin
   FCover := TS4YSkeletonCover.Create(nil);
   FCover.Stored := False;
   FCover.Locked := True;
-  FCover.Opacity := 0;
   FCover.OnTick := CoverTick;
+
+  if AFade then
+  begin
+    FCover.Opacity := 0;
+  end;
+
   FTarget.Parent.AddObject(FCover);
   FreeNotification(FCover);
 
   SyncCover;
   ApplyLook;
   Refresh;
-  FCover.Fade(True, FFadeDuration);
+
+  if AFade then
+  begin
+    FCover.Fade(True, FFadeDuration);
+  end;
 end;
 
 procedure TS4YSkeleton.AddControl(const AControl: TControl; const AShapes: TList<TS4YSkeletonShape>);
@@ -1023,9 +1040,19 @@ begin
     end;
   end;
 
-  FCover.HitTest := FBlockInput;
-  FCover.Configure(FAnimation, FDirection, FAnimationDuration, LBase, LHighlight, LBackground,
-    FBackgroundOpacity / C_PERCENT);
+  // The preview of the designer is still and does not take the mouse: the controls under it can be selected
+  if csDesigning in ComponentState then
+  begin
+    FCover.HitTest := False;
+    FCover.Configure(saNone, FDirection, FAnimationDuration, LBase, LHighlight, LBackground,
+      FBackgroundOpacity / C_PERCENT);
+  end
+  else
+  begin
+    FCover.HitTest := FBlockInput;
+    FCover.Configure(FAnimation, FDirection, FAnimationDuration, LBase, LHighlight, LBackground,
+      FBackgroundOpacity / C_PERCENT);
+  end;
 end;
 
 function TS4YSkeleton.AutoKind(const AControl: TControl): TS4YSkeletonShapeKind;
@@ -1138,6 +1165,11 @@ begin
   FShapes := nil;
 end;
 
+function TS4YSkeleton.GetPreviewVisible: Boolean;
+begin
+  Result := (csDesigning in ComponentState) and (FCover <> nil);
+end;
+
 function TS4YSkeleton.GetShape(Index: Integer): TS4YSkeletonShape;
 begin
   Result := FShapes[Index];
@@ -1181,7 +1213,7 @@ begin
 
   if FActive and not (csDesigning in ComponentState) then
   begin
-    Activate;
+    Activate(True);
   end;
 end;
 
@@ -1234,6 +1266,21 @@ begin
       end;
     end;
   end;
+end;
+
+procedure TS4YSkeleton.HidePreview;
+begin
+  if not (csDesigning in ComponentState) or (FCover = nil) then
+  begin
+    Exit;
+  end;
+
+  // At once, without a fade: the preview is not part of the form
+  FCover.OnTick := nil;
+  RemoveFreeNotification(FCover);
+  FCover.Free;
+  FCover := nil;
+  FShapes := nil;
 end;
 
 procedure TS4YSkeleton.Refresh;
@@ -1346,6 +1393,15 @@ begin
   end;
 end;
 
+procedure TS4YSkeleton.ShowPreview;
+begin
+  // The cover is not owned by the form and not stored: it is only drawn, and nothing of it goes to the .fmx
+  if csDesigning in ComponentState then
+  begin
+    Activate(False);
+  end;
+end;
+
 procedure TS4YSkeleton.SetActive(const Value: Boolean);
 begin
   if FActive = Value then
@@ -1363,7 +1419,7 @@ begin
 
   if FActive then
   begin
-    Activate;
+    Activate(True);
   end
   else
   begin
@@ -1485,7 +1541,7 @@ begin
 
   if FActive and not (csLoading in ComponentState) and not (csDesigning in ComponentState) then
   begin
-    Activate;
+    Activate(True);
   end;
 end;
 

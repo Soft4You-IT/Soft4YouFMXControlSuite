@@ -215,6 +215,8 @@
         <DCCReference Include="..\..\Sources\Card\Soft4You.FMX.Controls.Card.Register.pas"/>
         <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Register.pas"/>
         <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Register.pas"/>
+        <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Strings.pas"/>
+        <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Design.pas"/>
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
