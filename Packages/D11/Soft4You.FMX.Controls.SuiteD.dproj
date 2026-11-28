@@ -218,6 +218,7 @@
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Strings.pas"/>
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Design.pas"/>
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas"/>
+        <DCCReference Include="..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
         <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas"/>
@@ -266,6 +267,9 @@
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Skeleton\SkeletonDesign.rc">
             <Form>SkeletonDesign.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Graphics\Rating\RatingDesign.rc">
+            <Form>RatingDesign.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Tag\TagDesign.rc">
             <Form>TagDesign.res</Form>
