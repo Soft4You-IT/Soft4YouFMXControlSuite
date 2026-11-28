@@ -214,6 +214,7 @@
         <DCCReference Include="..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Register.pas"/>
         <DCCReference Include="..\..\Sources\Card\Soft4You.FMX.Controls.Card.Register.pas"/>
         <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Register.pas"/>
+        <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
         <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas"/>
@@ -256,6 +257,9 @@
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Toast\ToastDesign.rc">
             <Form>ToastDesign.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Graphics\Snackbar\SnackbarDesign.rc">
+            <Form>SnackbarDesign.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Tag\TagDesign.rc">
             <Form>TagDesign.res</Form>

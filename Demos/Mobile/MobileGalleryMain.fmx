@@ -1765,11 +1765,122 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object SnackbarTab: TTabItem
+        IsSelected = False
+        Text = 'Snackbar'
+        object SnackbarScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object SnackbarTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YSnackbar'
+          end
+          object SnackbarHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'A message with a kind, an icon and an action. Tap it or drag it sideways to close it.'
+          end
+          object SuccessSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show a success message'
+            OnClick = SuccessSnackbarButtonClick
+          end
+          object ActionSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show a message with an action'
+            OnClick = ActionSnackbarButtonClick
+          end
+          object KindsSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show the four kinds'
+            OnClick = KindsSnackbarButtonClick
+          end
+          object SavingSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Start "Saving..." (stays)'
+            OnClick = SavingSnackbarButtonClick
+          end
+          object DoneSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Close it with its id'
+            OnClick = DoneSnackbarButtonClick
+          end
+          object CloseSnackbarButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Close all'
+            OnClick = CloseSnackbarButtonClick
+          end
+          object SnackbarActionLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'No action pressed yet'
+          end
+          object SnackbarClosedLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 40
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'No message has gone yet'
+          end
+        end
+      end
     end
   end
   object GalleryToast: TS4YToast
     OnClose = GalleryToastClose
     Left = 24
+    Top = 24
+  end
+  object GallerySnackbar: TS4YSnackbar
+    OnAction = GallerySnackbarAction
+    OnClose = GallerySnackbarClose
+    Left = 64
     Top = 24
   end
   object StepsTimer: TTimer

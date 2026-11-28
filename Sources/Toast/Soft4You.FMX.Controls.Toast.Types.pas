@@ -31,6 +31,22 @@ type
     tpBottomRight
   );
 
+  /// <summary>
+  /// Why a toast or a snackbar has gone.
+  /// </summary>
+  /// <remarks>
+  /// tcrTimeout: its time was over.
+  /// tcrDismissed: the user closed it (a tap or a click, the close button, a swipe).
+  /// tcrAction: the user pressed its action.
+  /// tcrCommand: the code closed it (<c>Close</c> or <c>CloseAll</c>).
+  /// </remarks>
+  TS4YToastCloseReason = (
+    tcrTimeout,
+    tcrDismissed,
+    tcrAction,
+    tcrCommand
+  );
+
 implementation
 
 end.

@@ -83,5 +83,5 @@ With `UseNativeOnAndroid = True`, on Android `Show` calls `Toast.makeText` of th
 ## Limits
 
 - The toast belongs to the form: when the application is in the background nobody sees it, and the native dialogs of the system (the `TDialogService` ones on a phone) are drawn over it. On Android `UseNativeOnAndroid` avoids both, with the limits above.
-- On Android and iOS the toast is placed in the area of the form. If the form extends under the status bar or the navigation bar of the system, increase `Margin` to keep the toast out of them.
-- There is no sound or announcement for the screen readers.
+- On Android and iOS the toast is placed in the area of the form, over the virtual keyboard when it is open. If the form extends under the status bar or the navigation bar of the system, increase `Margin` to keep the toast out of them.
+- There is no sound or announcement for the screen readers. For a message that TalkBack reads see `TS4YSnackbar`, and for a message with an action too.

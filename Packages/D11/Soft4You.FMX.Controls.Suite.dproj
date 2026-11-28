@@ -264,6 +264,9 @@
         <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Queue.pas"/>
         <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Engine.pas"/>
         <DCCReference Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.pas"/>
+        <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.View.pas"/>
+        <DCCReference Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -450,6 +453,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.iOS.rc">
             <Form>Soft4You.FMX.Controls.Toast.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Mac.rc">
+            <Form>Soft4You.FMX.Controls.Snackbar.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Win.rc">
+            <Form>Soft4You.FMX.Controls.Snackbar.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Android.rc">
+            <Form>Soft4You.FMX.Controls.Snackbar.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.iOS.rc">
+            <Form>Soft4You.FMX.Controls.Snackbar.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>

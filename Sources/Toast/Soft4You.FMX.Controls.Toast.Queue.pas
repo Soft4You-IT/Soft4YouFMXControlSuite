@@ -13,17 +13,21 @@ unit Soft4You.FMX.Controls.Toast.Queue;
 interface
 
 uses
-  System.Generics.Collections;
+  System.Generics.Collections,
+
+  Soft4You.FMX.Controls.Toast.Types;
 
 type
   /// <summary>
-  /// A message of the queue of the toasts.
+  /// A message of the queue of the toasts. A class can derive from it to carry more data (the kind and the action of a snackbar).
   /// </summary>
   TS4YToastEntry = class
   private
     FClosing: Boolean;
+    FCloseReason: TS4YToastCloseReason;
     FData: TObject;
     FDuration: Integer;
+    FId: Integer;
     FMessage: string;
     FPaused: Boolean;
     FRemaining: Integer;
@@ -32,10 +36,14 @@ type
 
     /// <summary>True when the toast is going away (its animation is running): the queue does not expire it again.</summary>
     property Closing: Boolean read FClosing write FClosing;
+    /// <summary>Why the message goes away. The queue sets tcrTimeout when the time is over; whoever closes it sets the other reasons.</summary>
+    property CloseReason: TS4YToastCloseReason read FCloseReason write FCloseReason;
     /// <summary>An object of the user interface tied to the message (the view of the toast). The queue does not own it.</summary>
     property Data: TObject read FData write FData;
     /// <summary>How many milliseconds the message stays visible. Zero or less: until it is closed.</summary>
     property Duration: Integer read FDuration;
+    /// <summary>The number that identifies the message, from 1, unique in the application: every message takes the next one, also when it waits.</summary>
+    property Id: Integer read FId;
     /// <summary>The text of the message.</summary>
     property Message: string read FMessage;
     /// <summary>True when the time does not run (the mouse is over the toast).</summary>
@@ -73,11 +81,17 @@ type
     destructor Destroy; override;
 
     /// <summary>Adds a message: it becomes visible when there is a place, else it waits. Returns the entry, which is valid until it is removed.</summary>
-    function Add(const AMessage: string; const ADuration: Integer): TS4YToastEntry;
+    function Add(const AMessage: string; const ADuration: Integer): TS4YToastEntry; overload;
+    /// <summary>Adds an entry that the caller has made (of a derived class): the queue owns it from now on. Returns the same entry.</summary>
+    function Add(const AEntry: TS4YToastEntry): TS4YToastEntry; overload;
     /// <summary>Lets the time go by: the visible messages that are not paused lose the milliseconds, and the ones that reach zero are closed (<c>OnExpire</c>).</summary>
     procedure Advance(const AElapsed: Integer);
     /// <summary>Forgets the messages that wait for a place.</summary>
     procedure ClearPending;
+    /// <summary>Takes a message that waits away from the queue and gives it to the caller, who frees it. Nil when no message that waits has the id.</summary>
+    function ExtractPending(const AId: Integer): TS4YToastEntry;
+    /// <summary>The visible message with the id, or nil.</summary>
+    function FindVisible(const AId: Integer): TS4YToastEntry;
     /// <summary>Takes a visible message away and frees it, and shows the next one that waits. It does nothing for an entry that is not visible.</summary>
     procedure Remove(const AEntry: TS4YToastEntry);
 
@@ -98,8 +112,14 @@ type
 
 implementation
 
+uses
+  System.SyncObjs;
+
 const
   C_DEFAULT_MAX_VISIBLE = 3;
+
+var
+  GLastId: Integer;
 
 { TS4YToastEntry }
 
@@ -107,8 +127,10 @@ constructor TS4YToastEntry.Create(const AMessage: string; const ADuration: Integ
 begin
   inherited Create;
 
-  FMessage := AMessage;
+  FCloseReason := tcrCommand;
   FDuration := ADuration;
+  FId := TInterlocked.Increment(GLastId);
+  FMessage := AMessage;
   FRemaining := ADuration;
 end;
 
@@ -133,7 +155,12 @@ end;
 
 function TS4YToastQueue.Add(const AMessage: string; const ADuration: Integer): TS4YToastEntry;
 begin
-  Result := TS4YToastEntry.Create(AMessage, ADuration);
+  Result := Add(TS4YToastEntry.Create(AMessage, ADuration));
+end;
+
+function TS4YToastQueue.Add(const AEntry: TS4YToastEntry): TS4YToastEntry;
+begin
+  Result := AEntry;
   FPending.Add(Result);
   ShowPending;
 end;
@@ -156,6 +183,7 @@ begin
       begin
         LEntry.FRemaining := 0;
         LEntry.Closing := True;
+        LEntry.CloseReason := tcrTimeout;
 
         if Assigned(FOnExpire) then
         begin
@@ -169,6 +197,38 @@ end;
 procedure TS4YToastQueue.ClearPending;
 begin
   FPending.Clear;
+end;
+
+function TS4YToastQueue.ExtractPending(const AId: Integer): TS4YToastEntry;
+var
+  LEntry: TS4YToastEntry;
+begin
+  Result := nil;
+
+  for LEntry in FPending do
+  begin
+    if LEntry.Id = AId then
+    begin
+      Result := FPending.Extract(LEntry);
+      Exit;
+    end;
+  end;
+end;
+
+function TS4YToastQueue.FindVisible(const AId: Integer): TS4YToastEntry;
+var
+  LEntry: TS4YToastEntry;
+begin
+  Result := nil;
+
+  for LEntry in FVisible do
+  begin
+    if LEntry.Id = AId then
+    begin
+      Result := LEntry;
+      Exit;
+    end;
+  end;
 end;
 
 function TS4YToastQueue.GetPendingCount: Integer;
