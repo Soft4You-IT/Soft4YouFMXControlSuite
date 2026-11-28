@@ -77,6 +77,12 @@ type
     procedure TestClearPendingForgetsWaitingMessages;
     [Test]
     procedure TestRemoveOfUnknownEntryDoesNothing;
+    [Test]
+    procedure TestIdsAreUniqueAndIncreasing;
+    [Test]
+    procedure TestExtractPendingGivesTheEntry;
+    [Test]
+    procedure TestFindVisibleByIdAndReasonOfTimeout;
   end;
 
   [TestFixture]
@@ -286,6 +292,55 @@ begin
   finally
     LEntry.Free;
   end;
+end;
+
+procedure TToastQueueTests.TestExtractPendingGivesTheEntry;
+var
+  LEntry: TS4YToastEntry;
+  LWaiting: TS4YToastEntry;
+begin
+  FQueue.MaxVisible := 1;
+  FQueue.Add('One', 1000);
+  LWaiting := FQueue.Add('Two', 1000);
+
+  LEntry := FQueue.ExtractPending(LWaiting.Id);
+  try
+    Assert.AreSame(LWaiting, LEntry);
+    Assert.AreEqual(0, FQueue.PendingCount);
+    Assert.IsNull(FQueue.ExtractPending(LWaiting.Id));
+    // A message that is visible is not taken away
+    Assert.IsNull(FQueue.ExtractPending(FQueue.Visible[0].Id));
+  finally
+    LEntry.Free;
+  end;
+end;
+
+procedure TToastQueueTests.TestFindVisibleByIdAndReasonOfTimeout;
+var
+  LEntry: TS4YToastEntry;
+begin
+  LEntry := FQueue.Add('One', 100);
+
+  Assert.AreSame(LEntry, FQueue.FindVisible(LEntry.Id));
+  Assert.IsNull(FQueue.FindVisible(LEntry.Id + 1000));
+
+  FQueue.Advance(200);
+
+  Assert.IsTrue(LEntry.CloseReason = tcrTimeout);
+end;
+
+procedure TToastQueueTests.TestIdsAreUniqueAndIncreasing;
+var
+  LFirst: TS4YToastEntry;
+  LSecond: TS4YToastEntry;
+begin
+  FQueue.MaxVisible := 1;
+  LFirst := FQueue.Add('One', 1000);
+  LSecond := FQueue.Add('Two', 1000);
+
+  // The message that waits has its id too
+  Assert.IsTrue(LFirst.Id > 0);
+  Assert.IsTrue(LSecond.Id > LFirst.Id);
 end;
 
 procedure TToastQueueTests.TestZeroDurationNeverExpires;
