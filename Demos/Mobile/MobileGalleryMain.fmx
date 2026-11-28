@@ -1870,11 +1870,136 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object SkeletonTab: TTabItem
+        IsSelected = False
+        Text = 'Skeleton'
+        object SkeletonScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object SkeletonTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YSkeleton'
+          end
+          object SkeletonHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Grey shapes with a band of light over a panel while its data load: made from the controls of the panel.'
+          end
+          object SkeletonLoadButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Load the profile (2 s)'
+            OnClick = SkeletonLoadButtonClick
+          end
+          object SkeletonToggleButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show or hide the skeleton'
+            OnClick = SkeletonToggleButtonClick
+          end
+          object SkeletonPanel: TLayout
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 300
+            Size.PlatformDefault = False
+            object SkeletonAvatar: TCircle
+              Fill.Color = xFF8FA3BF
+              Position.X = 8
+              Position.Y = 8
+              Size.Width = 56
+              Size.Height = 56
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+            end
+              object SkeletonNameLabel: TLabel
+                Position.X = 80
+                Position.Y = 10
+                Size.Width = 280
+                Size.Height = 24
+                Size.PlatformDefault = False
+                StyledSettings = [Family, FontColor]
+                TextSettings.Font.Size = 16
+                TextSettings.Font.StyleExt = {00070000000000000004000000}
+                Text = 'Anna Verdi'
+              end
+              object SkeletonRoleLabel: TLabel
+                Position.X = 80
+                Position.Y = 38
+                Size.Width = 280
+                Size.Height = 20
+                Size.PlatformDefault = False
+                Text = 'Customer since 2021'
+              end
+              object SkeletonDescriptionLabel: TLabel
+                Position.X = 8
+                Position.Y = 80
+                Size.Width = 352
+                Size.Height = 60
+                Size.PlatformDefault = False
+                TextSettings.WordWrap = True
+                Text = 'Anna orders every month and prefers to be contacted by email. Her last order was delivered on time.'
+              end
+            object SkeletonPhoto: TRectangle
+              Fill.Color = xFFC9D6E8
+              Position.X = 8
+              Position.Y = 152
+              Size.Width = 352
+              Size.Height = 90
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+            end
+            object SkeletonButton: TButton
+              Position.X = 8
+              Position.Y = 254
+              Size.Width = 140
+              Size.Height = 36
+              Size.PlatformDefault = False
+              Text = 'Message'
+            end
+          end
+        end
+      end
     end
   end
   object GalleryToast: TS4YToast
     OnClose = GalleryToastClose
     Left = 24
+    Top = 24
+  end
+  object GallerySkeleton: TS4YSkeleton
+    Target = SkeletonPanel
+    Left = 104
+    Top = 24
+  end
+  object SkeletonTimer: TTimer
+    Enabled = False
+    Interval = 2000
+    OnTimer = SkeletonTimerTimer
+    Left = 144
     Top = 24
   end
   object GallerySnackbar: TS4YSnackbar

@@ -1,0 +1,419 @@
+object SkeletonDemoForm: TSkeletonDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YSkeleton demo'
+  Position = ScreenCenter
+  ClientHeight = 700
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object DemoSkeleton: TS4YSkeleton
+    Target = ProfilePanel
+    Left = 24
+    Top = 24
+  end
+  object LoadTimer: TTimer
+    Enabled = False
+    Interval = 2000
+    OnTimer = LoadTimerTimer
+    Left = 64
+    Top = 24
+  end
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 700.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object LoadButton: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 19
+      Text = 'Load the profile (2 s)'
+      OnClick = LoadButtonClick
+    end
+    object ProfilePanel: TLayout
+      Position.X = 32.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 440.000000000000000000
+      Size.Height = 360.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 20
+      object AvatarCircle: TCircle
+        Fill.Color = xFF8FA3BF
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+      end
+      object NameLabel: TLabel
+        Position.X = 96.000000000000000000
+        Position.Y = 18.000000000000000000
+        Size.Width = 320.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        StyledSettings = [Family, FontColor]
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        Text = 'Anna Verdi'
+        TabOrder = 21
+      end
+      object RoleLabel: TLabel
+        Position.X = 96.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 320.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Customer since 2021'
+        TabOrder = 22
+      end
+      object DescriptionLabel: TLabel
+        Position.X = 16.000000000000000000
+        Position.Y = 96.000000000000000000
+        Size.Width = 400.000000000000000000
+        Size.Height = 70.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = True
+        Text = 'Anna is a customer since 2021. She orders every month and prefers to be contacted by email. Her last order was delivered on time and she asked for a copy of the invoice.'
+        TabOrder = 23
+      end
+      object PhotoRectangle: TRectangle
+        Fill.Color = xFFC9D6E8
+        Position.X = 16.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 190.000000000000000000
+        Size.Height = 110.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+      end
+      object DetailsLayout: TLayout
+        Position.X = 224.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 110.000000000000000000
+        Size.PlatformDefault = False
+      object OrdersLabel: TLabel
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Orders: 42'
+        TabOrder = 24
+      end
+      object LastOrderLabel: TLabel
+        Position.X = 0.000000000000000000
+        Position.Y = 30.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Last order: today'
+        TabOrder = 25
+      end
+      object CityLabel: TLabel
+        Position.X = 0.000000000000000000
+        Position.Y = 60.000000000000000000
+        Size.Width = 192.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'City: Milano'
+        TabOrder = 26
+      end
+      end
+      object MessageButton: TButton
+        Position.X = 16.000000000000000000
+        Position.Y = 310.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 27
+        Text = 'Message'
+      end
+      object FollowButton: TButton
+        Position.X = 148.000000000000000000
+        Position.Y = 310.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 28
+        Text = 'Follow'
+      end
+    end
+    object HintLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 448.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      TabOrder = 29
+      Text = 'The skeleton is made from the controls of the panel: the labels get lines (the description three, the last one shorter), the circle a circle, the buttons and the picture rectangles, and the layout its labels. The controls are not touched: the skeleton is drawn over them.'
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 700.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object AnimationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Animation'
+    end
+    object AnimationComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Shimmer'
+        'Pulse'
+        'None')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = AnimationComboBoxChange
+    end
+    object DirectionLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Direction of the shimmer'
+    end
+    object DirectionComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Left to right'
+        'Right to left')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = DirectionComboBoxChange
+    end
+    object DurationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Duration of the animation (ms)'
+    end
+    object DurationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 5
+      Cursor = crIBeam
+      Max = 10000.000000000000000000
+      Min = 200.000000000000000000
+      Increment = 100.000000000000000000
+      Value = 1500.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = DurationSpinBoxChange
+    end
+    object CornerRadiusLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Corner radius'
+    end
+    object CornerRadiusSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 7
+      Cursor = crIBeam
+      Max = 20.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 1.000000000000000000
+      Value = 4.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = CornerRadiusSpinBoxChange
+    end
+    object LineHeightLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Height of a line of text (%)'
+    end
+    object LineHeightSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 9
+      Cursor = crIBeam
+      Max = 100.000000000000000000
+      Min = 20.000000000000000000
+      Increment = 5.000000000000000000
+      Value = 70.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = LineHeightSpinBoxChange
+    end
+    object LastLineLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Width of the last line (%)'
+    end
+    object LastLineSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 11
+      Cursor = crIBeam
+      Max = 100.000000000000000000
+      Min = 20.000000000000000000
+      Increment = 5.000000000000000000
+      Value = 60.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = LastLineSpinBoxChange
+    end
+    object OpacityLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      Text = 'Opacity of the background (%)'
+    end
+    object OpacitySpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 13
+      Cursor = crIBeam
+      Max = 100.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 10.000000000000000000
+      Value = 100.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = OpacitySpinBoxChange
+    end
+    object ColorsLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 14
+      Text = 'Colors'
+    end
+    object ColorsComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Automatic'
+        'Blue'
+        'Pink')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 15
+      OnChange = ColorsComboBoxChange
+    end
+    object ActiveCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 16
+      IsChecked = False
+      Text = 'Active'
+      OnChange = ActiveCheckBoxChange
+    end
+    object BlockInputCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      IsChecked = True
+      Text = 'Block the mouse and the touch'
+      OnChange = BlockInputCheckBoxChange
+    end
+    object DarkCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 18
+      IsChecked = False
+      Text = 'Dark background'
+      OnChange = DarkCheckBoxChange
+    end
+  end
+end

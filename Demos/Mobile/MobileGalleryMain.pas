@@ -36,6 +36,7 @@ uses
   Soft4You.FMX.Controls.Toast.Types,
   Soft4You.FMX.Controls.Snackbar,
   Soft4You.FMX.Controls.Snackbar.Types,
+  Soft4You.FMX.Controls.Skeleton,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -208,6 +209,21 @@ type
     CloseSnackbarButton: TButton;
     SnackbarActionLabel: TLabel;
     SnackbarClosedLabel: TLabel;
+    SkeletonTab: TTabItem;
+    SkeletonScrollBox: TVertScrollBox;
+    SkeletonTitleLabel: TLabel;
+    SkeletonHintLabel: TLabel;
+    SkeletonLoadButton: TButton;
+    SkeletonToggleButton: TButton;
+    SkeletonPanel: TLayout;
+    SkeletonAvatar: TCircle;
+    SkeletonNameLabel: TLabel;
+    SkeletonRoleLabel: TLabel;
+    SkeletonDescriptionLabel: TLabel;
+    SkeletonPhoto: TRectangle;
+    SkeletonButton: TButton;
+    GallerySkeleton: TS4YSkeleton;
+    SkeletonTimer: TTimer;
     GallerySnackbar: TS4YSnackbar;
     GalleryToast: TS4YToast;
     StepsTimer: TTimer;
@@ -300,6 +316,9 @@ type
     procedure SavingSnackbarButtonClick(Sender: TObject);
     procedure SuccessSnackbarButtonClick(Sender: TObject);
     procedure CloseToastButtonClick(Sender: TObject);
+    procedure SkeletonLoadButtonClick(Sender: TObject);
+    procedure SkeletonTimerTimer(Sender: TObject);
+    procedure SkeletonToggleButtonClick(Sender: TObject);
     procedure GallerySnackbarAction(Sender: TObject; const AId: Integer);
     procedure GallerySnackbarClose(Sender: TObject; const AId: Integer; const AReason: TS4YToastCloseReason);
     procedure GalleryTabControlChange(Sender: TObject);
@@ -689,6 +708,25 @@ end;
 procedure TMobileGalleryForm.CloseSnackbarButtonClick(Sender: TObject);
 begin
   GallerySnackbar.CloseAll;
+end;
+
+procedure TMobileGalleryForm.SkeletonLoadButtonClick(Sender: TObject);
+begin
+  // The skeleton shows for two seconds, as if the data were being loaded
+  GallerySkeleton.Active := True;
+  SkeletonTimer.Enabled := True;
+end;
+
+procedure TMobileGalleryForm.SkeletonTimerTimer(Sender: TObject);
+begin
+  SkeletonTimer.Enabled := False;
+  GallerySkeleton.Active := False;
+end;
+
+procedure TMobileGalleryForm.SkeletonToggleButtonClick(Sender: TObject);
+begin
+  SkeletonTimer.Enabled := False;
+  GallerySkeleton.Active := not GallerySkeleton.Active;
 end;
 
 procedure TMobileGalleryForm.CloseToastButtonClick(Sender: TObject);

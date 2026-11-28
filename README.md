@@ -27,6 +27,7 @@ Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on W
 |  | `TS4YCard` | A card: a container with a header (title, subtitle and controls at its start and its end), a content area, a footer and a shadow of three heights, that can also work as a button. The controls of the header and of the footer are chosen from the form in lists of the card | [Docs\Card](Docs/Card/README.md) |
 |  | `TS4YToast` | A toast: a short text message that appears over the form, stays for a few seconds and goes away by itself. The messages that arrive together are stacked, the others wait in a queue; position, time, animation and look (a style for each platform) can be set, and a tap closes the toast | [Docs\Toast](Docs/Toast/README.md) |
 |  | `TS4YSnackbar` | A message over the form with a kind (information, success, warning, danger) that gives it an icon and a color, and an optional action such as *Undo*. `Show` returns an id for `Close`, the event tells why the message went (time, user, action, code), and on a phone the message can be dragged away. It uses the layer and the queue of the toast | [Docs\Snackbar](Docs/Snackbar/README.md) |
+|  | `TS4YSkeleton` | Grey shapes, with a band of light that crosses them, that take the place of the content of a container while its data are loaded. The shapes are made from the controls of the container (lines for the labels, circles, rectangles), with rules for a control or a class, an event and manual shapes tied to a control | [Docs\Skeleton](Docs/Skeleton/README.md) |
 |  | `TS4YLayout`, `TS4YFlowLayout` | Layouts that take the size of their content. `TS4YLayout` is a `TLayout` with `AutoSize` and limits on its size; `TS4YFlowLayout` is a `TFlowLayout` whose height follows its lines of controls, so that what is below it moves when the controls wrap | [Docs\Layouts](Docs/Layouts/README.md) |
 |  | `TS4YComboBox` | A `TComboBox` that the user cannot change when it is read only or when its binding is not in edit mode: the mouse wheel, the drop down and the keys do nothing | [Docs\ComboBox](Docs/ComboBox/README.md) |
 |  | `TS4YButton` | A button that is both a `TButton` and a `TSpeedButton`: focus, `Default` and `Cancel`, toggle with groups of buttons that release each other, and it can be put inside a `TEdit` as one of its buttons | [Docs\Button](Docs/Button/README.md) |
@@ -56,6 +57,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Card` | Unit of the card (`TS4YCard`), with its styles and resource scripts |
 | `Sources\Toast` | Unit of the toast (`TS4YToast`), with its queue, its layer over the form, its styles and resource scripts |
 | `Sources\Snackbar` | Unit of the snackbar (`TS4YSnackbar`), with its view, its styles and resource scripts; it uses the units of `Sources\Toast` |
+| `Sources\Skeleton` | Unit of the skeleton (`TS4YSkeleton`), with the clock shared by the skeletons and the cover that draws the shapes |
 | `Sources\Expander` | Units of the Expander control (`TS4YExpander`), with its styles and resource scripts |
 | `Sources\ColorSelector` | Units of the ColorSelector control (`TS4YColorSelector`) and the types of its event |
 | `Sources\StepProgressBar` | Units of the StepProgressBar control (`TS4YStepProgressBar`) and its types, with its styles and resource scripts |
@@ -79,6 +81,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Demos\Card` | Sample FMX application with `TS4YCard`: a card with a title, a subtitle, an avatar and a button in the header and two buttons in the footer, the elevations, a clickable card, and the settings to change them, with buttons that add and remove controls of the footer |
 | `Demos\Toast` | Sample FMX application with `TS4YToast`: buttons that show a message, five messages together, a long one, one that stays until it is tapped and one without a component, and the settings (position, time, number of toasts together, width, margin, animation, pause) |
 | `Demos\Snackbar` | Sample FMX application with `TS4YSnackbar`: messages of the four kinds, one with an action, one that is closed by the code with its id, a queue, and the settings (position, time, number of messages together, width, margin, animation, close button, pause) |
+| `Demos\Skeleton` | Sample FMX application with `TS4YSkeleton`: a profile that is loaded for two seconds under the skeleton, and the settings (animation, direction, time, radius, height of the lines, colors, opacity, dark background) |
 | `Demos\Mobile` | Gallery of all the controls for the phones (Android, and Windows to try it on the computer): one page for each family of controls, changed with a swipe, with the HTML editor and the virtual keyboard, the filters of the grid, the expanders and the camera button of the avatar to use by hand, and gauges, charts and steps moved by timers |
 | `Demos\Grid` | Sample FMX application with `TS4YGrid`: a list of objects filtered by the application with the operators of the filters, with the settings of the filter row, of the footer and of the order, a `TFDMemTable` filtered and sorted through the LiveBindings, and a dark style of a style book |
 | `Docs\HTMLEditor` | Documentation of the HTML editor: [`README.md`](Docs/HTMLEditor/README.md) (installation, properties, methods, events), [`DeveloperGuide.md`](Docs/HTMLEditor/DeveloperGuide.md) (how to use the control, behaviour and warnings), `Architecture.md` (internals) |
@@ -94,6 +97,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Docs\Card` | Documentation of the card: [`README.md`](Docs/Card/README.md) |
 | `Docs\Toast` | Documentation of the toast: [`README.md`](Docs/Toast/README.md) |
 | `Docs\Snackbar` | Documentation of the snackbar: [`README.md`](Docs/Snackbar/README.md) |
+| `Docs\Skeleton` | Documentation of the skeleton: [`README.md`](Docs/Skeleton/README.md) |
 | `Docs\Expander` | Documentation of the Expander control: [`README.md`](Docs/Expander/README.md) |
 | `Docs\StepProgressBar` | Documentation of the StepProgressBar control: [`README.md`](Docs/StepProgressBar/README.md) |
 | `Docs\Gauges` | Documentation of the gauges: [`README.md`](Docs/Gauges/README.md) |
@@ -108,6 +112,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Tests\Card` | DUnitX tests of `TS4YCard` |
 | `Tests\Toast` | DUnitX tests of `TS4YToast` |
 | `Tests\Snackbar` | DUnitX tests of `TS4YSnackbar` |
+| `Tests\Skeleton` | DUnitX tests of `TS4YSkeleton` |
 
 ---
 
@@ -132,7 +137,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 
