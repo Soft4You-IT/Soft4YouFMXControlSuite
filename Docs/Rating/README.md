@@ -4,7 +4,7 @@ A rating: a row of stars that shows a value or lets the user choose it, for the 
 
 - **Any decimals**: `Value` goes from 0 to `MaxValue` and can have decimals (4.3): the last star that has a part of the value is filled in proportion. A value set by the code is never rounded.
 - **Choice of the user**: `Step` is how the user chooses the value: 1 whole stars, 0.5 half stars, 0.1 tenths, 0 any value, following the pointer exactly.
-- **Smooth fill**: when the value changes the stars fill (or empty) smoothly, one after the other, up to the new value (`AnimationDuration`).
+- **Smooth fill**: when the value changes the stars fill (or empty) smoothly, one after the other, up to the new value (`Animated`, `AnimationDuration`).
 - **Mouse, finger and keyboard**: with the mouse the stars up to the pointer show a preview before the click; on a phone the finger chooses by tapping and by dragging over the stars; the arrow keys, Home, End and the digits change the value. Touching again the value that is already chosen clears it (`AllowClear`).
 - **Read only**: `ReadOnly` shows the value without mouse, touch, keyboard or focus.
 - **LiveBindings**: `Value` is the value that the links take and give, as the one of a track bar (see below).
@@ -54,6 +54,7 @@ ProductRating.Value := 4.3;   // four stars and three tenths of the fifth
 | `Step` | 1 | How the user chooses the value: 1, 0.5, 0.1, or 0 for any value. It does not round a `Value` set by the code. With the arrow keys, 0 means a step of 0.1 |
 | `ReadOnly` | `False` | Only shows the value: no mouse, touch, keyboard or focus |
 | `AllowClear` | `True` | Touching again the chosen value clears it (the value becomes 0), so that the user can say "not rated" |
+| `Animated` | `True` | `False`: the stars change at once when the value changes, whatever `AnimationDuration` |
 | `AnimationDuration` | 200 | Milliseconds that the stars take to fill when the value changes. 0: no animation. While the user drags, the value follows the pointer with no delay |
 | `StarSize` | 0 | The size of a star. 0: the one of the style (22, and larger on a phone) |
 | `Spacing` | 4 | The space between two stars |
@@ -104,6 +105,40 @@ The default style is `S4YRatingStyle`, linked into the package. A style of your 
 | `focus` | The frame around the stars when the control has the focus |
 
 To change the shape of the stars, copy the style and put another path in the part `star`: the control scales it to the size of the star.
+
+The part `focus` is a rectangle that the control shows around the stars while it has the focus (with Tab, or after a click) and hides when it loses it. The default style draws, for each platform, a frame of 2 pixels in the accent color of the platform, 3 pixels outside the stars. The control reads nothing from the part: color, thickness, corners and distance are the ones of the style.
+
+### Example: another look for the focus
+
+Add a `TStyleBook` to the form (the property `StyleBook` of the form), open its editor and add a style named `S4YRatingStyle`, or load a file with this content, which is the part `focus` of the default style with a thicker dashed orange frame, farther from the stars:
+
+```
+object TStyleContainer
+  object TLayout
+    StyleName = 'S4YRatingStyle'
+    Align = Contents
+    HitTest = False
+    object TRectangle
+      StyleName = 'focus'
+      Align = Contents
+      HitTest = False
+      Margins.Left = -5
+      Margins.Top = -5
+      Margins.Right = -5
+      Margins.Bottom = -5
+      Visible = False
+      Fill.Kind = None
+      Stroke.Color = xFFE8590C
+      Stroke.Thickness = 3
+      Stroke.Dash = Dash
+      XRadius = 8
+      YRadius = 8
+    end
+  end
+end
+```
+
+A style of your own replaces the default one as a whole: the parts that it does not have (here `star`, `emptycolor`, `filledcolor` and `hovercolor`) take the values of the unit, which are not the ones of the style of the platform. To change only the focus and keep the rest, start from the default style (`Sources\Rating\Soft4You.FMX.Controls.Rating.<Platform>.style`) and change in it the part `focus`.
 
 ## Limits
 

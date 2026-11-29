@@ -20,7 +20,7 @@ uses
   Data.Bind.Components,
   Data.Bind.ObjectScope,
   Fmx.Bind.Editors,
-  Soft4You.FMX.Controls.Rating;
+  Soft4You.FMX.Controls.Rating, FMX.Edit;
 
 type
   // A product of the list that the rating is bound to
@@ -77,7 +77,9 @@ type
     ColorsComboBox: TComboBox;
     AllowClearCheckBox: TCheckBox;
     ReadOnlyCheckBox: TCheckBox;
+    AnimatedCheckBox: TCheckBox;
     procedure AllowClearCheckBoxChange(Sender: TObject);
+    procedure AnimatedCheckBoxChange(Sender: TObject);
     procedure AnimationSpinBoxChange(Sender: TObject);
     procedure ClearButtonClick(Sender: TObject);
     procedure ColorsComboBoxChange(Sender: TObject);
@@ -124,6 +126,11 @@ end;
 procedure TRatingDemoForm.AllowClearCheckBoxChange(Sender: TObject);
 begin
   DemoRating.AllowClear := AllowClearCheckBox.IsChecked;
+end;
+
+procedure TRatingDemoForm.AnimatedCheckBoxChange(Sender: TObject);
+begin
+  DemoRating.Animated := AnimatedCheckBox.IsChecked;
 end;
 
 procedure TRatingDemoForm.AnimationSpinBoxChange(Sender: TObject);

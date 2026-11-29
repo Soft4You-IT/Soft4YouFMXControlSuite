@@ -2,15 +2,15 @@ object RatingDemoForm: TRatingDemoForm
   Left = 0
   Top = 0
   Caption = 'TS4YRating demo'
-  Position = ScreenCenter
   ClientHeight = 680
   ClientWidth = 900
+  Position = ScreenCenter
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
-  DesignerMasterStyle = 0
   OnCreate = FormCreate
   OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
   object DemoLayout: TLayout
     Align = Client
     Size.Width = 580.000000000000000000
@@ -20,8 +20,9 @@ object RatingDemoForm: TRatingDemoForm
     object DemoRating: TS4YRating
       Position.X = 32.000000000000000000
       Position.Y = 48.000000000000000000
-      Value = 3.4
+      StyleLookup = 'DemoRatingStyle1'
       TabOrder = 16
+      Value = 3.400000095367432000
       OnChange = DemoRatingChange
     end
     object ValueResultLabel: TLabel
@@ -30,8 +31,8 @@ object RatingDemoForm: TRatingDemoForm
       Size.Width = 500.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 17
       Text = 'Value: 3.4'
+      TabOrder = 17
     end
     object RandomButton: TButton
       Position.X = 32.000000000000000000
@@ -54,123 +55,126 @@ object RatingDemoForm: TRatingDemoForm
       OnClick = ClearButtonClick
     end
     object ProductsLabel: TLabel
+      StyledSettings = [Family, FontColor]
       Position.X = 32.000000000000000000
       Position.Y = 188.000000000000000000
       Size.Width = 500.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      StyledSettings = [Family, FontColor]
       TextSettings.Font.Size = 14.000000000000000000
       TextSettings.Font.StyleExt = {00070000000000000004000000}
-      TabOrder = 20
       Text = 'Read only, with decimals'
+      TabOrder = 20
     end
-      object ProductALabel: TLabel
-        Position.X = 32.000000000000000000
-        Position.Y = 220.000000000000000000
-        Size.Width = 160.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = 'Desk lamp'
-        TabOrder = 21
-      end
-      object ProductARating: TS4YRating
-        Position.X = 200.000000000000000000
-        Position.Y = 220.000000000000000000
-        ReadOnly = True
-        Value = 4.3
-        TabOrder = 22
-      end
-      object ProductACountLabel: TLabel
-        Position.X = 340.000000000000000000
-        Position.Y = 220.000000000000000000
-        Size.Width = 100.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = '4.3 (128)'
-        TabOrder = 23
-      end
-      object ProductBLabel: TLabel
-        Position.X = 32.000000000000000000
-        Position.Y = 252.000000000000000000
-        Size.Width = 160.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = 'Chair'
-        TabOrder = 24
-      end
-      object ProductBRating: TS4YRating
-        Position.X = 200.000000000000000000
-        Position.Y = 252.000000000000000000
-        ReadOnly = True
-        Value = 3.75
-        TabOrder = 25
-      end
-      object ProductBCountLabel: TLabel
-        Position.X = 340.000000000000000000
-        Position.Y = 252.000000000000000000
-        Size.Width = 100.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = '3.75 (64)'
-        TabOrder = 26
-      end
-      object ProductCLabel: TLabel
-        Position.X = 32.000000000000000000
-        Position.Y = 284.000000000000000000
-        Size.Width = 160.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = 'Notebook'
-        TabOrder = 27
-      end
-      object ProductCRating: TS4YRating
-        Position.X = 200.000000000000000000
-        Position.Y = 284.000000000000000000
-        ReadOnly = True
-        Value = 4.9
-        TabOrder = 28
-      end
-      object ProductCCountLabel: TLabel
-        Position.X = 340.000000000000000000
-        Position.Y = 284.000000000000000000
-        Size.Width = 100.000000000000000000
-        Size.Height = 20.000000000000000000
-        Size.PlatformDefault = False
-        Text = '4.9 (301)'
-        TabOrder = 29
-      end
+    object ProductALabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Desk lamp'
+      TabOrder = 21
+    end
+    object ProductARating: TS4YRating
+      Position.X = 200.000000000000000000
+      Position.Y = 220.000000000000000000
+      ReadOnly = True
+      TabOrder = 22
+      Value = 4.300000190734863000
+    end
+    object ProductACountLabel: TLabel
+      Position.X = 340.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '4.3 (128)'
+      TabOrder = 23
+    end
+    object ProductBLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Chair'
+      TabOrder = 24
+    end
+    object ProductBRating: TS4YRating
+      Position.X = 200.000000000000000000
+      Position.Y = 252.000000000000000000
+      ReadOnly = True
+      TabOrder = 25
+      Value = 3.750000000000000000
+    end
+    object ProductBCountLabel: TLabel
+      Position.X = 340.000000000000000000
+      Position.Y = 252.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '3.75 (64)'
+      TabOrder = 26
+    end
+    object ProductCLabel: TLabel
+      Position.X = 32.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Notebook'
+      TabOrder = 27
+    end
+    object ProductCRating: TS4YRating
+      Position.X = 200.000000000000000000
+      Position.Y = 284.000000000000000000
+      ReadOnly = True
+      TabOrder = 28
+      Value = 4.900000095367432000
+    end
+    object ProductCCountLabel: TLabel
+      Position.X = 340.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '4.9 (301)'
+      TabOrder = 29
+    end
     object LargeLabel: TLabel
+      StyledSettings = [Family, FontColor]
       Position.X = 32.000000000000000000
       Position.Y = 340.000000000000000000
       Size.Width = 500.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      StyledSettings = [Family, FontColor]
       TextSettings.Font.Size = 14.000000000000000000
       TextSettings.Font.StyleExt = {00070000000000000004000000}
-      TabOrder = 30
       Text = 'Large, as on a phone, with half stars'
+      TabOrder = 30
     end
     object LargeRating: TS4YRating
       Position.X = 32.000000000000000000
       Position.Y = 372.000000000000000000
-      Step = 0.5
+      Size.Width = 216.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
       StarSize = 40.000000000000000000
-      Value = 2.5
+      Step = 0.500000000000000000
       TabOrder = 31
+      Value = 2.500000000000000000
     end
     object BoundLabel: TLabel
+      StyledSettings = [Family, FontColor]
       Position.X = 32.000000000000000000
       Position.Y = 440.000000000000000000
       Size.Width = 500.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      StyledSettings = [Family, FontColor]
       TextSettings.Font.Size = 14.000000000000000000
       TextSettings.Font.StyleExt = {00070000000000000004000000}
-      TabOrder = 60
       Text = 'Bound to a list of objects (LiveBindings)'
+      TabOrder = 60
     end
     object BoundNameLabel: TLabel
       Position.X = 32.000000000000000000
@@ -178,8 +182,8 @@ object RatingDemoForm: TRatingDemoForm
       Size.Width = 160.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 61
       Text = 'Name'
+      TabOrder = 61
     end
     object BoundRating: TS4YRating
       Position.X = 200.000000000000000000
@@ -212,8 +216,8 @@ object RatingDemoForm: TRatingDemoForm
       Size.Width = 280.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 65
       Text = 'The field is changed by the rating'
+      TabOrder = 65
     end
     object HintLabel: TLabel
       Position.X = 32.000000000000000000
@@ -221,14 +225,16 @@ object RatingDemoForm: TRatingDemoForm
       Size.Width = 500.000000000000000000
       Size.Height = 80.000000000000000000
       Size.PlatformDefault = False
-      TextSettings.WordWrap = True
+      Text = 
+        'Click or drag on the stars, or use the arrow keys, Home, End and' +
+        ' the digits. With the mouse over the stars a preview shows where' +
+        ' the click would arrive. The fill moves smoothly when the value ' +
+        'changes.'
       TabOrder = 32
-      Text = 'Click or drag on the stars, or use the arrow keys, Home, End and the digits. With the mouse over the stars a preview shows where the click would arrive. The fill moves smoothly when the value changes.'
     end
   end
   object SettingsPanel: TPanel
     Align = Left
-    Position.X = 0.000000000000000000
     Size.Width = 320.000000000000000000
     Size.Height = 680.000000000000000000
     Size.PlatformDefault = False
@@ -238,24 +244,26 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 12.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 0
       Text = 'Value'
+      TabOrder = 0
     end
     object ValueSpinBox: TSpinBox
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       TabOrder = 1
       Cursor = crIBeam
-      DecimalDigits = 2
       Max = 20.000000000000000000
-      Min = 0.000000000000000000
-      Increment = 0.1
-      Value = 3.4
+      Value = 3.000000000000000000
+      Increment = 0.100000001490116100
+      Position.X = 12.000000000000000000
+      Position.Y = 32.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -266,24 +274,27 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 68.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
       Text = 'Number of stars'
+      TabOrder = 2
     end
     object MaxValueSpinBox: TSpinBox
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       TabOrder = 3
       Cursor = crIBeam
       DecimalDigits = 0
-      Max = 20.000000000000000000
       Min = 1.000000000000000000
-      Increment = 1
-      Value = 5
+      Max = 20.000000000000000000
+      Value = 5.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 88.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -294,22 +305,26 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 124.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 4
       Text = 'Step of the user'
+      TabOrder = 4
     end
     object StepComboBox: TComboBox
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       Items.Strings = (
         '1 (whole stars)'
         '0.5 (half stars)'
         '0.1 (tenths)'
         '0 (any value)')
       ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 144.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -321,24 +336,26 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 180.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 6
       Text = 'Size of a star (0 = style)'
+      TabOrder = 6
     end
     object StarSizeSpinBox: TSpinBox
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       TabOrder = 7
       Cursor = crIBeam
       DecimalDigits = 0
       Max = 80.000000000000000000
-      Min = 0.000000000000000000
-      Increment = 2
-      Value = 0
+      Increment = 2.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 200.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -349,24 +366,26 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 236.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 8
       Text = 'Space between the stars'
+      TabOrder = 8
     end
     object SpacingSpinBox: TSpinBox
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       TabOrder = 9
       Cursor = crIBeam
       DecimalDigits = 0
       Max = 40.000000000000000000
-      Min = 0.000000000000000000
-      Increment = 1
-      Value = 4
+      Value = 4.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 256.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -377,24 +396,27 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 292.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 10
       Text = 'Animation (ms)'
+      TabOrder = 10
     end
     object AnimationSpinBox: TSpinBox
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       TabOrder = 11
       Cursor = crIBeam
       DecimalDigits = 0
       Max = 2000.000000000000000000
-      Min = 0.000000000000000000
-      Increment = 50
-      Value = 200
+      Value = 200.000000000000000000
+      Increment = 50.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 312.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -405,21 +427,25 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 348.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 12
       Text = 'Colors'
+      TabOrder = 12
     end
     object ColorsComboBox: TComboBox
       Align = Top
-      Margins.Left = 12.000000000000000000
-      Margins.Right = 12.000000000000000000
       Items.Strings = (
         'Style'
         'Green'
         'Rose')
       ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 368.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -428,14 +454,16 @@ object RatingDemoForm: TRatingDemoForm
     end
     object AllowClearCheckBox: TCheckBox
       Align = Top
+      IsChecked = True
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 404.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 14
-      IsChecked = True
       Text = 'A second tap clears the value'
       OnChange = AllowClearCheckBoxChange
     end
@@ -444,13 +472,29 @@ object RatingDemoForm: TRatingDemoForm
       Margins.Left = 12.000000000000000000
       Margins.Top = 8.000000000000000000
       Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 432.000000000000000000
       Size.Width = 296.000000000000000000
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 15
-      IsChecked = False
       Text = 'Read only'
       OnChange = ReadOnlyCheckBoxChange
+    end
+    object AnimatedCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 460.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 16
+      Text = 'Animated'
+      OnChange = AnimatedCheckBoxChange
     end
   end
 end
