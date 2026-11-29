@@ -1,0 +1,53 @@
+object TLayout
+  StyleName = 'S4YTooltipStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 120.000000000000000000
+  Size.Height = 44.000000000000000000
+  Size.PlatformDefault = False
+  object TCalloutRectangle
+    StyleName = 'background'
+    CalloutLength = 6.000000000000000000
+    CalloutWidth = 12.000000000000000000
+    HitTest = False
+    Padding.Left = 10.000000000000000000
+    Padding.Top = 6.000000000000000000
+    Padding.Right = 10.000000000000000000
+    Padding.Bottom = 6.000000000000000000
+    Size.Width = 120.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xFFECECEC
+    Stroke.Color = xFFC6C6C8
+    Stroke.Thickness = 1.000000000000000000
+    XRadius = 6.000000000000000000
+    YRadius = 6.000000000000000000
+  end
+  object TText
+    StyleName = 'title'
+    HitTest = False
+    Size.Width = 100.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Color = xFF1D1D1F
+    Font.Size = 12.000000000000000000
+    Font.Style = [fsBold]
+    HorzTextAlign = Leading
+    VertTextAlign = Leading
+    WordWrap = True
+    Text = 'title'
+  end
+  object TText
+    StyleName = 'text'
+    HitTest = False
+    Size.Width = 100.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Color = xFF3C3C43
+    Font.Size = 12.000000000000000000
+    HorzTextAlign = Leading
+    VertTextAlign = Leading
+    WordWrap = True
+    Text = 'text'
+  end
+end

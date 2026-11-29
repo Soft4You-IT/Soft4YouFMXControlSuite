@@ -271,6 +271,12 @@
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Engine.pas"/>
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.pas"/>
         <DCCReference Include="..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Placement.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Native.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Strings.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.View.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -481,6 +487,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.iOS.rc">
             <Form>Soft4You.FMX.Controls.Rating.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Mac.rc">
+            <Form>Soft4You.FMX.Controls.Tooltip.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Win.rc">
+            <Form>Soft4You.FMX.Controls.Tooltip.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Android.rc">
+            <Form>Soft4You.FMX.Controls.Tooltip.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.iOS.rc">
+            <Form>Soft4You.FMX.Controls.Tooltip.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>

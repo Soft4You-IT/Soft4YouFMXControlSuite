@@ -1,0 +1,328 @@
+object TooltipDemoForm: TTooltipDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YTooltip demo'
+  Position = ScreenCenter
+  ClientHeight = 640
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  OnCreate = FormCreate
+  object DemoTooltip: TS4YTooltip
+    OnBeforeShow = DemoTooltipBeforeShow
+    Left = 600
+    Top = 560
+  end
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object SaveButton: TButton
+      Hint = 'Save|Saves the document to the disk'
+      Position.X = 20.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 13
+      Text = 'Save'
+    end
+    object TextOnlyButton: TButton
+      Hint = 'A hint with only the text, without a title'
+      Position.X = 240.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 14
+      Text = 'Only the text'
+    end
+    object OpenButton: TButton
+      Hint = 'Open|Opens a document that you saved before'
+      Position.X = 460.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 15
+      Text = 'Open'
+    end
+    object NotesMemo: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Hint = 'Notes|A large control. Set Placed against to the mouse cursor, and the tooltip follows where you are.'
+      Position.X = 20.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 160.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 16
+    end
+    object LongButton: TButton
+      Hint = 'Long hint|This text is long enough to wrap in several lines, because the box is never wider than MaxWidth. The tooltip changes side when it does not fit.'
+      Position.X = 20.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 17
+      Text = 'Long hint'
+    end
+    object NameEdit: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Hint = 'Name|The name of the customer, as it is on the invoice'
+      Position.X = 200.000000000000000000
+      Position.Y = 272.000000000000000000
+      Size.Width = 240.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 18
+    end
+    object NoHintButton: TButton
+      Hint = ''
+      Position.X = 460.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 19
+      Text = 'No hint'
+    end
+    object StatusLabel: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 340.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 20
+      Text = 'The tooltip of the last control that showed one: none'
+    end
+    object HintLabel: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 380.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 100.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      TabOrder = 21
+      Text = 'Leave the mouse on a control for a moment. The text of the tooltip is the Hint of the control: Title|Text, or only the text. The settings on the left change the tooltip of the whole application. Near the edges of the form the tooltip changes side.'
+    end
+    object BottomButton: TButton
+      Hint = 'Bottom edge|Near the bottom of the form the tooltip goes above the control'
+      Position.X = 20.000000000000000000
+      Position.Y = 596.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 22
+      Text = 'Near the bottom'
+    end
+    object RightButton: TButton
+      Hint = 'Right edge|The tooltip is moved inside the form, and the arrow still points at the control'
+      Position.X = 420.000000000000000000
+      Position.Y = 596.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      ShowHint = True
+      TabOrder = 23
+      Text = 'Near the right'
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object ActiveCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      IsChecked = True
+      Text = 'Active'
+      OnChange = ActiveCheckBoxChange
+    end
+    object AnimatedCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      IsChecked = True
+      Text = 'Fade in'
+      OnChange = AnimatedCheckBoxChange
+    end
+    object ShowArrowCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      IsChecked = True
+      Text = 'Arrow'
+      OnChange = ShowArrowCheckBoxChange
+    end
+    object PlacementLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Placement'
+    end
+    object PlacementComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Auto'
+        'Top'
+        'Bottom'
+        'Left'
+        'Right')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = PlacementComboBoxChange
+    end
+    object AnchorLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Placed against'
+    end
+    object AnchorComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'The control'
+        'The mouse cursor')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      OnChange = AnchorComboBoxChange
+    end
+    object ShowDelayLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Delay before it appears (ms)'
+    end
+    object ShowDelaySpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 8
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 5000.000000000000000000
+      Min = 0.000000000000000000
+      Increment = 100
+      Value = 500
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = ShowDelaySpinBoxChange
+    end
+    object AutoHideLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Text = 'Hides itself after (ms)'
+    end
+    object AutoHideSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 10
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 60000.000000000000000000
+      Min = 500.000000000000000000
+      Increment = 500
+      Value = 5000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = AutoHideSpinBoxChange
+    end
+    object MaxWidthLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Text = 'Widest box'
+    end
+    object MaxWidthSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      TabOrder = 12
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Max = 800.000000000000000000
+      Min = 80.000000000000000000
+      Increment = 20
+      Value = 320
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = MaxWidthSpinBoxChange
+    end
+  end
+end
