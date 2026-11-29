@@ -44,6 +44,7 @@ type
     C_MAX_VALUE_LIMIT = 20;
   strict private
     FAllowClear: Boolean;
+    FAnimated: Boolean;
     FAnimation: TFloatAnimation;
     FAnimationDuration: Integer;
     FAutoSize: Boolean;
@@ -70,7 +71,6 @@ type
 
     function ActualStarSize: Single;
     procedure AnimateDisplay(const ATarget: Single; const AAnimate: Boolean);
-    procedure AnimationProcess(Sender: TObject);
     function ApplyValue(const AValue: Single; const AAnimate: Boolean): Boolean;
     function ChangeByUser(const AValue: Single; const AAnimate: Boolean): Boolean;
     function ContentLeft: Single;
@@ -84,6 +84,7 @@ type
     procedure NotifyLinks;
     procedure SetAllowClear(const Value: Boolean);
     procedure SetAnimationDuration(const Value: Integer);
+    procedure SetDisplayValue(const Value: Single);
     procedure SetAutoSize(const Value: Boolean);
     procedure SetEmptyColor(const Value: TAlphaColor);
     procedure SetFilledColor(const Value: TAlphaColor);
@@ -108,6 +109,7 @@ type
     procedure FreeStyle; override;
     function GetData: TValue; override;
     function GetDefaultSize: TSizeF; override;
+    function GetStyleObject: TFmxObject; override;
     procedure KeyDown(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState); override;
     procedure Loaded; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
@@ -120,11 +122,13 @@ type
     destructor Destroy; override;
 
     /// <summary>The value that the stars show now: it goes from the old value to the new one while the animation runs.</summary>
-    property DisplayValue: Single read FDisplayValue;
+    property DisplayValue: Single read FDisplayValue write SetDisplayValue;
   published
     /// <summary>True: touching again the value that is already chosen clears it (the value becomes 0), so that the user can say "not rated". The default is True.</summary>
     property AllowClear: Boolean read FAllowClear write SetAllowClear default True;
     property Align;
+    /// <summary>True: the stars fill or empty smoothly when the value changes. False: they change at once, whatever the duration. The default is True.</summary>
+    property Animated: Boolean read FAnimated write FAnimated default True;
     /// <summary>The milliseconds that the stars take to fill or to empty when the value changes. Zero: no animation. The default is 200.</summary>
     property AnimationDuration: Integer read FAnimationDuration write SetAnimationDuration stored IsAnimationDurationStored;
     property Anchors;
@@ -218,6 +222,7 @@ begin
   inherited;
 
   FAllowClear := True;
+  FAnimated := True;
   FAnimationDuration := C_DEFAULT_ANIMATION_DURATION;
   FAutoSize := True;
   FHoverValue := -1;
@@ -265,7 +270,7 @@ begin
     FAnimation.Stop;
   end;
 
-  if not AAnimate or (FAnimationDuration <= 0) or (csLoading in ComponentState) or (csDesigning in ComponentState) or
+  if not AAnimate or not FAnimated or (FAnimationDuration <= 0) or (csLoading in ComponentState) or (csDesigning in ComponentState) or
     (Scene = nil) then
   begin
     FDisplayValue := ATarget;
@@ -273,12 +278,12 @@ begin
     Exit;
   end;
 
-  // The animation has no property to drive: it only gives the time, and the displayed value is set from it
+  // The animation drives the property DisplayValue (without a property it does not start)
   if FAnimation = nil then
   begin
     FAnimation := TFloatAnimation.Create(Self);
     FAnimation.Parent := Self;
-    FAnimation.OnProcess := AnimationProcess;
+    FAnimation.PropertyName := 'DisplayValue';
     FAnimation.Interpolation := TInterpolationType.Quadratic;
     FAnimation.AnimationType := TAnimationType.Out;
   end;
@@ -287,12 +292,6 @@ begin
   FAnimation.StopValue := ATarget;
   FAnimation.Duration := FAnimationDuration / C_MILLISECONDS_PER_SECOND;
   FAnimation.Start;
-end;
-
-procedure TS4YRating.AnimationProcess(Sender: TObject);
-begin
-  FDisplayValue := FAnimation.StartValue + (FAnimation.StopValue - FAnimation.StartValue) * FAnimation.NormalizedTime;
-  Repaint;
 end;
 
 procedure TS4YRating.ApplyStyle;
@@ -471,6 +470,19 @@ end;
 function TS4YRating.GetData: TValue;
 begin
   Result := FValue;
+end;
+
+function TS4YRating.GetStyleObject: TFmxObject;
+begin
+  // The style named by StyleLookup or, when it is empty, the one named after the class, in the
+  // style book or in the active style; never the style of the parent class.
+  Result := LookupStyleObject(Self, GetStyleContext, Scene, StyleLookup, GetDefaultStyleLookupName, '', True);
+
+  // The style linked into the package is used when no other style is found.
+  if not Assigned(Result) then
+  begin
+    Result := TStyleStreaming.LoadFromResource(HInstance, GetDefaultStyleLookupName, RT_RCDATA);
+  end;
 end;
 
 function TS4YRating.GetDefaultSize: TSizeF;
@@ -745,6 +757,12 @@ end;
 procedure TS4YRating.SetAllowClear(const Value: Boolean);
 begin
   FAllowClear := Value;
+end;
+
+procedure TS4YRating.SetDisplayValue(const Value: Single);
+begin
+  FDisplayValue := Value;
+  Repaint;
 end;
 
 procedure TS4YRating.SetAnimationDuration(const Value: Integer);

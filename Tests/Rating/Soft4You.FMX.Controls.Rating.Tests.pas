@@ -115,6 +115,10 @@ type
     [Test]
     procedure TestDisplayValueFollowsWithoutAnimation;
     [Test]
+    procedure TestAnimationReachesTheValueInAShownForm;
+    [Test]
+    procedure TestAnimatedOffShowsTheValueAtOnce;
+    [Test]
     procedure TestStreaming;
   end;
 
@@ -356,6 +360,57 @@ begin
   FRating.Value := 3.7;
 
   Assert.AreEqual(3.7, Double(FRating.DisplayValue), 0.0001);
+end;
+
+procedure TRatingTests.TestAnimationReachesTheValueInAShownForm;
+var
+  LForm: TForm;
+  LRating: TS4YRating;
+  LStart: Cardinal;
+begin
+  // With a scene the stars fill with an animation: the shown value has to arrive at the value
+  LForm := TForm.CreateNew(nil);
+  try
+    LRating := TS4YRating.Create(LForm);
+    LRating.Parent := LForm;
+    LForm.Show;
+    Application.ProcessMessages;
+    Assert.IsNotNull(LRating.Scene);
+
+    LRating.Value := 4.3;
+    LStart := TThread.GetTickCount;
+
+    while (Abs(LRating.DisplayValue - 4.3) > 0.001) and (TThread.GetTickCount - LStart < 2000) do
+    begin
+      Application.ProcessMessages;
+      TThread.Sleep(5);
+    end;
+
+    Assert.AreEqual(4.3, Double(LRating.DisplayValue), 0.001);
+  finally
+    LForm.Free;
+  end;
+end;
+
+procedure TRatingTests.TestAnimatedOffShowsTheValueAtOnce;
+var
+  LForm: TForm;
+  LRating: TS4YRating;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LRating := TS4YRating.Create(LForm);
+    LRating.Parent := LForm;
+    LForm.Show;
+    Application.ProcessMessages;
+    LRating.Animated := False;
+
+    LRating.Value := 4.3;
+
+    Assert.AreEqual(4.3, Double(LRating.DisplayValue), 0.001);
+  finally
+    LForm.Free;
+  end;
 end;
 
 procedure TRatingTests.TestDragFollowsThePointerAndDoesNotClear;
