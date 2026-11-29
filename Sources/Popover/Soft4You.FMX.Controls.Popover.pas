@@ -38,65 +38,29 @@ type
     var CanClose: Boolean) of object;
 
   /// <summary>
-  /// The base of the frames that a popover shows: the frame of the application is derived from it, and it is designed in the designer of the frames, outside the form.
+  /// What a frame that a popover shows can implement, to know what happens to the popover: that it opened, that it is about to close and that it closed. The frame is an ordinary frame, designed in the designer of the frames, and it needs the interface only if it wants to be told.
   /// </summary>
-  /// <remarks>
-  /// The popover puts the frame in a box with an arrow. The frame can have a <c>Title</c> and a close button, that the box shows in a header, and it knows the popover (<c>Popover</c>) and the control that opened it (<c>Target</c>), and can close it (<c>ClosePopover</c>). The virtual methods <c>DoPopoverShow</c>, <c>DoPopoverClosing</c> and <c>DoPopoverClosed</c>, and the events with the same names, tell the frame what happens to the popover.
-  /// A frame of the application is made in the IDE as any frame, and its ancestor is changed in the source from <c>TFrame</c> to <c>TS4YPopoverFrame</c>.
-  /// </remarks>
-  TS4YPopoverFrame = class(TFrame)
-  strict private
-    FOnPopoverClosed: TS4YPopoverClosedEvent;
-    FOnPopoverClosing: TS4YPopoverClosingEvent;
-    FOnPopoverShow: TNotifyEvent;
-    FShowCloseButton: Boolean;
-    FTitle: string;
-
-    function GetTarget: TControl;
-  private
-    FPopover: TS4YPopover;
-  protected
-    /// <summary>The popover closed: it fires <c>OnPopoverClosed</c>.</summary>
-    procedure DoPopoverClosed(const AReason: TS4YPopoverCloseReason); virtual;
-    /// <summary>The popover is about to close: it fires <c>OnPopoverClosing</c>. <c>CanClose</c> False keeps it open.</summary>
-    procedure DoPopoverClosing(const AReason: TS4YPopoverCloseReason; var CanClose: Boolean); virtual;
-    /// <summary>The popover opened and shows the frame: it fires <c>OnPopoverShow</c>.</summary>
-    procedure DoPopoverShow; virtual;
-  public
-    /// <summary>Closes the popover that shows the frame.</summary>
-    procedure ClosePopover;
-    /// <summary>Esc closes the popover when the frame has the focus.</summary>
-    procedure KeyDown(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState); override;
-
-    /// <summary>The popover that shows the frame; nil if the frame is not shown by one.</summary>
-    property Popover: TS4YPopover read FPopover;
-    /// <summary>The control that the popover was opened for; nil when the popover is closed or was opened at a point.</summary>
-    property Target: TControl read GetTarget;
-  published
-    /// <summary>True: the header of the box has a button that closes the popover. The default is False.</summary>
-    property ShowCloseButton: Boolean read FShowCloseButton write FShowCloseButton default False;
-    /// <summary>The title in the header of the box. Without a title and without the close button there is no header.</summary>
-    property Title: string read FTitle write FTitle;
-
-    /// <summary>The popover has closed.</summary>
-    property OnPopoverClosed: TS4YPopoverClosedEvent read FOnPopoverClosed write FOnPopoverClosed;
-    /// <summary>The popover is about to close: <c>CanClose</c> False keeps it open.</summary>
-    property OnPopoverClosing: TS4YPopoverClosingEvent read FOnPopoverClosing write FOnPopoverClosing;
-    /// <summary>The popover has opened and shows the frame.</summary>
-    property OnPopoverShow: TNotifyEvent read FOnPopoverShow write FOnPopoverShow;
+  IS4YPopoverContent = interface
+    ['{6D3B1E52-5A0C-4C7E-9B1D-2F8A7C41E9A3}']
+    /// <summary>The popover opened and shows the frame: <c>APopover</c> is the popover, that the frame can close (<c>APopover.Close</c>) and ask for the control it opened for (<c>APopover.Target</c>).</summary>
+    procedure PopoverShown(const APopover: TS4YPopover);
+    /// <summary>The popover is about to close, for <c>AReason</c>: <c>CanClose</c> False keeps it open.</summary>
+    procedure PopoverClosing(const AReason: TS4YPopoverCloseReason; var CanClose: Boolean);
+    /// <summary>The popover closed, for <c>AReason</c>.</summary>
+    procedure PopoverClosed(const AReason: TS4YPopoverCloseReason);
   end;
 
-  /// <summary>The class of the frames that a popover can show.</summary>
-  TS4YPopoverFrameClass = class of TS4YPopoverFrame;
+  /// <summary>The class of the frames that a popover can show: any frame of the application.</summary>
+  TS4YPopoverContentClass = class of TFrame;
 
   /// <summary>Makes the frame that the popover shows: <c>AContent</c> is made with the popover (<c>Sender</c>) as owner, and the popover frees it.</summary>
-  TS4YPopoverCreateContentEvent = procedure(Sender: TObject; var AContent: TS4YPopoverFrame) of object;
+  TS4YPopoverCreateContentEvent = procedure(Sender: TObject; var AContent: TFrame) of object;
 
   /// <summary>
   /// A popover: a box with an arrow, shown next to a control, that holds a frame of the application with what the user needs (a filter, a form, a menu of choices).
   /// </summary>
   /// <remarks>
-  /// The popover is a component that is put in a form, and it opens from the code, in the event that you choose: <c>Popover.Open(Button)</c> in the <c>OnClick</c> of a button. The frame is the class <c>ContentClass</c> (a descendant of <c>TS4YPopoverFrame</c>, designed in the designer of the frames) or the one made by <c>OnCreateContent</c>; it is made at the first opening.
+  /// The popover is a component that is put in a form, and it opens from the code, in the event that you choose: <c>Popover.Open(Button)</c> in the <c>OnClick</c> of a button. The frame is the class <c>ContentClass</c> (any frame of the application, designed in the designer of the frames) or the one made by <c>OnCreateContent</c>; it is made at the first opening.
   /// The box is shown in a layer over the form, so that it is not cut by the panels of the form: below the control, above it, or on the sides (<c>Placement</c>), moved inside the form, with the arrow that points at the control. Only one popover is open at a time. A click outside closes it, and the click does not reach the control below. Esc closes it too.
   /// The look comes from the style <c>S4YPopoverStyle</c>: background with the arrow, header, title, close button and the line under the header.
   /// </remarks>
@@ -109,8 +73,8 @@ type
     FAnimationDuration: Integer;
     FCacheContent: Boolean;
     FCloseOnOutsideClick: Boolean;
-    FContent: TS4YPopoverFrame;
-    FContentClass: TS4YPopoverFrameClass;
+    FContent: TFrame;
+    FContentClass: TS4YPopoverContentClass;
     FIsOpen: Boolean;
     FLayer: TS4YOverlayLayer;
     FOnBeforeClose: TS4YPopoverClosingEvent;
@@ -119,9 +83,11 @@ type
     FOnShow: TNotifyEvent;
     FPlacement: TS4YTooltipPlacement;
     FShowArrow: Boolean;
+    FShowCloseButton: Boolean;
     FStyleLookup: string;
     FTarget: TControl;
     FTimer: TTimer;
+    FTitle: string;
     FVeil: TRectangle;
     FView: TS4YPopoverView;
     // The popover that is open: one for the application (class fields go after the others)
@@ -152,9 +118,9 @@ type
     procedure Toggle(const AControl: TControl);
 
     /// <summary>The frame that the popover shows; nil before the first opening, and after the close when <c>CacheContent</c> is False.</summary>
-    property Content: TS4YPopoverFrame read FContent;
+    property Content: TFrame read FContent;
     /// <summary>The class of the frame that the popover shows. Set it before the first opening, usually in the <c>OnCreate</c> of the form; <c>OnCreateContent</c> makes the frame instead when it is handled.</summary>
-    property ContentClass: TS4YPopoverFrameClass read FContentClass write FContentClass;
+    property ContentClass: TS4YPopoverContentClass read FContentClass write FContentClass;
     /// <summary>True while the popover is open.</summary>
     property IsOpen: Boolean read FIsOpen;
     /// <summary>The control that the popover was opened for; nil when it is closed or was opened at a point.</summary>
@@ -172,8 +138,12 @@ type
     property Placement: TS4YTooltipPlacement read FPlacement write FPlacement default tplAuto;
     /// <summary>True: the box has an arrow that points to the control. The default is True.</summary>
     property ShowArrow: Boolean read FShowArrow write FShowArrow default True;
+    /// <summary>True: the header of the box has a button that closes the popover. The default is False.</summary>
+    property ShowCloseButton: Boolean read FShowCloseButton write FShowCloseButton default False;
     /// <summary>The name of the style of the box. Empty (the default): <c>S4YPopoverStyle</c>.</summary>
     property StyleLookup: string read FStyleLookup write FStyleLookup;
+    /// <summary>The title in the header of the box. Without a title and without the close button there is no header.</summary>
+    property Title: string read FTitle write FTitle;
 
     /// <summary>The popover is about to close: <c>CanClose</c> False keeps it open.</summary>
     property OnBeforeClose: TS4YPopoverClosingEvent read FOnBeforeClose write FOnBeforeClose;
@@ -203,66 +173,6 @@ const
   C_EDGE_MARGIN = 4;
   C_TIMER_INTERVAL = 50;
 
-{ TS4YPopoverFrame }
-
-procedure TS4YPopoverFrame.ClosePopover;
-begin
-  if FPopover <> nil then
-  begin
-    FPopover.Close;
-  end;
-end;
-
-procedure TS4YPopoverFrame.DoPopoverClosed(const AReason: TS4YPopoverCloseReason);
-begin
-  if Assigned(FOnPopoverClosed) then
-  begin
-    FOnPopoverClosed(Self, AReason);
-  end;
-end;
-
-procedure TS4YPopoverFrame.DoPopoverClosing(const AReason: TS4YPopoverCloseReason; var CanClose: Boolean);
-begin
-  if Assigned(FOnPopoverClosing) then
-  begin
-    FOnPopoverClosing(Self, AReason, CanClose);
-  end;
-end;
-
-procedure TS4YPopoverFrame.DoPopoverShow;
-begin
-  if Assigned(FOnPopoverShow) then
-  begin
-    FOnPopoverShow(Self);
-  end;
-end;
-
-function TS4YPopoverFrame.GetTarget: TControl;
-begin
-  if FPopover <> nil then
-  begin
-    Result := FPopover.Target;
-  end
-  else
-  begin
-    Result := nil;
-  end;
-end;
-
-procedure TS4YPopoverFrame.KeyDown(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState);
-begin
-  // Esc closes the popover when the frame has the focus
-  if (Key = vkEscape) and (FPopover <> nil) and FPopover.IsOpen then
-  begin
-    Key := 0;
-    FPopover.CloseWithReason(pcrEscape, False);
-  end
-  else
-  begin
-    inherited;
-  end;
-end;
-
 { TS4YPopover }
 
 procedure TS4YPopover.CloseButtonClick(Sender: TObject);
@@ -278,6 +188,7 @@ end;
 function TS4YPopover.CloseWithReason(const AReason: TS4YPopoverCloseReason; const Force: Boolean): Boolean;
 var
   LAllow: Boolean;
+  LContent: IS4YPopoverContent;
 begin
   Result := not FIsOpen;
 
@@ -291,9 +202,9 @@ begin
 
   if not Force then
   begin
-    if FContent <> nil then
+    if Supports(FContent, IS4YPopoverContent, LContent) then
     begin
-      FContent.DoPopoverClosing(AReason, LAllow);
+      LContent.PopoverClosing(AReason, LAllow);
     end;
 
     if LAllow and Assigned(FOnBeforeClose) then
@@ -323,7 +234,11 @@ begin
   begin
     // The frame leaves the box: it is kept, or freed, according to CacheContent
     FContent.Parent := nil;
-    FContent.DoPopoverClosed(AReason);
+
+    if Supports(FContent, IS4YPopoverContent, LContent) then
+    begin
+      LContent.PopoverClosed(AReason);
+    end;
 
     if not FCacheContent then
     begin
@@ -377,7 +292,6 @@ begin
     raise EInvalidOperation.CreateFmt(S_POPOVER_NO_CONTENT, [Name]);
   end;
 
-  FContent.FPopover := Self;
   FContent.FreeNotification(Self);
 end;
 
@@ -394,7 +308,6 @@ begin
   // A frame that the application made with another owner is freed here
   if (FContent <> nil) and (FContent.Owner <> Self) then
   begin
-    FContent.FPopover := nil;
     FreeAndNil(FContent);
   end;
 
@@ -404,6 +317,7 @@ end;
 procedure TS4YPopover.DoOpen(const AForm: TCommonCustomForm; const ATarget: TControl; const AAnchor: TRectF);
 var
   LBounds: TRectF;
+  LContent: IS4YPopoverContent;
   LResult: TS4YTooltipPlacementResult;
   LSize: TSizeF;
 begin
@@ -450,7 +364,7 @@ begin
 
   FView.BringToFront;
   FView.StyleLookup := FStyleLookup;
-  FView.Setup(FContent.Title, FContent.ShowCloseButton, TSizeF.Create(FContent.Width, FContent.Height), FShowArrow);
+  FView.Setup(FTitle, FShowCloseButton, TSizeF.Create(FContent.Width, FContent.Height), FShowArrow);
 
   // The frame goes into the box
   FContent.Align := TAlignLayout.None;
@@ -495,7 +409,10 @@ begin
   FOpenPopover := Self;
   FTimer.Enabled := True;
 
-  FContent.DoPopoverShow;
+  if Supports(FContent, IS4YPopoverContent, LContent) then
+  begin
+    LContent.PopoverShown(Self);
+  end;
 
   if Assigned(FOnShow) then
   begin

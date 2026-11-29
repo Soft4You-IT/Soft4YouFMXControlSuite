@@ -11,6 +11,8 @@ object PopoverDemoForm: TPopoverDemoForm
   DesignerMasterStyle = 0
   OnCreate = FormCreate
   object FilterPopover: TS4YPopover
+    ShowCloseButton = True
+    Title = 'Filters'
     OnClose = PopoverClose
     Left = 600
     Top = 560

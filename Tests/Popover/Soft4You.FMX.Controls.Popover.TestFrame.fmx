@@ -2,8 +2,6 @@ object TestFrame: TTestFrame
   Size.Width = 200.000000000000000000
   Size.Height = 100.000000000000000000
   Size.PlatformDefault = False
-  ShowCloseButton = True
-  Title = 'Test title'
   object InnerButton: TButton
     Position.X = 10.000000000000000000
     Position.Y = 10.000000000000000000

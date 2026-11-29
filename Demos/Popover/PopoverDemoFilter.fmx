@@ -2,8 +2,6 @@ object FilterFrame: TFilterFrame
   Size.Width = 260.000000000000000000
   Size.Height = 180.000000000000000000
   Size.PlatformDefault = False
-  ShowCloseButton = True
-  Title = 'Filters'
   object ActiveCheckBox: TCheckBox
     Position.X = 0.000000000000000000
     Position.Y = 0.000000000000000000

@@ -20,16 +20,44 @@ uses
   FMX.StdCtrls,
   FMX.Types,
 
-  Soft4You.FMX.Controls.Popover;
+  Soft4You.FMX.Controls.Popover,
+  Soft4You.FMX.Controls.Popover.Types;
 
 type
-  // A frame of an application: it descends from the base of the popover, and its controls are in the .fmx
-  TTestFrame = class(TS4YPopoverFrame)
+  // A frame of an application: an ordinary frame that implements the interface, and its controls are in the .fmx
+  TTestFrame = class(TFrame, IS4YPopoverContent)
     InnerButton: TButton;
+  strict private
+    FPopover: TS4YPopover;
+  public
+    procedure ClosePopover;
+    procedure PopoverClosed(const AReason: TS4YPopoverCloseReason);
+    procedure PopoverClosing(const AReason: TS4YPopoverCloseReason; var CanClose: Boolean);
+    procedure PopoverShown(const APopover: TS4YPopover);
+
+    property Popover: TS4YPopover read FPopover;
   end;
 
 implementation
 
 {$R *.fmx}
+
+procedure TTestFrame.ClosePopover;
+begin
+  FPopover.Close;
+end;
+
+procedure TTestFrame.PopoverClosed(const AReason: TS4YPopoverCloseReason);
+begin
+end;
+
+procedure TTestFrame.PopoverClosing(const AReason: TS4YPopoverCloseReason; var CanClose: Boolean);
+begin
+end;
+
+procedure TTestFrame.PopoverShown(const APopover: TS4YPopover);
+begin
+  FPopover := APopover;
+end;
 
 end.

@@ -44,7 +44,7 @@ type
 
     procedure BeforeClose(Sender: TObject; const AReason: TS4YPopoverCloseReason; var CanClose: Boolean);
     procedure Closed(Sender: TObject; const AReason: TS4YPopoverCloseReason);
-    procedure CreateContent(Sender: TObject; var AContent: TS4YPopoverFrame);
+    procedure CreateContent(Sender: TObject; var AContent: TFrame);
     procedure Shown(Sender: TObject);
 
     property CanClose: Boolean read FCanClose write FCanClose;
@@ -94,8 +94,6 @@ type
     [Test]
     procedure TestNoVeilWithoutCloseOnOutsideClick;
     [Test]
-    procedure TestEscapeInTheFrameCloses;
-    [Test]
     procedure TestCloseButtonCloses;
     [Test]
     procedure TestOnlyOneIsOpen;
@@ -110,7 +108,7 @@ type
     [Test]
     procedure TestOpenAtAPoint;
     [Test]
-    procedure TestTheFrameKnowsTheTarget;
+    procedure TestTheFrameKnowsThePopover;
   end;
 
 implementation
@@ -135,7 +133,7 @@ begin
   FCanClose := True;
 end;
 
-procedure TEventLog.CreateContent(Sender: TObject; var AContent: TS4YPopoverFrame);
+procedure TEventLog.CreateContent(Sender: TObject; var AContent: TFrame);
 begin
   AContent := TTestFrame.Create(TComponent(Sender));
 end;
@@ -217,6 +215,8 @@ begin
   FPopover := TS4YPopover.Create(nil);
   FPopover.Animated := False;
   FPopover.ContentClass := TTestFrame;
+  FPopover.ShowCloseButton := True;
+  FPopover.Title := 'Test title';
   FPopover.OnBeforeClose := FLog.BeforeClose;
   FPopover.OnClose := FLog.Closed;
   FPopover.OnShow := FLog.Shown;
@@ -248,7 +248,7 @@ end;
 
 procedure TPopoverTests.TestCacheContentKeepsTheFrame;
 var
-  LFirst: TS4YPopoverFrame;
+  LFirst: TFrame;
 begin
   FPopover.Open(FButton);
   LFirst := FPopover.Content;
@@ -305,21 +305,6 @@ begin
   end;
 end;
 
-procedure TPopoverTests.TestEscapeInTheFrameCloses;
-var
-  LKey: Word;
-  LKeyChar: WideChar;
-begin
-  FPopover.Open(FButton);
-  LKey := vkEscape;
-  LKeyChar := #0;
-
-  FPopover.Content.KeyDown(LKey, LKeyChar, []);
-
-  Assert.IsFalse(FPopover.IsOpen);
-  Assert.AreEqual(Ord(pcrEscape), Ord(FLog.LastReason));
-end;
-
 procedure TPopoverTests.TestEventsTellTheReason;
 begin
   FPopover.Open(FButton);
@@ -337,7 +322,7 @@ begin
   FPopover.Open(FButton);
 
   // A button of the frame: "Apply"
-  FPopover.Content.ClosePopover;
+  (FPopover.Content as TTestFrame).ClosePopover;
 
   Assert.IsFalse(FPopover.IsOpen);
   Assert.AreEqual(Ord(pcrCode), Ord(FLog.LastReason));
@@ -453,12 +438,12 @@ begin
   Assert.IsTrue(LView.Position.X + LView.Width <= FForm.ClientWidth + 0.5, 'The box goes out of the form');
 end;
 
-procedure TPopoverTests.TestTheFrameKnowsTheTarget;
+procedure TPopoverTests.TestTheFrameKnowsThePopover;
 begin
   FPopover.Open(FButton);
 
-  Assert.AreSame(FButton, FPopover.Content.Target);
-  Assert.AreSame(FPopover, FPopover.Content.Popover);
+  Assert.AreSame(FButton, FPopover.Target);
+  Assert.AreSame(FPopover, (FPopover.Content as TTestFrame).Popover);
 end;
 
 procedure TPopoverTests.TestTheHeaderMakesTheBoxTaller;
