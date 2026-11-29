@@ -101,6 +101,7 @@ contains
   Soft4You.FMX.Controls.Skeleton.Types in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Types.pas',
   Soft4You.FMX.Controls.Skeleton.Engine in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Engine.pas',
   Soft4You.FMX.Controls.Skeleton in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.pas',
+  Soft4You.FMX.Controls.Rating in '..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.pas',
   Soft4You.FMX.Controls.Tag.Types in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas',
   Soft4You.FMX.Controls.Tag in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas',
   Soft4You.FMX.Controls.Chip in '..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas',

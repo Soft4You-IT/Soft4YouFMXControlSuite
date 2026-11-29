@@ -1983,6 +1983,112 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object RatingTab: TTabItem
+        IsSelected = False
+        Text = 'Rating'
+        object RatingScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object RatingTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YRating'
+          end
+          object RatingHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Tap or drag over the stars. Tap the same value again to clear it.'
+          end
+          object GalleryRatingLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            StyledSettings = [Family, FontColor]
+            TextSettings.Font.Size = 14
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Your rating (half stars)'
+          end
+          object GalleryRatingHolder: TLayout
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 52
+            Size.PlatformDefault = False
+            object GalleryRating: TS4YRating
+              Step = 0.5
+              StarSize = 44.000000000000000000
+              Value = 3.5
+              OnChange = GalleryRatingChange
+            end
+          end
+          object GalleryRatingValueLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Value: 3.5'
+          end
+          object ReadOnlyRatingLabel: TLabel
+            Align = Top
+            Margins.Top = 16
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            StyledSettings = [Family, FontColor]
+            TextSettings.Font.Size = 14
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Read only, with decimals'
+          end
+          object ReadOnlyRatingHolder: TLayout
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 32
+            Size.PlatformDefault = False
+            object ReadOnlyRating: TS4YRating
+              ReadOnly = True
+              Value = 4.3
+            end
+          end
+          object RatingRandomButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Fill to a random value'
+            OnClick = RatingRandomButtonClick
+          end
+          object RatingClearButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Clear'
+            OnClick = RatingClearButtonClick
+          end
+        end
+      end
     end
   end
   object GalleryToast: TS4YToast

@@ -33,6 +33,9 @@
         <Projects Include="Skeleton\S4YSkeletonTests.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Rating\S4YRatingTests.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -95,6 +98,15 @@
     <Target Name="S4YExpanderTests:Make">
         <MSBuild Projects="Expander\S4YExpanderTests.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YRatingTests">
+        <MSBuild Projects="Rating\S4YRatingTests.dproj"/>
+    </Target>
+    <Target Name="S4YRatingTests:Clean">
+        <MSBuild Projects="Rating\S4YRatingTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YRatingTests:Make">
+        <MSBuild Projects="Rating\S4YRatingTests.dproj" Targets="Make"/>
+    </Target>
     <Target Name="S4YSkeletonTests">
         <MSBuild Projects="Skeleton\S4YSkeletonTests.dproj"/>
     </Target>
@@ -132,13 +144,13 @@
         <MSBuild Projects="Card\S4YCardTests.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests;S4YCardTests;S4YToastTests;S4YSnackbarTests;S4YSkeletonTests"/>
+        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests;S4YCardTests;S4YToastTests;S4YSnackbarTests;S4YSkeletonTests;S4YRatingTests"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean;S4YCardTests:Clean;S4YToastTests:Clean;S4YSnackbarTests:Clean;S4YSkeletonTests:Clean"/>
+        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean;S4YCardTests:Clean;S4YToastTests:Clean;S4YSnackbarTests:Clean;S4YSkeletonTests:Clean;S4YRatingTests:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make;S4YCardTests:Make;S4YToastTests:Make;S4YSnackbarTests:Make;S4YSkeletonTests:Make"/>
+        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make;S4YCardTests:Make;S4YToastTests:Make;S4YSnackbarTests:Make;S4YSkeletonTests:Make;S4YRatingTests:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
