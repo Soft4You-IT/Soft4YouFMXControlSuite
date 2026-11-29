@@ -77,6 +77,7 @@
         </DelphiCompile>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Placement.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Layer.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Native.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Strings.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.View.pas"/>

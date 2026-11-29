@@ -9,6 +9,7 @@ uses
   DUnitX.TestFramework,
   Soft4You.FMX.Controls.Tooltip.Types in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Types.pas',
   Soft4You.FMX.Controls.Tooltip.Placement in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Placement.pas',
+  Soft4You.FMX.Controls.Tooltip.Layer in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Layer.pas',
   Soft4You.FMX.Controls.Tooltip.Native in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Native.pas',
   Soft4You.FMX.Controls.Tooltip.Strings in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Strings.pas',
   Soft4You.FMX.Controls.Tooltip.View in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.View.pas',

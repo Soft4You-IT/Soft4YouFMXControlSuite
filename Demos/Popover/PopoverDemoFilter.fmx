@@ -1,0 +1,59 @@
+object FilterFrame: TFilterFrame
+  Size.Width = 260.000000000000000000
+  Size.Height = 180.000000000000000000
+  Size.PlatformDefault = False
+  ShowCloseButton = True
+  Title = 'Filters'
+  object ActiveCheckBox: TCheckBox
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    IsChecked = True
+    Text = 'Only active customers'
+  end
+  object CategoryLabel: TLabel
+    Position.X = 0.000000000000000000
+    Position.Y = 32.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Text = 'Category'
+  end
+  object CategoryComboBox: TComboBox
+    Items.Strings = (
+      'All'
+      'Retail'
+      'Wholesale')
+    ItemIndex = 0
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+  end
+  object ApplyButton: TButton
+    Position.X = 0.000000000000000000
+    Position.Y = 148.000000000000000000
+    Size.Width = 126.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    Text = 'Apply'
+    OnClick = ApplyButtonClick
+  end
+  object ClearButton: TButton
+    Position.X = 134.000000000000000000
+    Position.Y = 148.000000000000000000
+    Size.Width = 126.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    Text = 'Clear'
+    OnClick = ClearButtonClick
+  end
+end

@@ -1,0 +1,220 @@
+object PopoverDemoForm: TPopoverDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YPopover demo'
+  Position = ScreenCenter
+  ClientHeight = 640
+  ClientWidth = 900
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  OnCreate = FormCreate
+  object FilterPopover: TS4YPopover
+    OnClose = PopoverClose
+    Left = 600
+    Top = 560
+  end
+  object InfoPopover: TS4YPopover
+    OnClose = PopoverClose
+    Left = 640
+    Top = 560
+  end
+  object MenuPopover: TS4YPopover
+    OnClose = MenuPopoverClose
+    Left = 680
+    Top = 560
+  end
+  object DemoLayout: TLayout
+    Align = Client
+    Size.Width = 580.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object FilterButton: TButton
+      Position.X = 20.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Filters'
+      OnClick = FilterButtonClick
+    end
+    object InfoButton1: TButton
+      Position.X = 160.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Info 1'
+      OnClick = InfoButtonClick
+    end
+    object InfoButton2: TButton
+      Position.X = 270.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Info 2'
+      OnClick = InfoButtonClick
+    end
+    object InfoButton3: TButton
+      Position.X = 380.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Text = 'Info 3'
+      OnClick = InfoButtonClick
+    end
+    object ContextPanel: TPanel
+      Position.X = 20.000000000000000000
+      Position.Y = 140.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      OnMouseUp = ContextPanelMouseUp
+      object ContextLabel: TLabel
+        Position.X = 16.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 500.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Right click here to open the menu popover at the mouse.'
+      end
+    end
+    object StatusLabel: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 360.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Text = 'The last popover closed: none'
+    end
+    object HintLabel: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 400.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = True
+      TabOrder = 12
+      Text = 'Each popover is a component that shows a frame of the application, designed in the designer of the frames. It opens from the code, in the event that you choose: here the OnClick of the buttons. Filters has a header with a title and a close button; the three info buttons share one popover; the menu opens at a point. A click outside, or Esc, closes it. Near the edges of the form the box changes side.'
+    end
+    object RightButton: TButton
+      Position.X = 460.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 13
+      Text = 'Near the right'
+      OnClick = InfoButtonClick
+    end
+    object BottomButton: TButton
+      Position.X = 20.000000000000000000
+      Position.Y = 596.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 14
+      Text = 'Near the bottom'
+      OnClick = InfoButtonClick
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Position.X = 0.000000000000000000
+    Size.Width = 320.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object PlacementLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Placement'
+    end
+    object PlacementComboBox: TComboBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Items.Strings = (
+        'Auto'
+        'Top'
+        'Bottom'
+        'Left'
+        'Right')
+      ItemIndex = 0
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = PlacementComboBoxChange
+    end
+    object ShowArrowCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      IsChecked = True
+      Text = 'Arrow'
+      OnChange = ShowArrowCheckBoxChange
+    end
+    object AnimatedCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      IsChecked = True
+      Text = 'Fade in'
+      OnChange = AnimatedCheckBoxChange
+    end
+    object CloseOnOutsideClickCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      IsChecked = True
+      Text = 'A click outside closes it'
+      OnChange = CloseOnOutsideClickCheckBoxChange
+    end
+    object CacheContentCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      IsChecked = True
+      Text = 'Keep the frame between the openings'
+      OnChange = CacheContentCheckBoxChange
+    end
+  end
+end

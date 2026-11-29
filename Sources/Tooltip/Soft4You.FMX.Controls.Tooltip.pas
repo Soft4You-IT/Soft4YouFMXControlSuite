@@ -17,9 +17,9 @@ uses
   System.Diagnostics,
 
   FMX.Controls,
-  FMX.Layouts,
   FMX.Types,
 
+  Soft4You.FMX.Controls.Tooltip.Layer,
   Soft4You.FMX.Controls.Tooltip.Types,
   Soft4You.FMX.Controls.Tooltip.View;
 
@@ -56,7 +56,7 @@ type
     FControl: TControl;
     FHideWatch: TStopwatch;
     FHooked: Boolean;
-    FLayer: TLayout;
+    FLayer: TS4YOverlayLayer;
     FMaxWidth: Integer;
     FOnBeforeShow: TS4YTooltipBeforeShowEvent;
     FPlacement: TS4YTooltipPlacement;
@@ -208,21 +208,22 @@ end;
 
 procedure TS4YTooltip.EnsureLayer(const AForm: TFmxObject);
 begin
-  if (FLayer <> nil) and (FLayer.Parent = AForm) then
+  // The layer over the whole form, shared with the popover: the tooltip is not cut by the panels of the form
+  FLayer := TS4YOverlayLayer.ForForm(AForm);
+  FLayer.FreeNotification(Self);
+
+  // The view lives in the layer of the form where the tooltip is shown
+  if (FView <> nil) and (FView.Parent <> FLayer) then
   begin
-    Exit;
+    FreeAndNil(FView);
   end;
 
-  // A layer over the whole form, that the mouse goes through: the tooltip is not cut by the panels of the form
-  FreeAndNil(FLayer);
-  FView := nil;
-  FLayer := TLayout.Create(AForm);
-  FLayer.HitTest := False;
-  FLayer.Align := TAlignLayout.Contents;
-  FLayer.Parent := AForm;
-  FLayer.FreeNotification(Self);
-  FView := TS4YTooltipView.Create(FLayer);
-  FView.Parent := FLayer;
+  if FView = nil then
+  begin
+    FView := TS4YTooltipView.Create(FLayer);
+    FView.Parent := FLayer;
+    FView.FreeNotification(Self);
+  end;
 end;
 
 function TS4YTooltip.FindHoveredControl: TControl;
@@ -403,6 +404,10 @@ begin
     if AComponent = FLayer then
     begin
       FLayer := nil;
+      FView := nil;
+    end
+    else if AComponent = FView then
+    begin
       FView := nil;
     end
     else if AComponent = FControl then

@@ -220,6 +220,7 @@
         <DCCReference Include="..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas"/>
         <DCCReference Include="..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Register.pas"/>
+        <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Register.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas"/>
         <DCCReference Include="..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas"/>
         <DCCReference Include="..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas"/>
@@ -274,6 +275,9 @@
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Tooltip\TooltipDesign.rc">
             <Form>TooltipDesign.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Graphics\Popover\PopoverDesign.rc">
+            <Form>PopoverDesign.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Graphics\Tag\TagDesign.rc">
             <Form>TagDesign.res</Form>
