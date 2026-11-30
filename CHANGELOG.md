@@ -2,7 +2,7 @@
 
 The changes of each release of the Soft4You FMX Control Suite, the newest first. The version numbers are explained in the section "Versioning" of the [README](README.md); each release has the sections that apply among **Added**, **Changed**, **Fixed** and **Breaking changes** (changes that can stop existing projects from compiling or forms from loading).
 
-## Unreleased
+## 1.2.0 - 2026-11-30
 
 ### Added
 
