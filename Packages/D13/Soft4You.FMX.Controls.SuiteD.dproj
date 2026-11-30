@@ -5,7 +5,7 @@
         <ProjectVersion>19.5</ProjectVersion>
         <FrameworkType>None</FrameworkType>
         <Base>True</Base>
-        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Config Condition="'$(Config)'==''">Release</Config>
         <Platform Condition="'$(Platform)'==''">Win32</Platform>
         <TargetedPlatforms>3</TargetedPlatforms>
         <AppType>Package</AppType>
@@ -179,12 +179,14 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Keys>CompanyName=Soft4You;FileDescription=Soft4You FMX Control Suite (design-time);FileVersion=1.0.0.0;InternalName=Soft4You.FMX.Controls.SuiteD;LegalCopyright=Copyright (c) 2023-2026 Carlo Marona (Soft4You);LegalTrademarks=;OriginalFilename=;ProgramID=com.soft4you.$(MSBuildProjectName);ProductName=Soft4You FMX Control Suite;ProductVersion=1.0.0.0;Comments=Open source, Mozilla Public License 2.0</VerInfo_Keys>
+        <VerInfo_MinorVer>2</VerInfo_MinorVer>
+        <VerInfo_Keys>CompanyName=Soft4You;FileDescription=Soft4You FMX Control Suite (design-time);FileVersion=1.2.0.0;InternalName=Soft4You.FMX.Controls.SuiteD;LegalCopyright=Copyright (c) 2023-2026 Carlo Marona (Soft4You);LegalTrademarks=;OriginalFilename=;ProgramID=com.soft4you.$(MSBuildProjectName);ProductName=Soft4You FMX Control Suite;ProductVersion=1.2.0.0;Comments=Open source, Mozilla Public License 2.0</VerInfo_Keys>
         <VerInfo_Locale>1033</VerInfo_Locale>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Keys>CompanyName=Soft4You;FileDescription=Soft4You FMX Control Suite (design-time);FileVersion=1.0.0.0;InternalName=Soft4You.FMX.Controls.SuiteD;LegalCopyright=Copyright (c) 2023-2026 Carlo Marona (Soft4You);LegalTrademarks=;OriginalFilename=;ProgramID=com.soft4you.$(MSBuildProjectName);ProductName=Soft4You FMX Control Suite;ProductVersion=1.0.0.0;Comments=Open source, Mozilla Public License 2.0</VerInfo_Keys>
+        <VerInfo_MinorVer>2</VerInfo_MinorVer>
+        <VerInfo_Keys>CompanyName=Soft4You;FileDescription=Soft4You FMX Control Suite (design-time);FileVersion=1.2.0.0;InternalName=Soft4You.FMX.Controls.SuiteD;LegalCopyright=Copyright (c) 2023-2026 Carlo Marona (Soft4You);LegalTrademarks=;OriginalFilename=;ProgramID=com.soft4you.$(MSBuildProjectName);ProductName=Soft4You FMX Control Suite;ProductVersion=1.2.0.0;Comments=Open source, Mozilla Public License 2.0</VerInfo_Keys>
         <VerInfo_Locale>1033</VerInfo_Locale>
     </PropertyGroup>
     <ItemGroup>
