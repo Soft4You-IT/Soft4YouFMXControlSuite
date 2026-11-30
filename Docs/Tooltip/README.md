@@ -1,5 +1,7 @@
 # TS4YTooltip for FireMonkey
 
+![TS4YTooltip](../Screenshots/tooltip.png)
+
 The tooltips of the application: a box with an arrow that shows the `Hint` of the controls, with a title and a text, in place of the native tooltip of the platform.
 
 - **One for the whole application**: put a `TS4YTooltip` in a form, a frame or a data module (or create it in the code with `Application` as owner) and every control that has a `Hint` shows it. The controls need nothing else, and no list of controls has to be kept.
