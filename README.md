@@ -234,8 +234,8 @@ The public API of every control is documented with DocXML comments (`/// <summar
 
 The suite is the work of Carlo Marona (Soft4You), who designs and directs it. Artificial intelligence was used for part of the controls, through [Claude](https://www.anthropic.com/claude) (Anthropic) and Claude Code:
 
-- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YGrid`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YLayout`, `TS4YFlowLayout`, `TS4YComboBox` and `TS4YButton` were developed with the assistance of Claude from the start.
-- `TS4YBadge`, `TS4YExpander` and `TS4YColorSelector` were first written by Carlo Marona and later refined with the assistance of Claude, mainly `TS4YExpander`.
+- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YCard`, `TS4YToast`, `TS4YSnackbar`, `TS4YSkeleton`, `TS4YRating`, `TS4YTooltip` and `TS4YPopover` were developed with the assistance of Claude from the start.
+- `TS4YBadge`, `TS4YExpander`, `TS4YColorSelector`, `TS4YGrid`, `TS4YLayout`, `TS4YFlowLayout`, `TS4YComboBox` and `TS4YButton` were first written by Carlo Marona and later refined with the assistance of Claude.
 
 ---
 
