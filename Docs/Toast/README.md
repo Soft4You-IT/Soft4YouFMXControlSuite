@@ -1,5 +1,7 @@
 # TS4YToast for FireMonkey
 
+![TS4YToast](../Screenshots/toast.png)
+
 A toast: a short text message that appears over the form, stays for a few seconds and goes away by itself, for example *Saved* or *Copied to the clipboard*. The component is not visual: you drop it on the form and call `Show`.
 
 - **Stack and queue**: the messages that arrive together are stacked from the edge of the position, up to `MaxVisible`; the others wait for a place and appear when one goes.

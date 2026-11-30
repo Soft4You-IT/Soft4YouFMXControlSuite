@@ -1,5 +1,7 @@
 # TS4YSkeleton for FireMonkey
 
+![TS4YSkeleton](../Screenshots/skeleton.png)
+
 A skeleton: grey shapes, with a band of light that crosses them, that take the place of the content of a container while its data are loaded, as the placeholders of the lists of the mobile apps. The user sees the structure of the page at once, and the page does not jump when the data arrive. The component is not visual: you set its `Target` and turn `Active` on and off.
 
 - **Made from your controls**: the shapes come from the controls of the target, so the interface is not drawn twice. A label gets lines of text (as many as its text takes, the last one shorter), a circle or an avatar a circle, any other control without controls inside a rounded rectangle, a container the shapes of its controls.

@@ -1,5 +1,7 @@
 # TS4YPopover for FireMonkey
 
+![TS4YPopover](../Screenshots/popover.png)
+
 A popover: a box with an arrow, shown next to a control, that holds a frame of the application with what the user needs, such as a filter, a small form or a menu of choices.
 
 - **The content is a frame**: it is designed in the designer of the frames, outside the form, and the form has only the icon of the component. It is an ordinary frame: the popover gives it the header (a title and a close button), and the frame can know the popover, to close it, with an interface that it implements.

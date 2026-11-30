@@ -1,5 +1,7 @@
 # TS4YSnackbar for FireMonkey
 
+![TS4YSnackbar](../Screenshots/snackbar.png)
+
 A snackbar: a message over the form with a kind (information, success, warning, danger) that gives it an icon and a color, and an optional action such as *Undo*. It is the sibling of [`TS4YToast`](../Toast/README.md), which shows only a text; the snackbar adds what a message needs when the user has to react to it. The component is not visual: you drop it on the form and call `Show`.
 
 - **Kinds**: `sbkInformation`, `sbkSuccess`, `sbkWarning`, `sbkDanger`. Each has an icon, drawn as a path, and a colored bar on the left. The colors and the icons can be changed in the style.

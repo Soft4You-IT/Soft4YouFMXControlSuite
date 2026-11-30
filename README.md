@@ -3,7 +3,7 @@
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](LICENSE)
 [![Delphi 11+](https://img.shields.io/badge/Delphi-11%2B-e62329.svg)](https://www.embarcadero.com/products/delphi)
 [![Framework: FMX](https://img.shields.io/badge/Framework-FMX-8a2be2.svg)](https://docwiki.embarcadero.com/RADStudio/en/FireMonkey)
-[![Tested on Windows](https://img.shields.io/badge/Tested%20on-Windows-0078d6.svg)](#requirements)
+[![Tested on Windows and Android](https://img.shields.io/badge/Tested%20on-Windows%20and%20Android-0078d6.svg)](#requirements)
 [![CSS Flexbox Level 1](https://img.shields.io/badge/CSS%20Flexbox-Level%201-1572b6.svg)](https://www.w3.org/TR/css-flexbox-1/)
 [![Dependencies: none](https://img.shields.io/badge/Dependencies-none-success.svg)](#requirements)
 
@@ -11,7 +11,7 @@ A suite of native controls for Delphi FireMonkey (FMX), by Soft4You. 100% Delphi
 
 ![Some controls of the suite, in the order they entered it: the HTML editor, a FlexBox dashboard, expanders with a badge, step progress bars, gauges and charts](Docs/Screenshots/cover.png)
 
-Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on Windows with Delphi 11.3 (RAD Studio 22.0); the packages have also been built and installed on Delphi 12 and 13.1.
+Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on Windows with Delphi 11.3 (RAD Studio 22.0); the gallery of the controls for phones (`Demos\Mobile`) has been tried on an Android device, while macOS and iOS have not been tried; the packages have also been built and installed on Delphi 12 and 13.1.
 
 ## The controls
 
@@ -152,7 +152,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\Popover`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\Popover`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 

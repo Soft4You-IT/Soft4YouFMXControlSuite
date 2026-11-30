@@ -1,5 +1,7 @@
 # TS4YRating for FireMonkey
 
+![TS4YRating](../Screenshots/rating.png)
+
 A rating: a row of stars that shows a value or lets the user choose it, for the stars of a review, the level of a skill or the grade of a product.
 
 - **Any decimals**: `Value` goes from 0 to `MaxValue` and can have decimals (4.3): the last star that has a part of the value is filled in proportion. A value set by the code is never rounded.

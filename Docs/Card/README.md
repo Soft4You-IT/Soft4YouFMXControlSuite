@@ -1,5 +1,7 @@
 # TS4YCard for FireMonkey
 
+![TS4YCard](../Screenshots/card.png)
+
 A card: a container with an optional header (a title, a subtitle and controls at its start and at its end), a content area, an optional footer and a shadow, as in the panels of the apps that group a piece of information.
 
 - **Header**: `Title` and `Subtitle`, with `HeaderStartControls` (for example a `TS4YAvatar`), `HeaderEndControls` (for example a button of a state) and, with `ShowMenuButton`, the three dots of a menu at its end. It is shown when it has a title, a subtitle, a control or the menu button.
