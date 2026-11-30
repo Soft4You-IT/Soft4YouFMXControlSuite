@@ -155,7 +155,7 @@ uses
   Soft4You.FMX.Controls.FlexBox.Breakpoints,
   Soft4You.FMX.Controls.FlexBox.Engine,
   Soft4You.FMX.Controls.FlexBox.ItemBase,
-  Soft4You.FMX.Controls.FlexBox.SizeConstraints,
+  Soft4You.FMX.Controls.Types,
   Soft4You.FMX.Controls.FlexBox.Types;
 
 type
@@ -228,7 +228,7 @@ type
     FFlexBasisUnit: TFlexBasisUnit;
     FAlignSelf: TAlignSelf;
     FOrder: Integer;
-    FSizeConstraints: TS4YFlexSizeConstraints;
+    FSizeConstraints: TS4YSizeConstraints;
     FHandle: IS4YFlexItemHandle;
     FApplyingLayout: Boolean;
     FApplyingVisibility: Boolean;
@@ -286,7 +286,7 @@ type
     procedure SetFlexGrow(Value: Single);
     procedure SetFlexShrink(Value: Single);
     procedure SetOrder(Value: Integer);
-    procedure SetSizeConstraints(Value: TS4YFlexSizeConstraints);
+    procedure SetSizeConstraints(Value: TS4YSizeConstraints);
     procedure SizeConstraintsChanged(Sender: TObject);
   protected
     /// <summary>Saves the size chosen by the user (DesignWidth and DesignHeight) apart from the size computed by the layout.</summary>
@@ -364,7 +364,7 @@ type
     property Padding;
     property Size;
     /// <summary>Smallest and largest size of the item, like min-width, max-width, min-height and max-height in CSS (0 means no limit). They apply even to an explicit size, and to the layout of the item, not to its content.</summary>
-    property SizeConstraints: TS4YFlexSizeConstraints read FSizeConstraints write SetSizeConstraints;
+    property SizeConstraints: TS4YSizeConstraints read FSizeConstraints write SetSizeConstraints;
     property Visible;
     property Width;
     /// <summary>Fires when the item becomes shrunk, at its flex-basis or grown after a layout.</summary>
@@ -616,7 +616,7 @@ constructor TS4YFlexItem.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   FHandle := TS4YFlexItemHandle.Create(Self);
-  FSizeConstraints := TS4YFlexSizeConstraints.Create;
+  FSizeConstraints := TS4YSizeConstraints.Create;
   FSizeConstraints.OnChange := SizeConstraintsChanged;
   FFlexGrow := 0;
   FFlexShrink := 1;
@@ -1236,7 +1236,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexItem.SetSizeConstraints(Value: TS4YFlexSizeConstraints);
+procedure TS4YFlexItem.SetSizeConstraints(Value: TS4YSizeConstraints);
 begin
   FSizeConstraints.Assign(Value);
 end;

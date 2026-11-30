@@ -6,9 +6,6 @@
         <Projects Include="HTMLEditor\Desktop\S4YHTMLEditorDemo.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="HTMLEditor\Mobile\S4YHTMLEditorMobile.dproj">
-            <Dependencies/>
-        </Projects>
         <Projects Include="FlexBox\S4YFlexBoxDemo.dproj">
             <Dependencies/>
         </Projects>
@@ -18,7 +15,58 @@
         <Projects Include="Badge\S4YBadgeDemo.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Avatar\S4YAvatarDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Tag\S4YTagDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Card\S4YCardDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Toast\S4YToastDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Snackbar\S4YSnackbarDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Skeleton\S4YSkeletonDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Rating\S4YRatingDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Tooltip\S4YTooltipDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Popover\S4YPopoverDemo.dproj">
+            <Dependencies/>
+        </Projects>
         <Projects Include="BlockScrollBox\S4YBlockScrollBoxDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="StepProgressBar\S4YStepProgressBarDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="StepProgressBar\S4YStepProgressBarGallery.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Gauges\S4YGaugesDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Gauges\S4YGaugesGallery.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Charts\S4YChartsDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Charts\S4YChartsGallery.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Grid\S4YGridDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Mobile\S4YMobileGallery.dproj">
             <Dependencies/>
         </Projects>
     </ItemGroup>
@@ -37,15 +85,6 @@
     </Target>
     <Target Name="S4YHTMLEditorDemo:Make">
         <MSBuild Projects="HTMLEditor\Desktop\S4YHTMLEditorDemo.dproj" Targets="Make"/>
-    </Target>
-    <Target Name="S4YHTMLEditorMobile">
-        <MSBuild Projects="HTMLEditor\Mobile\S4YHTMLEditorMobile.dproj"/>
-    </Target>
-    <Target Name="S4YHTMLEditorMobile:Clean">
-        <MSBuild Projects="HTMLEditor\Mobile\S4YHTMLEditorMobile.dproj" Targets="Clean"/>
-    </Target>
-    <Target Name="S4YHTMLEditorMobile:Make">
-        <MSBuild Projects="HTMLEditor\Mobile\S4YHTMLEditorMobile.dproj" Targets="Make"/>
     </Target>
     <Target Name="S4YFlexBoxDemo">
         <MSBuild Projects="FlexBox\S4YFlexBoxDemo.dproj"/>
@@ -74,6 +113,87 @@
     <Target Name="S4YBadgeDemo:Make">
         <MSBuild Projects="Badge\S4YBadgeDemo.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YAvatarDemo">
+        <MSBuild Projects="Avatar\S4YAvatarDemo.dproj"/>
+    </Target>
+    <Target Name="S4YAvatarDemo:Clean">
+        <MSBuild Projects="Avatar\S4YAvatarDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YAvatarDemo:Make">
+        <MSBuild Projects="Avatar\S4YAvatarDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YTagDemo">
+        <MSBuild Projects="Tag\S4YTagDemo.dproj"/>
+    </Target>
+    <Target Name="S4YTagDemo:Clean">
+        <MSBuild Projects="Tag\S4YTagDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YTagDemo:Make">
+        <MSBuild Projects="Tag\S4YTagDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YCardDemo">
+        <MSBuild Projects="Card\S4YCardDemo.dproj"/>
+    </Target>
+    <Target Name="S4YCardDemo:Clean">
+        <MSBuild Projects="Card\S4YCardDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YCardDemo:Make">
+        <MSBuild Projects="Card\S4YCardDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YToastDemo">
+        <MSBuild Projects="Toast\S4YToastDemo.dproj"/>
+    </Target>
+    <Target Name="S4YToastDemo:Clean">
+        <MSBuild Projects="Toast\S4YToastDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YToastDemo:Make">
+        <MSBuild Projects="Toast\S4YToastDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YSnackbarDemo">
+        <MSBuild Projects="Snackbar\S4YSnackbarDemo.dproj"/>
+    </Target>
+    <Target Name="S4YSnackbarDemo:Clean">
+        <MSBuild Projects="Snackbar\S4YSnackbarDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YSnackbarDemo:Make">
+        <MSBuild Projects="Snackbar\S4YSnackbarDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YPopoverDemo">
+        <MSBuild Projects="Popover\S4YPopoverDemo.dproj"/>
+    </Target>
+    <Target Name="S4YPopoverDemo:Clean">
+        <MSBuild Projects="Popover\S4YPopoverDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YPopoverDemo:Make">
+        <MSBuild Projects="Popover\S4YPopoverDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YTooltipDemo">
+        <MSBuild Projects="Tooltip\S4YTooltipDemo.dproj"/>
+    </Target>
+    <Target Name="S4YTooltipDemo:Clean">
+        <MSBuild Projects="Tooltip\S4YTooltipDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YTooltipDemo:Make">
+        <MSBuild Projects="Tooltip\S4YTooltipDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YRatingDemo">
+        <MSBuild Projects="Rating\S4YRatingDemo.dproj"/>
+    </Target>
+    <Target Name="S4YRatingDemo:Clean">
+        <MSBuild Projects="Rating\S4YRatingDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YRatingDemo:Make">
+        <MSBuild Projects="Rating\S4YRatingDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YSkeletonDemo">
+        <MSBuild Projects="Skeleton\S4YSkeletonDemo.dproj"/>
+    </Target>
+    <Target Name="S4YSkeletonDemo:Clean">
+        <MSBuild Projects="Skeleton\S4YSkeletonDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YSkeletonDemo:Make">
+        <MSBuild Projects="Skeleton\S4YSkeletonDemo.dproj" Targets="Make"/>
+    </Target>
     <Target Name="S4YBlockScrollBoxDemo">
         <MSBuild Projects="BlockScrollBox\S4YBlockScrollBoxDemo.dproj"/>
     </Target>
@@ -83,14 +203,86 @@
     <Target Name="S4YBlockScrollBoxDemo:Make">
         <MSBuild Projects="BlockScrollBox\S4YBlockScrollBoxDemo.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YStepProgressBarDemo">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarDemo.dproj"/>
+    </Target>
+    <Target Name="S4YStepProgressBarDemo:Clean">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YStepProgressBarDemo:Make">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YStepProgressBarGallery">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarGallery.dproj"/>
+    </Target>
+    <Target Name="S4YStepProgressBarGallery:Clean">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarGallery.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YStepProgressBarGallery:Make">
+        <MSBuild Projects="StepProgressBar\S4YStepProgressBarGallery.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YGaugesDemo">
+        <MSBuild Projects="Gauges\S4YGaugesDemo.dproj"/>
+    </Target>
+    <Target Name="S4YGaugesDemo:Clean">
+        <MSBuild Projects="Gauges\S4YGaugesDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YGaugesDemo:Make">
+        <MSBuild Projects="Gauges\S4YGaugesDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YGaugesGallery">
+        <MSBuild Projects="Gauges\S4YGaugesGallery.dproj"/>
+    </Target>
+    <Target Name="S4YGaugesGallery:Clean">
+        <MSBuild Projects="Gauges\S4YGaugesGallery.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YGaugesGallery:Make">
+        <MSBuild Projects="Gauges\S4YGaugesGallery.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YChartsDemo">
+        <MSBuild Projects="Charts\S4YChartsDemo.dproj"/>
+    </Target>
+    <Target Name="S4YChartsDemo:Clean">
+        <MSBuild Projects="Charts\S4YChartsDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YChartsDemo:Make">
+        <MSBuild Projects="Charts\S4YChartsDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YChartsGallery">
+        <MSBuild Projects="Charts\S4YChartsGallery.dproj"/>
+    </Target>
+    <Target Name="S4YChartsGallery:Clean">
+        <MSBuild Projects="Charts\S4YChartsGallery.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YChartsGallery:Make">
+        <MSBuild Projects="Charts\S4YChartsGallery.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YGridDemo">
+        <MSBuild Projects="Grid\S4YGridDemo.dproj"/>
+    </Target>
+    <Target Name="S4YGridDemo:Clean">
+        <MSBuild Projects="Grid\S4YGridDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YGridDemo:Make">
+        <MSBuild Projects="Grid\S4YGridDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="S4YMobileGallery">
+        <MSBuild Projects="Mobile\S4YMobileGallery.dproj"/>
+    </Target>
+    <Target Name="S4YMobileGallery:Clean">
+        <MSBuild Projects="Mobile\S4YMobileGallery.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YMobileGallery:Make">
+        <MSBuild Projects="Mobile\S4YMobileGallery.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YHTMLEditorDemo;S4YHTMLEditorMobile;S4YFlexBoxDemo;S4YExpanderDemo;S4YBadgeDemo;S4YBlockScrollBoxDemo"/>
+        <CallTarget Targets="S4YHTMLEditorDemo;S4YFlexBoxDemo;S4YExpanderDemo;S4YBadgeDemo;S4YAvatarDemo;S4YTagDemo;S4YCardDemo;S4YToastDemo;S4YSnackbarDemo;S4YSkeletonDemo;S4YRatingDemo;S4YTooltipDemo;S4YPopoverDemo;S4YBlockScrollBoxDemo;S4YStepProgressBarDemo;S4YStepProgressBarGallery;S4YGaugesDemo;S4YGaugesGallery;S4YChartsDemo;S4YChartsGallery;S4YGridDemo;S4YMobileGallery"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YHTMLEditorDemo:Clean;S4YHTMLEditorMobile:Clean;S4YFlexBoxDemo:Clean;S4YExpanderDemo:Clean;S4YBadgeDemo:Clean;S4YBlockScrollBoxDemo:Clean"/>
+        <CallTarget Targets="S4YHTMLEditorDemo:Clean;S4YFlexBoxDemo:Clean;S4YExpanderDemo:Clean;S4YBadgeDemo:Clean;S4YAvatarDemo:Clean;S4YTagDemo:Clean;S4YCardDemo:Clean;S4YToastDemo:Clean;S4YSnackbarDemo:Clean;S4YSkeletonDemo:Clean;S4YRatingDemo:Clean;S4YTooltipDemo:Clean;S4YPopoverDemo:Clean;S4YBlockScrollBoxDemo:Clean;S4YStepProgressBarDemo:Clean;S4YStepProgressBarGallery:Clean;S4YGaugesDemo:Clean;S4YGaugesGallery:Clean;S4YChartsDemo:Clean;S4YChartsGallery:Clean;S4YGridDemo:Clean;S4YMobileGallery:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YHTMLEditorDemo:Make;S4YHTMLEditorMobile:Make;S4YFlexBoxDemo:Make;S4YExpanderDemo:Make;S4YBadgeDemo:Make;S4YBlockScrollBoxDemo:Make"/>
+        <CallTarget Targets="S4YHTMLEditorDemo:Make;S4YFlexBoxDemo:Make;S4YExpanderDemo:Make;S4YBadgeDemo:Make;S4YAvatarDemo:Make;S4YTagDemo:Make;S4YCardDemo:Make;S4YToastDemo:Make;S4YSnackbarDemo:Make;S4YSkeletonDemo:Make;S4YRatingDemo:Make;S4YTooltipDemo:Make;S4YPopoverDemo:Make;S4YBlockScrollBoxDemo:Make;S4YStepProgressBarDemo:Make;S4YStepProgressBarGallery:Make;S4YGaugesDemo:Make;S4YGaugesGallery:Make;S4YChartsDemo:Make;S4YChartsGallery:Make;S4YGridDemo:Make;S4YMobileGallery:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

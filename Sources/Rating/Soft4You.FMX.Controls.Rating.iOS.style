@@ -1,0 +1,72 @@
+object TLayout
+  StyleName = 'S4YRatingStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 176.000000000000000000
+  Size.Height = 32.000000000000000000
+  Size.PlatformDefault = False
+  object TPath
+    StyleName = 'star'
+    Data.Path = {
+      0B0000000000000000004041F6288A4101000000A47091410000A84101000000
+      EC5184411E855F41010000000000B0410AD7134101000000C2F56C417B140A41
+      010000000000404100000040010000003D0A13417B140A410100000000000040
+      0AD713410100000052B8EE401E855F4101000000713DBA400000A84103000000
+      00004041F6288A41}
+    HitTest = False
+    Size.Width = 32.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    Visible = False
+    WrapMode = Fit
+  end
+  object TRectangle
+    StyleName = 'emptycolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFD1D1D6
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'filledcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFFF9500
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'hovercolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFFFB84D
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'focus'
+    Align = Contents
+    HitTest = False
+    Margins.Left = -3.000000000000000000
+    Margins.Top = -3.000000000000000000
+    Margins.Right = -3.000000000000000000
+    Margins.Bottom = -3.000000000000000000
+    Size.Width = 176.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Kind = None
+    Stroke.Color = xFF007AFF
+    Stroke.Thickness = 2.000000000000000000
+    XRadius = 4.000000000000000000
+    YRadius = 4.000000000000000000
+  end
+end

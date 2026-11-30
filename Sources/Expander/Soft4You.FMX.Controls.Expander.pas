@@ -117,7 +117,7 @@ type
   /// The badge is configured with BadgeSettings; its look comes from the style.
   /// A custom style can provide the parts named header (the area that reacts to the click), icon and badge.
   /// </remarks>
-  TS4YExpander = class(TExpander, IGlyph)
+  TS4YExpander = class(TExpander, IGlyph, IFreeNotification)
   private
     FBadge: TS4YBadge;
     FBadgeSettings: TS4YExpanderBadgeSettings;
@@ -129,8 +129,11 @@ type
     FAnimated: Boolean;
     FAnimationDuration: Single;
     FGlyph: TGlyph;
+    FExpandedChangedPending: Boolean;
     FHeightAnimation: TFloatAnimation;
     FImageLink: TGlyphImageLink;
+    FIsReplacingAnimation: Boolean;
+    FOnExpandedChanged: TNotifyEvent;
     FShowIcon: Boolean;
     function GetImageIndex: TImageIndex;
     function GetImageList: TBaseImageList;
@@ -147,17 +150,21 @@ type
     procedure EnsureHeightAnimation;
     procedure AnimateToHeight(const AStartHeight, ATargetHeight: Single);
     procedure BadgeSettingsChangedHandler(Sender: TObject);
+    procedure DoExpandedChangedEvent;
     procedure HeightAnimationFinished(Sender: TObject);
+    procedure StyleResourceFreed(AObject: TObject);
     procedure UpdateIcon;
     { IGlyph }
     function IGlyph.GetImages = GetImageList;
     procedure IGlyph.SetImages = SetImageList;
+    { IFreeNotification }
+    procedure IFreeNotification.FreeNotification = StyleResourceFreed;
   protected
     /// <summary>Applies the settings of the expander (icon, click on the header, badge) to the parts of the style named icon, header and badge.</summary>
     procedure ApplyStyle; override;
     /// <summary>Called when a badge setting changes: it applies the settings to the badge. A descendant can override it.</summary>
     procedure BadgeChanged; virtual;
-    /// <summary>Sets the height of the control after it expanded or collapsed, with the animation if Animated is True.</summary>
+    /// <summary>Sets the height of the control after it expanded or collapsed, with the animation if Animated is True, and then fires OnExpandedChanged.</summary>
     procedure DoExpandedChanged; override;
     /// <summary>Remembers the height before the change, from which the animation starts.</summary>
     procedure DoExpandedChanging; override;
@@ -168,7 +175,7 @@ type
       ANewWidth, ANewHeight: Single; var ALastWidth, ALastHeight: Single): Boolean; override;
     /// <summary>Releases the parts of the style found by ApplyStyle.</summary>
     procedure FreeStyle; override;
-    /// <summary>Returns the style of the expander: the default style of the control when StyleLookup is empty.</summary>
+    /// <summary>Returns the style of the expander: the one named by StyleLookup or, when it is empty or not found, the one named S4YExpanderStyle in the style book or in the active style; else the default style linked into the package.</summary>
     function GetStyleObject: TFmxObject; override;
     /// <summary>Called when the image list or the image index change: it refreshes the icon. A descendant can override it.</summary>
     procedure ImagesChanged; virtual;
@@ -199,6 +206,16 @@ type
     property Images: TCustomImageList read GetImages write SetImages;
     /// <summary>True shows the icon of the header, when Images and ImageIndex point to an image. The default is True.</summary>
     property ShowIcon: Boolean read FShowIcon write SetShowIcon default True;
+
+    /// <summary>
+    /// Fires after the control expanded or collapsed, when its height is the final one.
+    /// </summary>
+    /// <remarks>
+    /// Without the animation it fires at once. With Animated = True it fires when the animation ends, so that Height is the final height.
+    /// If the user changes the state again while the animation runs, the animation of the first change is replaced and the event fires once, when the last one ends.
+    /// It replaces the event of the TExpander, which fires before the height is set.
+    /// </remarks>
+    property OnExpandedChanged: TNotifyEvent read FOnExpandedChanged write FOnExpandedChanged;
   end;
 
 implementation
@@ -210,10 +227,13 @@ uses
   FMX.Controls,
   FMX.Styles;
 
-{$IFDEF MACOS}
+{$IF DEFINED(IOS)}
+{$R *.ios.res}
+{$ELSEIF DEFINED(MACOS)}
 {$R *.mac.res}
-{$ENDIF}
-{$IFDEF MSWINDOWS}
+{$ELSEIF DEFINED(ANDROID)}
+{$R *.android.res}
+{$ELSEIF DEFINED(MSWINDOWS)}
 {$R *.win.res}
 {$ENDIF}
 
@@ -247,7 +267,11 @@ begin
   // Optional icon declared by the style: UpdateIcon keeps it hidden unless
   // ShowIcon is set and the image list / image index point to a real image.
   if FindStyleResource<TGlyph>('icon', FGlyph) then
+  begin
+    // The parts of the style tell when they are freed: a reference to a freed part never stays
+    FGlyph.AddFreeNotify(Self);
     UpdateIcon;
+  end;
 
   LHeader := FindStyleResource('header');
 
@@ -267,6 +291,7 @@ begin
 
   if FindStyleResource<TS4YBadge>('badge', FBadge) then
   begin
+    FBadge.AddFreeNotify(Self);
     // Mirrors the base TExpander.ApplyStyle handling of FButton: a nested custom
     // TStyledControl found this way does not reliably get its own ApplyStyleLookup
     // triggered by the generic paint-driven mechanism (Painting/PrepareForPaint/
@@ -347,7 +372,17 @@ begin
     end
     else
       Height := EffectiveHeaderHeight;
+
+    DoExpandedChangedEvent;
   end;
+end;
+
+procedure TS4YExpander.DoExpandedChangedEvent;
+begin
+  FExpandedChangedPending := False;
+
+  if Assigned(FOnExpandedChanged) then
+    FOnExpandedChanged(Self);
 end;
 
 procedure TS4YExpander.DoExpandedChanging;
@@ -411,27 +446,30 @@ procedure TS4YExpander.FreeStyle;
 begin
   if FGlyph <> nil then
   begin
+    FGlyph.RemoveFreeNotify(Self);
     FGlyph.ImageIndex := -1;
     FGlyph.Images := nil;
     FGlyph := nil;
   end;
 
-  FBadge := nil;
+  if FBadge <> nil then
+  begin
+    FBadge.RemoveFreeNotify(Self);
+    FBadge := nil;
+  end;
 
   inherited;
 end;
 
 function TS4YExpander.GetStyleObject: TFmxObject;
-var
-  LStyle: String;
 begin
-  if (StyleLookup = '') then
-  begin
-    LStyle := GetDefaultStyleLookupName;
-    Result := TStyleStreaming.LoadFromResource(HInstance, LStyle, RT_RCDATA)
-  end
-  else
-    Result := inherited GetStyleObject;
+  // The style named by StyleLookup or, when it is empty, the one named after the class, in the
+  // style book or in the active style; never the style of the parent class.
+  Result := LookupStyleObject(Self, GetStyleContext, Scene, StyleLookup, GetDefaultStyleLookupName, '', True);
+
+  // The style linked into the package is used when no other style is found.
+  if not Assigned(Result) then
+    Result := TStyleStreaming.LoadFromResource(HInstance, GetDefaultStyleLookupName, RT_RCDATA);
 end;
 
 function TS4YExpander.GetImageIndex: TImageIndex;
@@ -476,6 +514,16 @@ begin
 
   FShowIcon := Value;
   UpdateIcon;
+end;
+
+procedure TS4YExpander.StyleResourceFreed(AObject: TObject);
+begin
+  // Reached only when a part of the style is freed outside FreeStyle: a breakpoint here shows who frees it
+  if AObject = FGlyph then
+    FGlyph := nil;
+
+  if AObject = FBadge then
+    FBadge := nil;
 end;
 
 procedure TS4YExpander.UpdateIcon;
@@ -531,8 +579,15 @@ begin
   EnsureHeightAnimation;
 
   // An animation still running is stopped where it is (its end restores the state
-  // that is set up again below)
-  FHeightAnimation.StopAtCurrent;
+  // that is set up again below). It is replaced: the event waits for the new one.
+  FIsReplacingAnimation := True;
+  try
+    FHeightAnimation.StopAtCurrent;
+  finally
+    FIsReplacingAnimation := False;
+  end;
+
+  FExpandedChangedPending := True;
 
   // While the height changes the content has to stay visible and must not draw
   // outside the control: the base class hides or shows it at once
@@ -558,6 +613,9 @@ begin
 
   if FContent <> nil then
     FContent.Visible := IsExpanded;
+
+  if FExpandedChangedPending and not FIsReplacingAnimation then
+    DoExpandedChangedEvent;
 end;
 
 procedure TS4YExpander.HandleHeaderClick(Sender: TObject);

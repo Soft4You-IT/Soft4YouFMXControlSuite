@@ -141,8 +141,8 @@ object ExpanderDemoForm: TExpanderDemoForm
     end
   end
   object SettingsPanel: TPanel
-    Align = Right
-    Position.X = 460.000000000000000000
+    Align = Left
+    Position.X = 0.000000000000000000
     Size.Width = 260.000000000000000000
     Size.Height = 520.000000000000000000
     Size.PlatformDefault = False

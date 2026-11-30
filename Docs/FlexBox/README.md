@@ -1,5 +1,7 @@
 # TS4YFlexBox for FireMonkey — Installation and usage guide
 
+![TS4YFlexBox](../Screenshots/flexbox.png)
+
 FMX components that implement the CSS Flexbox model (W3C Level 1):
 
 - **`TS4YFlexBox`**: the container, with the CSS container properties.
@@ -19,7 +21,6 @@ Soft4YouFMXControlSuite/
 │   ├── Soft4You.FMX.Controls.FlexBox.pas             <- TS4YFlexBox and TS4YFlexItem (runtime)
 │   ├── Soft4You.FMX.Controls.FlexBox.Strings.pas     <- Runtime messages (resourcestring)
 │   ├── Soft4You.FMX.Controls.FlexBox.Types.pas       <- Simple types (breakpoint modes and overrides)
-│   ├── Soft4You.FMX.Controls.FlexBox.SizeConstraints.pas <- Min/max width and height of an item
 │   ├── Soft4You.FMX.Controls.FlexBox.ItemBase.pas    <- Base of TS4YFlexItem (breaks the circular dependency with the breakpoints)
 │   ├── Soft4You.FMX.Controls.FlexBox.Breakpoints.pas <- Breakpoint collection (thresholds on the width)
 │   ├── Soft4You.FMX.Controls.FlexBox.Design.pas      <- Automatic wrapping in the designer (design time)
@@ -302,8 +303,9 @@ Open the Tool Palette (`View > Tool Palette`).
 Look for the page **"Soft4You FMX Controls Suite"**: `TS4YFlexBox` must appear.
 `TS4YFlexItem` is not in the palette: the flexbox creates it.
 
-Add the folder `Sources\FlexBox` to the Delphi library path: it is needed to
-compile the demo and your own projects.
+Add the folders `Sources\FlexBox` and `Sources\Layouts` to the Delphi library path: they are needed to
+compile the demo and your own projects (the limits of the items, `TS4YSizeConstraints`, are in the unit
+`Soft4You.FMX.Controls.Types` of `Sources\Layouts`).
 
 ---
 
@@ -317,7 +319,7 @@ Add the runtime units to the project:
 Soft4You.FMX.Controls.FlexBox.Engine.pas
 Soft4You.FMX.Controls.FlexBox.Strings.pas
 Soft4You.FMX.Controls.FlexBox.Types.pas
-Soft4You.FMX.Controls.FlexBox.SizeConstraints.pas
+Soft4You.FMX.Controls.Types.pas   (in Sources\Layouts)
 Soft4You.FMX.Controls.FlexBox.ItemBase.pas
 Soft4You.FMX.Controls.FlexBox.Breakpoints.pas
 Soft4You.FMX.Controls.FlexBox.pas

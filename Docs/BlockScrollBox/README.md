@@ -1,5 +1,7 @@
 # TS4YBlockScrollBox for FireMonkey
 
+![TS4YBlockScrollBox](../Screenshots/blockscrollbox.png)
+
 A scroll box that stacks its children as the blocks of the CSS flow (`display: block`): each child under the previous one, in the order of the children. The box decides the position and the width of every child, the child its height. When the flow is taller or wider than the box, the scroll bars show the rest.
 
 It is the parent that a `TS4YFlexBox` needs to behave as a block of a web page: inside the box the flexbox has the width of the box (`width: auto`), follows it without hooking any event, and the next block moves when the flexbox changes height.
@@ -10,7 +12,7 @@ Unit: `Soft4You.FMX.Controls.BlockScrollBox` (in `Sources\BlockScrollBox`).
 
 `TS4YBlockScrollBox` is part of the Soft4You FMX Control Suite. It is built into the runtime package `Soft4You.FMX.Controls.Suite`, and its registration into the design-time package `SuiteD`: see the README in the root of the repository. It appears in the Tool Palette page **Soft4You FMX Controls Suite**.
 
-Add the folder `Sources\BlockScrollBox` to the Delphi library path to compile your own projects with the unit. `TS4YFlexBox` uses the unit `Soft4You.FMX.Controls.BlockScrollBox.Abstracts`, so a project with the flexbox needs that folder too.
+Add the folder `Sources\BlockScrollBox` to the Delphi library path to compile your own projects with the unit. `TS4YFlexBox` uses the unit `Soft4You.FMX.Controls.BlockScrollBox.Abstracts`, so a project with the flexbox needs that folder too, and `Sources\Layouts` for the size limits of its items.
 
 ## Files
 

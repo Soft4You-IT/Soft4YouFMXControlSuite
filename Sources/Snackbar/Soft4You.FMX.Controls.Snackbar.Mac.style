@@ -1,0 +1,148 @@
+object TLayout
+  StyleName = 'S4YSnackbarStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 360.000000000000000000
+  Size.Height = 48.000000000000000000
+  Size.PlatformDefault = False
+  object TRectangle
+    StyleName = 'background'
+    Align = Contents
+    HitTest = False
+    Size.Width = 360.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xF2333333
+    Stroke.Kind = None
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+  end
+  object TRectangle
+    StyleName = 'accent'
+    Align = Left
+    HitTest = False
+    Size.Width = 4.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Corners = [TopLeft, BottomLeft]
+    Fill.Color = xFF2196F3
+    Stroke.Kind = None
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+  end
+  object TPath
+    StyleName = 'icon'
+    Align = Left
+    HitTest = False
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Size.Width = 20.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xFF2196F3
+    Stroke.Kind = None
+    WrapMode = Fit
+  end
+  object TLayout
+    StyleName = 'closebutton'
+    Align = Right
+    Cursor = crHandPoint
+    Margins.Right = 4.000000000000000000
+    Size.Width = 36.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    object TPath
+      StyleName = 'closeicon'
+      Align = Center
+      HitTest = False
+      Size.Width = 14.000000000000000000
+      Size.Height = 14.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Color = xFFBDBDBD
+      Stroke.Kind = None
+      WrapMode = Fit
+    end
+  end
+  object TLayout
+    StyleName = 'actionbutton'
+    Align = Right
+    Cursor = crHandPoint
+    Size.Width = 64.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    object TText
+      StyleName = 'actiontext'
+      Align = Client
+      HitTest = False
+      Size.Width = 64.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Action'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF64D2FF
+      TextSettings.HorzAlign = Center
+      TextSettings.Trimming = None
+      TextSettings.WordWrap = False
+    end
+  end
+  object TText
+    StyleName = 'message'
+    Align = Client
+    HitTest = False
+    Margins.Top = 13.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 13.000000000000000000
+    Size.Width = 280.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Message'
+    TextSettings.Font.Size = 13.000000000000000000
+    TextSettings.FontColor = xFFFFFFFF
+    TextSettings.HorzAlign = Leading
+    TextSettings.Trimming = Character
+    TextSettings.WordWrap = True
+  end
+  object TRectangle
+    StyleName = 'infocolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFF2196F3
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'successcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFF4CAF50
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'warningcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFFF9800
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'dangercolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFF44336
+    Stroke.Kind = None
+  end
+end

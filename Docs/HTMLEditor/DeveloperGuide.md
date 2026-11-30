@@ -35,7 +35,8 @@ Points to know:
 - **Setting the content clears the undo and redo history**, the caret goes to the start, and the scroll position is reset.
 - **Reading `HTML` regenerates it** from the model each time. If you need it often (for example on every `OnChange`), keep it in a variable instead of reading it repeatedly on a large document.
 - An empty document reads back as `''`, not as an empty paragraph.
-- `HTML` is notified to LiveBindings after each edit, so the property can be used as a binding source.
+- `HTML` can be bound to a field with a `TLinkControlToField`. Each edit puts the source into edit mode; the field receives the HTML after each edit when `Track` of the link is on, else when the editor loses the focus. Undo and redo are passed on as edits.
+- Writing in `HTML` the same HTML the editor already has changes nothing: the caret and the undo history stay, so the value a link gives back to the editor does not move the caret to the start.
 
 ---
 
@@ -156,7 +157,9 @@ Rules of thumb:
 ## 9. Design time and platforms
 
 - At design time the control shows its content but does not blink the caret and does not create the scrollbar.
-- Supported platforms: Windows, macOS, iOS, Android. Developed and tested on Windows.
+- Supported platforms: Windows, macOS, iOS, Android. Developed and tested on Windows; the virtual keyboard has been tested on Android.
+- Virtual keyboard (Android, iOS): a tap on the editor shows it, and what it writes goes into the document: letters, the suggestions and the corrections of the keyboard, Backspace and Enter, which starts a new paragraph. `KeyboardType` and `ReturnKeyType` choose the keyboard and the label of its Enter key; with `ReadOnly` the keyboard is not shown. On Windows and macOS the editor works with the physical keyboard as before.
+- Touch (Android, iOS): a finger scrolls the document, which goes on and slows down after a quick move; a tap puts the caret at the release of the finger, so a scroll does not move it. A long press selects the word under the finger, a double tap selects a word and a triple tap a paragraph; the selection gets two handles that move its start and its end, and the Cut, Copy, Paste and Select all menu of the platform. The mouse keeps its behavior on all the platforms; a finger cannot drag the border of a table column.
 - Clipboard: on Windows the control exchanges `CF_HTML` and plain text. On the other platforms the HTML fragment is placed on the clipboard as plain text, and pasting it back into the same editor restores the formatting.
 - The keyboard shortcuts test the `Ctrl` key only; the control does not map them to `Cmd` on macOS.
 

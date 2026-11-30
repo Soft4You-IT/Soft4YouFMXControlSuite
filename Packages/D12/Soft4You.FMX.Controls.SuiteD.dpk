@@ -1,4 +1,4 @@
-package Soft4You.FMX.Controls.SuiteD;
+﻿package Soft4You.FMX.Controls.SuiteD;
 
 {$R *.res}
 {$R 'Soft4You.FMX.Controls.SuiteD.dcr'}
@@ -47,6 +47,25 @@ contains
   Soft4You.FMX.Controls.Badge.Register in '..\..\Sources\Badge\Soft4You.FMX.Controls.Badge.Register.pas',
   Soft4You.FMX.Controls.Expander.Register in '..\..\Sources\Expander\Soft4You.FMX.Controls.Expander.Register.pas',
   Soft4You.FMX.Controls.BlockScrollBox.Register in '..\..\Sources\BlockScrollBox\Soft4You.FMX.Controls.BlockScrollBox.Register.pas',
-  Soft4You.FMX.Controls.ColorSelector.Register in '..\..\Sources\ColorSelector\Soft4You.FMX.Controls.ColorSelector.Register.pas';
+  Soft4You.FMX.Controls.ColorSelector.Register in '..\..\Sources\ColorSelector\Soft4You.FMX.Controls.ColorSelector.Register.pas',
+  Soft4You.FMX.Controls.StepProgressBar.Design in '..\..\Sources\StepProgressBar\Soft4You.FMX.Controls.StepProgressBar.Design.pas',
+  Soft4You.FMX.Controls.StepProgressBar.Register in '..\..\Sources\StepProgressBar\Soft4You.FMX.Controls.StepProgressBar.Register.pas',
+  Soft4You.FMX.Controls.Gauges.Register in '..\..\Sources\Gauges\Soft4You.FMX.Controls.Gauges.Register.pas',
+  Soft4You.FMX.Controls.Charts.Register in '..\..\Sources\Charts\Soft4You.FMX.Controls.Charts.Register.pas',
+  Soft4You.FMX.Controls.Grid.Register in '..\..\Sources\Grid\Soft4You.FMX.Controls.Grid.Register.pas',
+  Soft4You.FMX.Controls.Avatar.Register in '..\..\Sources\Avatar\Soft4You.FMX.Controls.Avatar.Register.pas',
+  Soft4You.FMX.Controls.Card.Register in '..\..\Sources\Card\Soft4You.FMX.Controls.Card.Register.pas',
+  Soft4You.FMX.Controls.Toast.Register in '..\..\Sources\Toast\Soft4You.FMX.Controls.Toast.Register.pas',
+  Soft4You.FMX.Controls.Snackbar.Register in '..\..\Sources\Snackbar\Soft4You.FMX.Controls.Snackbar.Register.pas',
+  Soft4You.FMX.Controls.Skeleton.Strings in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Strings.pas',
+  Soft4You.FMX.Controls.Skeleton.Design in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Design.pas',
+  Soft4You.FMX.Controls.Skeleton.Register in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas',
+  Soft4You.FMX.Controls.Rating.Register in '..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.Register.pas',
+  Soft4You.FMX.Controls.Tooltip.Register in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Register.pas',
+  Soft4You.FMX.Controls.Popover.Register in '..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Register.pas',
+  Soft4You.FMX.Controls.Tag.Register in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas',
+  Soft4You.FMX.Controls.Layouts.Register in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas',
+  Soft4You.FMX.Controls.ComboBox.Register in '..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas',
+  Soft4You.FMX.Controls.Button.Register in '..\..\Sources\Button\Soft4You.FMX.Controls.Button.Register.pas';
 
 end.

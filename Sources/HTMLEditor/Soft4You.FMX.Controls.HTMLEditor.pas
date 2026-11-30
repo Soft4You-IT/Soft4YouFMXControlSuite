@@ -54,9 +54,11 @@ uses
   FMX.StdCtrls,
   FMX.Menus,
   FMX.Forms,
+  FMX.Text,
+  FMX.InertialMovement,
+  FMX.Objects,
   System.NetEncoding,
   System.Net.HttpClient,
-  System.Bindings.Helper,
   Data.Bind.Components,
   Soft4You.FMX.Clipboard.Html,
   Soft4You.HTML.Types,
@@ -76,6 +78,8 @@ const
   C_EDITOR_SCROLL_STEP = 40.0;
   C_COLUMN_BORDER_TOLERANCE = 3.0;  // px from a column border where the mouse grabs it
   C_AUTO_SCROLL_ZONE = 40.0; // px from top/bottom edge that triggers auto-scroll on drag
+  C_TOUCH_SCROLL_DISTANCE = 8.0; // px a finger moves before its touch scrolls instead of being a tap
+  C_SELECTION_HANDLE_SIZE = 10.0; // px radius of the handles of a selection made with a finger
 
   // Context popup menu items constants
   C_CONTEXT_POPUP_ITEM_UNDO = 0;
@@ -93,6 +97,7 @@ const
 
   // Default colors constants
   C_DEFAULT_SELECTION_COLOR = $ff95cbff; //$FF316AC5;
+  C_SELECTED_TABLE_OPACITY = 0.35; // a table selected by Backspace or Delete shows its content through the color
   C_DEFAULT_HR_TAG_STROKE_COLOR = $FFB0B0B0;
   C_DEFAULT_HR_THICKNESS = 1.0;
   C_DEFAULT_TABLE_CELL_PADDING = 4.0;
@@ -256,6 +261,8 @@ type
     FPlaceholderBold: Boolean;
     FPlaceholderGetLabel: TS4YGetPlaceholderLabelEvent;
     FPlaceholderSender: TObject;
+    FBaseFontName: string;
+    FBaseFontSize: Single;
     FLineSpacing: Single;
     FParagraphSpacing: Single;
     procedure SetupFont(ATextStyle: TS4YHTMLTextStyle);
@@ -271,10 +278,13 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure ClearMeasureCache;
+    function BaseTextStyle: TS4YHTMLTextStyle;
     procedure DoLayout(ADocument: TS4YHTMLDocument; AAvailableWidth: Single; out ALines: TArray<TS4YLayoutLine>;
       out AFragments: TArray<TS4YLayoutFragment>; out ACells: TArray<TS4YLayoutCell>; out ATotalHeight: Single);
     function MeasureCharOffset(const AText: string; ACharIndex: Integer; ATextStyle: TS4YHTMLTextStyle): Single;
     function CharAtX(const AText: string; AX: Single; ATextStyle: TS4YHTMLTextStyle): Integer;
+    property BaseFontName: string read FBaseFontName write FBaseFontName;
+    property BaseFontSize: Single read FBaseFontSize write FBaseFontSize;
     property LineSpacing: Single read FLineSpacing write FLineSpacing;
     property ParagraphSpacing: Single read FParagraphSpacing write FParagraphSpacing;
     property PlaceholderBold: Boolean read FPlaceholderBold write FPlaceholderBold;
@@ -461,8 +471,13 @@ type
   /// The content is a document of paragraphs and runs, built from HTML and exported back to HTML. The control draws it into an off-screen cache, so the cost of a repaint follows the size of the window and not the length of the document.
   /// Use it from the main thread only. Setting the content (HTML, FullHTML, LoadFromFile) clears the undo history and does not fire OnChange.
   /// See Docs/DeveloperGuide.md for how events behave and what to be careful about.
+  /// On Android and iOS the editor works with the virtual keyboard of the platform: a tap shows it, and the text it
+  /// writes, corrections and suggestions included, goes into the document. A finger scrolls the document, a long press
+  /// or a double tap selects a word, with handles and the Cut, Copy and Paste menu of the platform.
   /// </remarks>
-  TS4YHTMLEditor = class(TStyledControl)
+  [ObservableMember('HTML')]
+  TS4YHTMLEditor = class(TStyledControl{$IF DEFINED(ANDROID) or DEFINED(IOS)}, ITextInput, IReadOnly,
+    IVirtualKeyboardControl, ITextActions{$ENDIF})
   private
     FDocument: TS4YHTMLDocument;
     FLayoutEngine: TS4YLayoutEngine;
@@ -519,14 +534,44 @@ type
     FImagePathMode: TS4YImagePathMode;
     FLocalImageAccess: TS4YLocalImageAccess;
     FReadOnly: Boolean;
+    // ReadOnly before a link of the LiveBindings set it, restored when the link is removed
+    FReadOnlyBeforeLink: Boolean;
+    FKeyboardType: TVirtualKeyboardType;
+    FReturnKeyType: TReturnKeyType;
+    // The text service of the platform, for the virtual keyboard: it holds the text of the paragraphs from
+    // FTextServiceFirstParagraph to FTextServiceLastParagraph, the one of the caret and the ones Enter has made from
+    // it, as plain text with a line break between them, where each image, line break and placeholder of a paragraph
+    // is a C_TEXT_SERVICE_OBJECT_CHAR.
+    FTextService: TTextService;
+    FTextServiceFirstParagraph: Integer;
+    FTextServiceLastParagraph: Integer;
+    FTextServiceParagraphCount: Integer;
+    FTextServiceText: string;
+    FApplyingTextInput: Boolean;
+    // A finger on a phone scrolls the document, with inertia; a tap without a move is a click at its release
+    FAniCalculations: TAniCalculations;
+    FTouchPressed: Boolean;
+    FTouchScrolling: Boolean;
+    FTouchPressPoint: TPointF;
+    FTouchLongPress: Boolean;
+    // The handles under the start and the end of a selection made with a finger
+    FTouchSelection: Boolean;
+    FStartHandle: TSelectionPoint;
+    FEndHandle: TSelectionPoint;
+    // The table selected by Backspace after it or Delete before it: a second Backspace or Delete deletes it
+    FSelectedTableID: Integer;
     FShowBorder: Boolean;
     FBackgroundColor: TAlphaColor;
     FFontColor: TAlphaColor;
     FLayouting: Boolean; // re-entry guard for DoLayout
     FFont: TFont; // default font (configurable from Object Inspector)
+    FBaseFontName: string; // font family and size the document is currently based on (that of FFont when last applied)
+    FBaseFontSize: Single;
     FPlaceholderPrefix: string;
     FPlaceholderSuffix: string;
     FPlaceholderAppearance: TS4YPlaceholderAppearance;
+    FPlaceholderHTMLStyle: TS4YPlaceholderHTMLStyle;
+    FPlainTextWidth: Integer;
     FHoverLinkURL: string;    // URL under mouse cursor ('' = none)
     FClickedLinkURL: string;  // URL at MouseDown, cleared on MouseUp
     FClickedLinkText: string; // visible text of the clicked link
@@ -561,6 +606,7 @@ type
     procedure PaintHorizontalRule(ACanvas: TCanvas; AY, AWidth, AX: Single; AParagraph: TS4YHTMLParagraph);
     procedure PaintImage(ACanvas: TCanvas; const AFragment: TS4YLayoutFragment; AParagraph: TS4YHTMLParagraph);
     procedure PaintImageRun(ACanvas: TCanvas; const AFragment: TS4YLayoutFragment; ARun: TS4YHTMLRun);
+    procedure PaintSelectedTable(ACanvas: TCanvas);
     procedure PaintSelection(ACanvas: TCanvas);
     procedure GetRenderCullLimits(out ACullTop, ACullBottom: Single);
     procedure PaintTableCellBackgrounds(ACanvas: TCanvas);
@@ -581,6 +627,7 @@ type
     function IsLocalImageAccessAllowed(const ASource: string): Boolean;
     function LoadAllowedBitmap(const ASource: string; AContext: TS4YImageLoadContext; AWidth: Integer = 0; AHeight: Integer = 0): TBitmap;
     procedure LoadDeferredImages(ALocal: Boolean);
+    procedure AddImageInfo(const ASource: string; AWidth, AHeight: Integer; AImages: TList<TS4YImageInfo>; ASeen: TDictionary<string, Boolean>);
     procedure PreloadImages;
     procedure PrepareImageDimensions;
 
@@ -621,6 +668,7 @@ type
     procedure SetFullHTML(const Value: string);
     function GetSelectionHTML: string;
     function GetSelectionText: string;
+    function GetPlainText: string;
     procedure InsertParagraphBreak;
     procedure InsertLineBreak;
     procedure MergeWithPrevious(AParagraphIndex: Integer);
@@ -651,6 +699,7 @@ type
     // Properties
     function BuildHTML(const AImageSourceConverter: TFunc<string, string>): string;
     function GetHTML: string;
+    procedure ReplaceContent(const AHTML: string);
     procedure SetHTML(const Value: string);
     procedure SetLineSpacing(const Value: Single);
     procedure SetParagraphSpacing(const Value: Single);
@@ -665,6 +714,10 @@ type
     procedure SetFontColor(const Value: TAlphaColor);
     procedure SetFont(const Value: TFont);
     procedure FontChanged(Sender: TObject);
+    function BaseTextStyle: TS4YHTMLTextStyle;
+    function CreateGenerator: TS4YHTMLGenerator;
+    function CreateParser: TS4YHTMLParser;
+    procedure RebaseDocumentFont(const AOldFontName: string; AOldFontSize: Single);
 
     // Placeholder
     procedure SetPlaceholderPrefix(const Value: string);
@@ -696,9 +749,39 @@ type
     // Misc
     function EnsureValidDocument: Boolean;
 
+    // Text service of the platform (virtual keyboard)
+    procedure AniCalculationsChanged(Sender: TObject);
+    procedure ApplyTextInput;
+    procedure DisableKeyboardOnTouch;
+    procedure EnsureSelectionHandles;
+    procedure HideTouchMenu;
+    function EndTouch(AX, AY: Single): Boolean;
+    function IsTouchInput(Shift: TShiftState): Boolean;
+    procedure MoveTouch(AX, AY: Single);
+    procedure NotifyLinkModified;
+    procedure ObserverToggle(const AObserver: IObserver; const Value: Boolean);
+    procedure PointerDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single);
+    procedure SelectionHandleChange(Sender: TObject);
+    procedure SelectionHandleMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Single);
+    function SelectionHandlePoint(const APosition: TS4YDocumentPosition; out APoint: TPointF): Boolean;
+    procedure SelectionHandleTrack(Sender: TObject; var X, Y: Single);
+    procedure ShowTouchMenu;
+    procedure ShowVirtualKeyboard;
+    procedure StartTouch(AX, AY: Single);
+    procedure SyncTextService;
+    procedure UpdateSelectionHandles;
+    function TextServiceOffsetOf(const APosition: TS4YDocumentPosition): Integer;
+    function TextServicePositionOf(AOffset: Integer): TS4YDocumentPosition;
+    function TextServiceTextOf(AFirstParagraph, ALastParagraph: Integer): string;
+
   protected
+
     procedure DoChanged;
     procedure DoNotifyState;
+
+    // Bindings
+    function CanObserve(const ID: Integer): Boolean; override;
+    procedure ObserverAdded(const ID: Integer; const Observer: IObserver); override;
 
     // Layout & rendering
     procedure DoLayout;
@@ -737,9 +820,46 @@ type
     function InSameTableCell(AFirstIndex, ASecondIndex: Integer): Boolean;
     function TableHasNesting(ATableID: Integer): Boolean;
     function GetTableTarget(out ATableID: Integer; out ACells: TArray<TS4YTableCellReference>): Boolean;
+    function AdjacentTableID(ATableParagraphIndex, AParagraphIndex: Integer): Integer;
+    procedure ClearSelectedTable;
+    procedure DeleteTableByID(ATableID: Integer);
+    function SelectAdjacentTable(Forward: Boolean): Boolean;
     procedure FinishTableStyleChange;
     function TableHasSpans(ATableID: Integer): Boolean;
 
+    // Virtual keyboard of Android and iOS: ITextInput, IReadOnly, IVirtualKeyboardControl
+    function GetTextService: TTextService;
+    function GetTargetClausePointF: TPointF;
+    procedure StartIMEInput;
+    procedure EndIMEInput;
+    procedure IMEStateUpdated;
+    function GetSelection: string;
+    function GetSelectionRect: TRectF;
+    function GetSelectionBounds: TRect;
+    function GetSelectionPointSize: TSizeF;
+    function HasText: Boolean;
+    function GetReadOnly: Boolean;
+    function GetKeyboardType: TVirtualKeyboardType;
+    function GetReturnKeyType: TReturnKeyType;
+    function IsPassword: Boolean;
+    procedure SetKeyboardType(Value: TVirtualKeyboardType);
+    procedure SetReturnKeyType(Value: TReturnKeyType);
+    // ITextActions, for the Cut, Copy, Paste and Select all menu of Android and iOS
+    procedure DeleteSelectionText;
+    procedure GoToTextBegin;
+    procedure GoToTextEnd;
+    procedure Replace(const AStartPos: Integer; const ALength: Integer; const AStr: string);
+    procedure SelectWordAtCaret;
+    {$IF DEFINED(ANDROID) or DEFINED(IOS)}
+    procedure ITextActions.CopyToClipboard = Copy;
+    procedure ITextActions.CutToClipboard = Cut;
+    procedure ITextActions.DeleteSelection = DeleteSelectionText;
+    procedure ITextActions.PasteFromClipboard = Paste;
+    procedure ITextActions.ResetSelection = ClearSelection;
+    procedure ITextActions.SelectWord = SelectWordAtCaret;
+    {$ENDIF}
+
+    procedure CMGesture(var EventInfo: TGestureEventInfo); override;
     procedure Paint; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Single); override;
@@ -770,9 +890,9 @@ type
     procedure ToggleSuperscript;
     /// <summary>Toggles subscript on the selection or, with no selection, at the caret.</summary>
     procedure ToggleSubscript;
-    /// <summary>Decreases the font size of the selection or of the caret by one step.</summary>
+    /// <summary>Decreases the font size of the selection or of the caret by one step of the sizes in proportion to Font.Size.</summary>
     procedure DecreaseFontSize;
-    /// <summary>Increases the font size of the selection or of the caret by one step.</summary>
+    /// <summary>Increases the font size of the selection or of the caret by one step of the sizes in proportion to Font.Size.</summary>
     procedure IncreaseFontSize;
     /// <summary>
     /// Applies a font family to the selection or, with no selection, at the caret.
@@ -860,6 +980,21 @@ type
     /// </remarks>
     procedure InsertInlineImage(const ASource: string; AWidth: Integer = 0; AHeight: Integer = 0; const AAlt: string = '');
     /// <summary>
+    /// Inserts an image file at the caret, stored in the document as a data: URI.
+    /// </summary>
+    /// <param name="AFileName">Image file: .png, .jpg, .jpeg, .gif, .bmp or .svg. A relative path is resolved as for any image source (see ImagePathMode).</param>
+    /// <param name="AWidth">Width in pixels; 0 uses the natural width of the image.</param>
+    /// <param name="AHeight">Height in pixels; 0 uses the natural height of the image.</param>
+    /// <param name="AAlt">Alternative text; empty for none.</param>
+    /// <remarks>
+    /// The bytes of the file are kept as they are, so the document does not depend on the file any more.
+    /// Nothing is inserted when LocalImageAccess or OnBeforeLoadImage (context ilcInsert) refuses the file; the event is fired once, for the file.
+    /// The natural size is read from the file, whatever OnBeforeLoadImage says about data: sources.
+    /// An exception is raised when the file does not exist or has another extension.
+    /// An SVG file is drawn as any other SVG image, with OnRenderSVG or DefaultSVGRenderer.
+    /// </remarks>
+    procedure InsertEmbeddedImage(const AFileName: string; AWidth: Integer = 0; AHeight: Integer = 0; const AAlt: string = '');
+    /// <summary>
     /// Replaces the image at the caret.
     /// </summary>
     /// <param name="ASource">New image source.</param>
@@ -916,6 +1051,15 @@ type
     /// It does nothing when ReadOnly is True.
     /// </remarks>
     procedure DeleteTableColumn;
+    /// <summary>
+    /// Deletes a whole table: the one selected with Backspace or Delete next to it, otherwise the one that contains
+    /// the caret.
+    /// </summary>
+    /// <remarks>
+    /// The caret goes to the paragraph that follows the table. A table inside a cell of another table is deleted
+    /// together with the table that contains it. It does nothing when ReadOnly is True.
+    /// </remarks>
+    procedure DeleteTable;
     /// <summary>
     /// Sets where the table that contains the caret sits when it is narrower than its space.
     /// </summary>
@@ -1122,6 +1266,37 @@ type
     /// <param name="ASource">The image source as written in the document.</param>
     /// <returns>The file path or URL, according to ImagePathMode and DocumentPath.</returns>
     function ResolveImageSource(const ASource: string): string;
+    /// <summary>
+    /// Lists the images of the document.
+    /// </summary>
+    /// <returns>One entry for each different source, in the order of the document, with its kind, the path of a local file, the size and whether LocalImageAccess allows it.</returns>
+    /// <remarks>
+    /// The size is the one of the first image with that source, as the document holds it: the one in the HTML or the natural one once loaded; 0 when unknown, and 200 x 120 for an image of a kind that is not loaded automatically (AutoLoadLocalImages, AutoLoadRemoteImages) and has no size in the HTML. Nothing is loaded and no event is fired.
+    /// </remarks>
+    function GetImages: TArray<TS4YImageInfo>;
+    /// <summary>
+    /// Tells whether the document has images loaded from http: or https: addresses.
+    /// </summary>
+    /// <returns>True when at least one image source is remote.</returns>
+    function HasRemoteImages: Boolean;
+    /// <summary>
+    /// Gets the HTML of the document with the source of each image replaced.
+    /// </summary>
+    /// <param name="AConverter">Function that receives each source as it is in the document and returns the text to write in the src attribute, for example a cid: reference. The text is written as it is, with no HTML escaping.</param>
+    /// <returns>The HTML, in the same format as the HTML property.</returns>
+    /// <remarks>
+    /// The document is not changed. With nil the result is the same as HTML.
+    /// </remarks>
+    function GetHTMLWithImageSources(const AConverter: TFunc<string, string>): string;
+    /// <summary>
+    /// Gets the whole HTML page of the document with the source of each image replaced.
+    /// </summary>
+    /// <param name="AConverter">Function that receives each source as it is in the document and returns the text to write in the src attribute. The text is written as it is, with no HTML escaping.</param>
+    /// <returns>The HTML, in the same format as the FullHTML property.</returns>
+    /// <remarks>
+    /// The document is not changed. With nil the result is the same as FullHTML.
+    /// </remarks>
+    function GetFullHTMLWithImageSources(const AConverter: TFunc<string, string>): string;
 
     // -- Files --------------------------------------------------------------
     /// <summary>
@@ -1211,6 +1386,24 @@ type
     /// The list is kept in sync with every edit and is read-only: do not change it or its runs from outside.
     /// </remarks>
     property Placeholders: TList<TS4YHTMLRun> read FPlaceholders;
+    /// <summary>
+    /// The whole document as plain text, for example for the text part of an e-mail.
+    /// </summary>
+    /// <remarks>
+    /// Paragraphs are separated by an empty line, lists, links, tables and images have a text form: see
+    /// TS4YHTMLDocument.ToPlainText for the rules. Read-only.
+    /// <para>
+    /// MAINTENANCE: Every change to the tables (new kinds of cells or of content in a cell, merged cells, other ways to lay out or to write a table) must be checked against ToPlainText and, if needed, ToPlainText must be updated: it reads TableID, TableRow, TableCol and TableContainers of the paragraphs, and the cells covered by a merged cell have no paragraph.
+    /// </para>
+    /// </remarks>
+    property PlainText: string read GetPlainText;
+    /// <summary>
+    /// Longest line of PlainText in characters; longer text goes to the next line between two words. 0, the default, never goes to the next line by itself.
+    /// </summary>
+    /// <remarks>
+    /// For the text part of an e-mail 72 or 78 are the usual values. See TS4YHTMLDocument.ToPlainText for what is wrapped.
+    /// </remarks>
+    property PlainTextWidth: Integer read FPlainTextWidth write FPlainTextWidth;
     /// <summary>The selection as an HTML fragment; empty when nothing is selected.</summary>
     property SelHTML: string read GetSelectionHTML;
     /// <summary>The selection as plain text; empty when nothing is selected.</summary>
@@ -1242,6 +1435,7 @@ type
     property AutoLoadRemoteImages: Boolean read FAutoLoadRemoteImages write FAutoLoadRemoteImages default True;
     /// <summary>Background color of the editor.</summary>
     property BackgroundColor: TAlphaColor read FBackgroundColor write SetBackgroundColor default claWhite;
+    property CanFocus Default True;
     /// <summary>
     /// Folder of the document, used to resolve relative image paths when ImagePathMode is ipmDocument.
     /// </summary>
@@ -1249,7 +1443,12 @@ type
     /// LoadFromFile sets it. Changing it reloads the images.
     /// </remarks>
     property DocumentPath: string read FDocumentPath write SetDocumentPath;
-    /// <summary>Default font of the editor, used for text that has no font of its own.</summary>
+    /// <summary>Base font of the document: family and size of the text that has no font of its own.</summary>
+    /// <remarks>
+    /// It is also the font of the text typed into an empty document, and the HTML written by the editor has no
+    /// font-family and no font-size for it. Changing it changes the text that used the previous base font, redraws the
+    /// document, and leaves the text that has a font or a size of its own. The default is the default font of the platform (a new TFont).
+    /// </remarks>
     property Font: TFont read FFont write SetFont;
     /// <summary>Default text color, used for text that has no color of its own.</summary>
     property FontColor: TAlphaColor read FFontColor write SetFontColor default claBlack;
@@ -1259,7 +1458,8 @@ type
     /// </summary>
     /// <remarks>
     /// Reading it generates the HTML from the document each time; an empty document gives an empty string.
-    /// Writing it replaces the content, clears the undo history, moves the caret to the start and does not fire OnChange. It is notified to LiveBindings after every edit.
+    /// Writing it replaces the content, clears the undo history, moves the caret to the start and does not fire OnChange; writing the HTML the editor already has changes nothing.
+    /// A TLinkControlToField receives it after every edit with Track on, else when the editor loses the focus.
     /// </remarks>
     property HTML: string read GetHTML write SetHTML;
     /// <summary>
@@ -1269,6 +1469,9 @@ type
     /// Changing it reloads the images.
     /// </remarks>
     property ImagePathMode: TS4YImagePathMode read FImagePathMode write SetImagePathMode default ipmApplication;
+    /// <summary>The virtual keyboard shown on Android and iOS: letters, numbers, e-mail address and the others.</summary>
+    property KeyboardType: TVirtualKeyboardType read FKeyboardType write FKeyboardType
+      default TVirtualKeyboardType.Default;
     /// <summary>Language of the document, written as the lang attribute of FullHTML.</summary>
     property Language: string read FLanguage write FLanguage;
     /// <summary>Line height multiplier: 1.0 is the natural height. Changing it lays the document out again.</summary>
@@ -1287,6 +1490,13 @@ type
     property ParagraphSpacing: Single read FParagraphSpacing write SetParagraphSpacing;
     /// <summary>Visual style of the placeholder chips.</summary>
     property PlaceholderAppearance: TS4YPlaceholderAppearance read FPlaceholderAppearance write FPlaceholderAppearance;
+    /// <summary>How the placeholders are written in the HTML of the document.</summary>
+    /// <remarks>
+    /// phsChip (the default) writes each placeholder as an element with the look of PlaceholderAppearance. phsNone
+    /// writes only its text, as in the document, with the bold and the colors that the user gave it and without the
+    /// element and the bold of the chip, for the HTML that a template engine fills in. The look in the editor does not change.
+    /// </remarks>
+    property PlaceholderHTMLStyle: TS4YPlaceholderHTMLStyle read FPlaceholderHTMLStyle write FPlaceholderHTMLStyle default phsChip;
     /// <summary>
     /// Text that starts a placeholder in the HTML.
     /// </summary>
@@ -1312,9 +1522,14 @@ type
     /// It does not block the methods called from code: InsertText, ToggleBold, Undo and the others still change the document.
     /// </remarks>
     property ReadOnly: Boolean read FReadOnly write SetReadOnly default False;
+    /// <summary>The key of the virtual keyboard of Android and iOS that ends a line: Enter, Go, Next, Done and the others.</summary>
+    /// <remarks>Whatever its label, the key starts a new paragraph.</remarks>
+    property ReturnKeyType: TReturnKeyType read FReturnKeyType write FReturnKeyType default TReturnKeyType.Default;
     /// <summary>Draw a one-pixel border around the control.</summary>
     property ShowBorder: Boolean read FShowBorder write FShowBorder default True;
     property Size;
+    property TabOrder;
+    property TabStop default True;
     /// <summary>Title of the document, written as the title element of FullHTML.</summary>
     property Title: string read FTitle write FTitle;
     property Visible;
@@ -1397,6 +1612,12 @@ implementation
 uses
   System.IOUtils,
   System.Generics.Defaults,
+  FMX.VirtualKeyboard,
+  {$IFDEF ANDROID}
+  Androidapi.JNI.Embarcadero,
+  FMX.Platform.Android,
+  FMX.Platform.UI.Android,
+  {$ENDIF}
   Soft4You.FMX.Controls.HTMLEditor.Strings;
 
 // -----------------------------------------------------------------------------
@@ -1553,6 +1774,7 @@ begin
   inherited;
   FMeasure := TTextLayoutManager.DefaultTextLayout.Create;
   FMeasureCache := TDictionary<string, TSizeF>.Create;
+  GetDefaultBaseFont(FBaseFontName, FBaseFontSize);
   FLineSpacing := C_EDITOR_LINE_SPACING;
   FParagraphSpacing := C_EDITOR_PARA_SPACING;
 end;
@@ -1567,6 +1789,11 @@ end;
 procedure TS4YLayoutEngine.ClearMeasureCache;
 begin
   FMeasureCache.Clear;
+end;
+
+function TS4YLayoutEngine.BaseTextStyle: TS4YHTMLTextStyle;
+begin
+  Result.Init(FBaseFontName, FBaseFontSize);
 end;
 
 procedure TS4YLayoutEngine.SetupFont(ATextStyle: TS4YHTMLTextStyle);
@@ -1585,6 +1812,7 @@ end;
 
 function TS4YLayoutEngine.HeadingSize(ABlockType: TS4YHTMLBlockType): Single;
 begin
+  // The sizes are those of the editor font of 12 pt (24, 20, 16, 14, 12, 10), in proportion to the base font
   case ABlockType of
     btH1:
       Result := 24;
@@ -1601,6 +1829,8 @@ begin
   else
     Result := 0; // not a heading
   end;
+
+  Result := Result * FBaseFontSize / C_FONT_SIZE_MEDIUM;
 end;
 
 function TS4YLayoutEngine.MeasureStr(const AText: string; ATextStyle: TS4YHTMLTextStyle): TSizeF;
@@ -1939,7 +2169,7 @@ begin
 
   if AParagraph.Runs.Count = 0 then
   begin
-    LEmptyStyle.Init;
+    LEmptyStyle := BaseTextStyle;
     LEmptyHeight := MeasureStr(' ', LEmptyStyle).Height;
     LEmptyFragment := Default(TS4YLayoutFragment);
     LEmptyFragment.ParagraphIndex := AParagraphIndex;
@@ -2132,7 +2362,7 @@ begin
   else if (Length(ALines) = 0) or ((AParagraph.Runs.Count > 0) and not LIsFirstLine) then
   begin
     LLastRunIndex2 := AParagraph.Runs.Count - 1;
-    LEmptyStyle2.Init;
+    LEmptyStyle2 := BaseTextStyle;
 
     if AParagraph.Runs.Count > 0 then
       LEmptyStyle2 := AParagraph.Runs[LLastRunIndex2].Style;
@@ -2654,6 +2884,11 @@ begin
   Cursor := crIBeam; // text-cursor pointer when hovering
   FDocument := TS4YHTMLDocument.Create;
   FLayoutEngine := TS4YLayoutEngine.Create;
+  FTextServiceFirstParagraph := -1;
+  FTextServiceLastParagraph := -1;
+  {$IF DEFINED(ANDROID) or DEFINED(IOS)}
+  Touch.InteractiveGestures := Touch.InteractiveGestures + [TInteractiveGesture.LongTap];
+  {$ENDIF}
   FLineSpacing := C_EDITOR_LINE_SPACING;
   FParagraphSpacing := C_EDITOR_PARA_SPACING;
   FImageCache := TObjectDictionary<string, TBitmap>.Create([doOwnsValues]);
@@ -2674,17 +2909,16 @@ begin
   FCaretPosition := TS4YDocumentPosition.Invalid;
   FSelectionStart := TS4YDocumentPosition.Invalid;
   FSelectionEnd := TS4YDocumentPosition.Invalid;
-  FInsertStyle.Init;
-
-  // Default font - exposed as a published property so the developer can
-  // configure it from the Object Inspector.  Family='' means "FMX platform
-  // default" (Segoe UI on Windows, Helvetica Neue on macOS, Roboto on Android).
+  // Base font of the document - exposed as a published property so the developer can
+  // configure it from the Object Inspector.  A new TFont is the default font of the
+  // platform (Segoe UI on Windows, Helvetica Neue on macOS, Roboto on Android).
   // OnChanged is attached *after* the initial values are set so the callback
   // is not fired spuriously during construction.
   FFont := TFont.Create;
-  FFont.Family := S_EDITOR_FONT_NAME;
-  FFont.Size := C_EDITOR_FONT_SIZE;
+  FBaseFontName := FFont.Family;
+  FBaseFontSize := FFont.Size;
   FFont.OnChanged := FontChanged;
+  FInsertStyle := BaseTextStyle;
 
   // Vertical scrollbar - created only at runtime so it never shows up in the
   // Form Designer as an accessible child component (same behaviour as TMemo).
@@ -2729,6 +2963,8 @@ end;
 
 destructor TS4YHTMLEditor.Destroy;
 begin
+  FAniCalculations.Free;
+  FTextService.Free;
   FCaretTimer.Free;
   FRenderCache.Free;
   FLayoutEngine.Free;
@@ -2756,10 +2992,18 @@ begin
   FCaretOn := True;
   FCaretTimer.Enabled := True;
   Repaint;
+  DisableKeyboardOnTouch;
 end;
 
 procedure TS4YHTMLEditor.DoExit;
 begin
+  // A link with Track off receives the HTML here, when the editor loses the focus
+  if Observers.IsObserving(TObserverMapping.EditLinkID) then
+    TLinkObservers.EditLinkUpdate(Observers);
+
+  if Observers.IsObserving(TObserverMapping.ControlValueID) then
+    TLinkObservers.ControlValueUpdate(Observers);
+
   inherited;
 
   if csDesigning in ComponentState then
@@ -2768,6 +3012,7 @@ begin
   FCaretTimer.Enabled := False;
   FCaretOn := False;
   Repaint;
+  UpdateSelectionHandles;
 end;
 
 procedure TS4YHTMLEditor.Resize;
@@ -2781,6 +3026,49 @@ procedure TS4YHTMLEditor.InvalidateRender;
 begin
   FRenderDirty := True;
   Repaint;
+end;
+
+procedure TS4YHTMLEditor.ObserverAdded(const ID: Integer; const Observer: IObserver);
+begin
+  if ID = TObserverMapping.EditLinkID then
+    Observer.OnObserverToggle := ObserverToggle;
+end;
+
+procedure TS4YHTMLEditor.NotifyLinkModified;
+begin
+  // The source goes into edit mode and takes the HTML at once only with Track on, else in DoExit
+  if Observers.IsObserving(TObserverMapping.EditLinkID) and
+    TLinkObservers.EditLinkEdit(Observers) then
+  begin
+    TLinkObservers.EditLinkModified(Observers);
+    TLinkObservers.EditLinkTrackUpdate(Observers);
+  end;
+
+  if Observers.IsObserving(TObserverMapping.ControlValueID) then
+  begin
+    TLinkObservers.ControlValueModified(Observers);
+    TLinkObservers.ControlValueTrackUpdate(Observers);
+  end;
+end;
+
+procedure TS4YHTMLEditor.ObserverToggle(const AObserver: IObserver; const Value: Boolean);
+var
+  LEditLinkObserver: IEditLinkObserver;
+begin
+  if Value then
+  begin
+    FReadOnlyBeforeLink := FReadOnly;
+
+    if Supports(AObserver, IEditLinkObserver, LEditLinkObserver) then
+    begin
+      { disable the editor if the associated field does not support editing }
+      ReadOnly := LEditLinkObserver.IsReadOnly;
+    end;
+  end
+  else
+  begin
+    ReadOnly := FReadOnlyBeforeLink;
+  end;
 end;
 
 procedure TS4YHTMLEditor.OnCaretTick(Sender: TObject);
@@ -2827,6 +3115,8 @@ begin
   FLayouting := True;
   try
     // Propagate metrics to the layout engine before each pass
+    FLayoutEngine.BaseFontName := FFont.Family;
+    FLayoutEngine.BaseFontSize := FFont.Size;
     FLayoutEngine.LineSpacing := FLineSpacing;
     FLayoutEngine.ParagraphSpacing := FParagraphSpacing;
     FLayoutEngine.PlaceholderPaddingH := FPlaceholderAppearance.HorizontalPadding;
@@ -2958,6 +3248,7 @@ var
       end;
 
       PaintSelection(ACanvas);
+      PaintSelectedTable(ACanvas);
 
       // First fragment of every paragraph, found in a single pass (list markers hang from it)
       SetLength(LFirstFragmentOfParagraph, FDocument.Paragraphs.Count);
@@ -2983,7 +3274,7 @@ var
           begin
             LMarkerX := FFrags[LFragmentIndex].X + ContentLeft - C_EDITOR_LIST_INDENT;
             LMarkerY := FFrags[LFragmentIndex].Y + ContentTop;
-            LTextStyle.Init;
+            LTextStyle := BaseTextStyle;
 
             if LListParagraph.Runs.Count > 0 then
               LTextStyle := LListParagraph.Runs[0].Style;
@@ -3545,6 +3836,82 @@ begin
   end;
 end;
 
+procedure TS4YHTMLEditor.AddImageInfo(const ASource: string; AWidth, AHeight: Integer; AImages: TList<TS4YImageInfo>; ASeen: TDictionary<string, Boolean>);
+var
+  LInfo: TS4YImageInfo;
+begin
+  if (ASource = '') or ASeen.ContainsKey(ASource) then
+    Exit;
+
+  ASeen.Add(ASource, True);
+  LInfo.Source := ASource;
+  LInfo.Kind := GetImageSourceKind(ASource);
+  LInfo.Width := AWidth;
+  LInfo.Height := AHeight;
+  LInfo.FilePath := '';
+  LInfo.IsAllowed := True;
+
+  if LInfo.Kind = iskLocal then
+  begin
+    LInfo.FilePath := ResolveImageSource(ASource);
+    LInfo.IsAllowed := IsLocalImageAccessAllowed(ASource);
+  end;
+
+  AImages.Add(LInfo);
+end;
+
+function TS4YHTMLEditor.GetImages: TArray<TS4YImageInfo>;
+var
+  LImages: TList<TS4YImageInfo>;
+  LSeen: TDictionary<string, Boolean>;
+  LParagraph: TS4YHTMLParagraph;
+  LRun: TS4YHTMLRun;
+begin
+  LImages := TList<TS4YImageInfo>.Create;
+  LSeen := TDictionary<string, Boolean>.Create;
+  try
+    for LParagraph in FDocument.Paragraphs do
+    begin
+      if LParagraph.BlockType = btImage then
+        AddImageInfo(LParagraph.ImageSource, LParagraph.ImageWidth, LParagraph.ImageHeight, LImages, LSeen);
+
+      for LRun in LParagraph.Runs do
+      begin
+        if LRun.IsImage then
+          AddImageInfo(LRun.ImageSource, LRun.ImageWidth, LRun.ImageHeight, LImages, LSeen);
+      end;
+    end;
+
+    Result := LImages.ToArray;
+  finally
+    LSeen.Free;
+    LImages.Free;
+  end;
+end;
+
+function TS4YHTMLEditor.HasRemoteImages: Boolean;
+var
+  LImage: TS4YImageInfo;
+begin
+  Result := False;
+
+  for LImage in GetImages do
+  begin
+    if LImage.Kind = iskRemote then
+      Exit(True);
+  end;
+end;
+
+function TS4YHTMLEditor.GetHTMLWithImageSources(const AConverter: TFunc<string, string>): string;
+begin
+  Result := BuildHTML(AConverter);
+end;
+
+function TS4YHTMLEditor.GetFullHTMLWithImageSources(const AConverter: TFunc<string, string>): string;
+begin
+  Result := BuildFullHTML(AConverter);
+end;
+
 procedure TS4YHTMLEditor.LoadLocalImages;
 begin
   LoadDeferredImages(True);
@@ -3672,6 +4039,47 @@ procedure TS4YHTMLEditor.GetRenderCullLimits(out ACullTop, ACullBottom: Single);
 begin
   ACullTop := -C_RENDER_CULL_MARGIN - ContentTop;
   ACullBottom := Height + C_RENDER_CULL_MARGIN - ContentTop;
+end;
+
+procedure TS4YHTMLEditor.PaintSelectedTable(ACanvas: TCanvas);
+var
+  LRectangle: TRectF;
+  LFound: Boolean;
+begin
+  if FSelectedTableID = 0 then
+    Exit;
+
+  // The cells of the table cover it; the cells of the tables inside it are within them
+  LFound := False;
+  LRectangle := TRectF.Empty;
+
+  for var I := 0 to High(FCells) do
+  begin
+    if FCells[I].TableID = FSelectedTableID then
+    begin
+      if LFound then
+        LRectangle := TRectF.Union(LRectangle, TRectF.Create(FCells[I].X, FCells[I].Y, FCells[I].X + FCells[I].Width,
+          FCells[I].Y + FCells[I].Height))
+      else
+        LRectangle := TRectF.Create(FCells[I].X, FCells[I].Y, FCells[I].X + FCells[I].Width,
+          FCells[I].Y + FCells[I].Height);
+
+      LFound := True;
+    end;
+  end;
+
+  if not LFound then
+    Exit;
+
+  LRectangle.Offset(ContentLeft, ContentTop);
+  ACanvas.Fill.Kind := TBrushKind.Solid;
+  ACanvas.Fill.Color := C_DEFAULT_SELECTION_COLOR;
+  ACanvas.FillRect(LRectangle, 0, 0, AllCorners, AbsoluteOpacity * C_SELECTED_TABLE_OPACITY);
+  ACanvas.Stroke.Kind := TBrushKind.Solid;
+  ACanvas.Stroke.Color := C_DEFAULT_SELECTION_COLOR;
+  ACanvas.Stroke.Thickness := 2;
+  ACanvas.Stroke.Dash := TStrokeDash.Solid;
+  ACanvas.DrawRect(LRectangle, 0, 0, AllCorners, AbsoluteOpacity);
 end;
 
 procedure TS4YHTMLEditor.PaintSelection(ACanvas: TCanvas);
@@ -4179,7 +4587,7 @@ begin
         Exit;
       end;
 
-      LTextStyle.Init;
+      LTextStyle := BaseTextStyle;
 
       if (LFragment.RunIndex >= 0) and (LFragment.RunIndex < LParagraph.Runs.Count) then
         LTextStyle := LParagraph.Runs[LFragment.RunIndex].Style;
@@ -4238,9 +4646,205 @@ begin
     ScrollTo(LDocumentY + LHeight - LViewHeight);
 end;
 
+procedure TS4YHTMLEditor.AniCalculationsChanged(Sender: TObject);
+begin
+  ScrollTo(FAniCalculations.ViewportPosition.Y);
+end;
+
+function TS4YHTMLEditor.EndTouch(AX, AY: Single): Boolean;
+begin
+  // The document goes on scrolling and slows down, when the finger has left it while moving
+  FTouchPressed := False;
+  FAniCalculations.MouseUp(AX, AY);
+  Result := not FTouchScrolling;
+end;
+
+function TS4YHTMLEditor.IsTouchInput(Shift: TShiftState): Boolean;
+begin
+  // On Windows and macOS the touch screens keep the behavior of the mouse
+  {$IF DEFINED(ANDROID) or DEFINED(IOS)}
+  Result := ssTouch in Shift;
+  {$ELSE}
+  Result := False;
+  {$ENDIF}
+end;
+
+procedure TS4YHTMLEditor.MoveTouch(AX, AY: Single);
+begin
+  // Under C_TOUCH_SCROLL_DISTANCE the finger can still make a tap
+  if not FTouchScrolling and (FTouchPressPoint.Distance(TPointF.Create(AX, AY)) > C_TOUCH_SCROLL_DISTANCE) then
+    FTouchScrolling := True;
+
+  FAniCalculations.MouseMove(AX, AY);
+end;
+
+procedure TS4YHTMLEditor.StartTouch(AX, AY: Single);
+var
+  LTargets: array[0..1] of TAniCalculations.TTarget;
+begin
+  HideTouchMenu;
+  if FAniCalculations = nil then
+  begin
+    FAniCalculations := TAniCalculations.Create(Self);
+    FAniCalculations.Animation := True;
+    FAniCalculations.Averaging := True;
+    FAniCalculations.BoundsAnimation := False;
+    FAniCalculations.TouchTracking := [ttVertical];
+    FAniCalculations.OnChanged := AniCalculationsChanged;
+  end;
+
+  // The document can be scrolled from its start to where its end reaches the bottom of the editor. A finger on the
+  // editor stops the document that is still moving.
+  LTargets[0].TargetType := TAniCalculations.TTargetType.Min;
+  LTargets[0].Point := TPointD.Create(0, 0);
+  LTargets[1].TargetType := TAniCalculations.TTargetType.Max;
+  LTargets[1].Point := TPointD.Create(0, FScrollBarMaximum);
+  FAniCalculations.SetTargets(LTargets);
+  FAniCalculations.ViewportPosition := TPointD.Create(0, FScrollY);
+  FAniCalculations.MouseDown(AX, AY);
+  FTouchPressed := True;
+  FTouchScrolling := False;
+  FTouchPressPoint := TPointF.Create(AX, AY);
+end;
+
+procedure TS4YHTMLEditor.EnsureSelectionHandles;
+
+  function CreateHandle: TSelectionPoint;
+  begin
+    Result := TSelectionPoint.Create(Self);
+    Result.Stored := False;
+    Result.Locked := True;
+    Result.Visible := False;
+    Result.GripSize := C_SELECTION_HANDLE_SIZE;
+    Result.OnTrack := SelectionHandleTrack;
+    Result.OnMouseDown := SelectionHandleMouseDown;
+    Result.OnChange := SelectionHandleChange;
+    Result.Parent := Self;
+  end;
+
+begin
+  if FStartHandle <> nil then
+    Exit;
+
+  FStartHandle := CreateHandle;
+  FEndHandle := CreateHandle;
+end;
+
+procedure TS4YHTMLEditor.SelectionHandleChange(Sender: TObject);
+begin
+  // The handle has been left: the menu comes back beside the new selection
+  ShowTouchMenu;
+end;
+
+procedure TS4YHTMLEditor.SelectionHandleMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState;
+  X, Y: Single);
+begin
+  HideTouchMenu;
+end;
+
+function TS4YHTMLEditor.SelectionHandlePoint(const APosition: TS4YDocumentPosition; out APoint: TPointF): Boolean;
+var
+  LX, LY, LHeight: Single;
+begin
+  // Under the line of the position, while the line is in sight
+  Result := DocumentPositionToXY(APosition, LX, LY, LHeight) and (LY + LHeight >= 0) and (LY + LHeight <= Height);
+
+  if Result then
+    APoint := TPointF.Create(LX, LY + LHeight)
+  else
+    APoint := TPointF.Zero;
+end;
+
+procedure TS4YHTMLEditor.SelectionHandleTrack(Sender: TObject; var X, Y: Single);
+var
+  LStartPosition: TS4YDocumentPosition;
+  LEndPosition: TS4YDocumentPosition;
+  LHitPosition: TS4YDocumentPosition;
+  LPoint: TPointF;
+begin
+  // Near the top and the bottom of the editor the document scrolls under the handle
+  if Y < C_AUTO_SCROLL_ZONE then
+    ScrollTo(FScrollY - C_EDITOR_SCROLL_STEP / 4)
+  else if Y > Height - C_AUTO_SCROLL_ZONE then
+    ScrollTo(FScrollY + C_EDITOR_SCROLL_STEP / 4);
+
+  // The handle is under the line: the position is the one of the text above it. A handle does not pass the other
+  // one, so the selection is never empty.
+  LHitPosition := HitTest(X, Y - C_SELECTION_HANDLE_SIZE - FCaretScreenH / 2);
+  GetSelectionRange(LStartPosition, LEndPosition);
+
+  if Sender = FStartHandle then
+  begin
+    if PositionCompare(LHitPosition, LEndPosition) < 0 then
+      LStartPosition := LHitPosition;
+
+    FCaretPosition := LStartPosition;
+  end
+  else
+  begin
+    if PositionCompare(LHitPosition, LStartPosition) > 0 then
+      LEndPosition := LHitPosition;
+
+    FCaretPosition := LEndPosition;
+  end;
+
+  FSelectionStart := LStartPosition;
+  FSelectionEnd := LEndPosition;
+  FHasSelection := True;
+  FInsertStyleSet := False;
+  UpdateCaretXY;
+  InvalidateRender;
+  DoNotifyState;
+
+  // The handle stays under the position it has chosen
+  if SelectionHandlePoint(FCaretPosition, LPoint) then
+  begin
+    X := LPoint.X;
+    Y := LPoint.Y;
+  end;
+end;
+
+procedure TS4YHTMLEditor.UpdateSelectionHandles;
+var
+  LStartPosition: TS4YDocumentPosition;
+  LEndPosition: TS4YDocumentPosition;
+  LPoint: TPointF;
+  LVisible: Boolean;
+begin
+  // The handles are created with the first selection made with a finger, on Android and iOS only
+  LVisible := FTouchSelection and FHasSelection and IsFocused;
+
+  if FStartHandle = nil then
+  begin
+    if not LVisible then
+      Exit;
+
+    EnsureSelectionHandles;
+  end;
+
+  if not LVisible then
+  begin
+    FStartHandle.Visible := False;
+    FEndHandle.Visible := False;
+    Exit;
+  end;
+
+  GetSelectionRange(LStartPosition, LEndPosition);
+  FStartHandle.Visible := SelectionHandlePoint(LStartPosition, LPoint);
+
+  if FStartHandle.Visible then
+    FStartHandle.Position.Point := LPoint;
+
+  FEndHandle.Visible := SelectionHandlePoint(LEndPosition, LPoint);
+
+  if FEndHandle.Visible then
+    FEndHandle.Position.Point := LPoint;
+end;
+
 procedure TS4YHTMLEditor.ScrollTo(AY: Single);
 begin
   FScrollY := Max(0, Min(AY, FScrollBarMaximum));
+  UpdateSelectionHandles;
 
   if (FScrollBar <> nil) and FScrollBar.Visible then
   begin
@@ -5272,13 +5876,7 @@ end;
 
 procedure TS4YHTMLEditor.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single);
 var
-  LHitPosition: TS4YDocumentPosition;
-  LElapsedMs: Int64;
-  LDist2: Single;
   LSavedScrollY: Single;
-  LClickParagraph: TS4YHTMLParagraph;
-  LBorderTableID: Integer;
-  LBorderBoundary: Integer;
 begin
   // Save scroll as the VERY FIRST operation: TControl.MouseDown (inherited) calls
   // SetFocusedControl -> DoEnter -> DoLayout -> EnsureCaretVisible and resets
@@ -5294,6 +5892,28 @@ begin
 
   ScrollTo(LSavedScrollY);
   FCaretAtImageRight := False;
+
+  // A finger does not select: it scrolls the document, and a tap without a move is a click at its release
+  if IsTouchInput(Shift) then
+  begin
+    StartTouch(X, Y);
+    Exit;
+  end;
+
+  PointerDown(Button, Shift, X, Y);
+end;
+
+procedure TS4YHTMLEditor.PointerDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single);
+var
+  LHitPosition: TS4YDocumentPosition;
+  LElapsedMs: Int64;
+  LDist2: Single;
+  LClickParagraph: TS4YHTMLParagraph;
+  LBorderTableID: Integer;
+  LBorderBoundary: Integer;
+begin
+  FTouchSelection := False;
+  ClearSelectedTable;
 
   // A click on the border between two columns grabs it instead of moving the caret
   if (Button = TMouseButton.mbLeft) and not FReadOnly and
@@ -5367,6 +5987,17 @@ begin
 end;
 
 // Returns the character to the right of caret position P (#0 if none / not text).
+function TS4YHTMLEditor.CanObserve(const ID: Integer): Boolean;
+begin
+  case ID of
+    TObserverMapping.EditLinkID,      { EditLinkID is the observer that is used for control-to-field links }
+    TObserverMapping.ControlValueID:
+      Result := True;
+  else
+    Result := False;
+  end;
+end;
+
 function TS4YHTMLEditor.CharAtPosition(const APosition: TS4YDocumentPosition): Char;
 var
   LParagraph: TS4YHTMLParagraph;
@@ -5670,6 +6301,12 @@ var
 begin
   inherited;
 
+  if FTouchPressed then
+  begin
+    MoveTouch(X, Y);
+    Exit;
+  end;
+
   if FIsResizingColumn then
   begin
     if ssLeft in Shift then
@@ -5753,6 +6390,28 @@ procedure TS4YHTMLEditor.MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y:
 begin
   inherited;
 
+  // A long press has selected and shows the menu at its end
+  if FTouchLongPress then
+  begin
+    FTouchLongPress := False;
+    Exit;
+  end;
+
+  // A finger that has scrolled the document is not a click; a tap is the click of a mouse, at its release, and the
+  // word or the paragraph that a double or a triple tap selects gets the menu
+  if FTouchPressed then
+  begin
+    if not EndTouch(X, Y) then
+      Exit;
+
+    PointerDown(Button, Shift, X, Y);
+    FTouchSelection := FHasSelection;
+    UpdateSelectionHandles;
+
+    if FHasSelection then
+      ShowTouchMenu;
+  end;
+
   if FIsResizingColumn then
   begin
     FinishColumnResize;
@@ -5770,6 +6429,11 @@ begin
   FClickedLinkText := '';
   FDragging := False;
   Repaint;
+
+  // The platform shows the keyboard only when the hidden field of the text service is touched, from the second tap:
+  // the editor asks for it at the first one.
+  if (Button = TMouseButton.mbLeft) and not FReadOnly and IsFocused then
+    ShowVirtualKeyboard;
 end;
 
 procedure TS4YHTMLEditor.MouseWheel(Shift: TShiftState; WheelDelta: Integer; var Handled: Boolean);
@@ -6273,6 +6937,33 @@ begin
   inherited;
   LExtend := ssShift in Shift;
 
+  // A table selected by the previous key is deleted by Backspace or Delete; any other key leaves it
+  if FSelectedTableID <> 0 then
+  begin
+    if (Key = vkBack) or (Key = vkDelete) then
+    begin
+      DeleteTableByID(FSelectedTableID);
+      Key := 0;
+      Exit;
+    end;
+
+    ClearSelectedTable;
+  end;
+
+  // Backspace at the start of the paragraph after a table, or Delete at the end of the paragraph before it, does not
+  // join the paragraph to a cell: it selects the table
+  if (Key = vkBack) and (Shift * [ssCtrl, ssAlt, ssShift] = []) and SelectAdjacentTable(False) then
+  begin
+    Key := 0;
+    Exit;
+  end;
+
+  if (Key = vkDelete) and (Shift * [ssCtrl, ssAlt, ssShift] = []) and SelectAdjacentTable(True) then
+  begin
+    Key := 0;
+    Exit;
+  end;
+
   // Escape removes the selection; without one the key is left to the form (for example a cancel button)
   if Key = vkEscape then
   begin
@@ -6555,13 +7246,13 @@ begin
   // Style of character at (or just before) caret
   if not FCaretPosition.IsValid then
   begin
-    Result.Init;
+    Result := BaseTextStyle;
     Exit;
   end;
 
   if FCaretPosition.ParagraphIndex >= FDocument.Paragraphs.Count then
   begin
-    Result.Init;
+    Result := BaseTextStyle;
     Exit;
   end;
 
@@ -6585,7 +7276,7 @@ begin
       Result := LParagraph.Runs[FCaretPosition.RunIndex - 1].Style;
   end
   else
-    Result.Init;
+    Result := BaseTextStyle;
 end;
 
 procedure TS4YHTMLEditor.SplitRunAt(AParagraphIndex, ARunIndex, ACharIndex: Integer);
@@ -7247,7 +7938,7 @@ begin
     Exit;
 
   LTempDocument := TS4YHTMLDocument.Create;
-  LGenerator := TS4YHTMLGenerator.Create;
+  LGenerator := CreateGenerator;
   try
     for LParagraphIndex := LSelectionStart.ParagraphIndex to LSelectionEnd.ParagraphIndex do
       LTempDocument.Paragraphs.Add(FDocument.Paragraphs[LParagraphIndex].Clone);
@@ -7290,6 +7981,11 @@ begin
     LTempDocument.Free;
     LGenerator.Free;
   end;
+end;
+
+function TS4YHTMLEditor.GetPlainText: string;
+begin
+  Result := FDocument.ToPlainText(FPlainTextWidth);
 end;
 
 function TS4YHTMLEditor.GetSelectionText: string;
@@ -8345,7 +9041,7 @@ var
   LCurrent: Single;
   LIndex: Integer;
 begin
-  LPresets := FontSizePresets;
+  LPresets := FontSizePresets(FFont.Size);
   LCurrent := StyleAtCaret.FontSize;
   LIndex := High(LPresets);
 
@@ -8361,7 +9057,7 @@ var
   LCurrent: Single;
   LIndex: Integer;
 begin
-  LPresets := FontSizePresets;
+  LPresets := FontSizePresets(FFont.Size);
   LCurrent := StyleAtCaret.FontSize;
   LIndex := 0;
 
@@ -8398,7 +9094,7 @@ var
   LSelectionEndAbsChar: Integer;
   LCaretAbsChar: Integer;
 begin
-  LTextStyle.Init;
+  LTextStyle := BaseTextStyle;
 
   if not FHasSelection then
   begin
@@ -8869,6 +9565,44 @@ begin
   InsertInlineImage(ASource, AWidth, AHeight, AAlt);
 end;
 
+procedure TS4YHTMLEditor.InsertEmbeddedImage(const AFileName: string; AWidth: Integer = 0; AHeight: Integer = 0; const AAlt: string = '');
+var
+  LFilePath: string;
+  LDataURI: string;
+  LBitmap: TBitmap;
+  LWidth: Integer;
+  LHeight: Integer;
+begin
+  if not IsImageLoadAllowed(AFileName, ilcInsert) then
+    Exit;
+
+  LFilePath := ResolveImageSource(AFileName);
+  LDataURI := ImageFileToDataURI(LFilePath);
+  LWidth := AWidth;
+  LHeight := AHeight;
+
+  // The natural size comes from the approved file, so that it does not depend on how the
+  // application treats data: sources and the events are not fired again for the new source
+  if (LWidth = 0) or (LHeight = 0) then
+  begin
+    LBitmap := LoadBitmapFromSource(LFilePath);
+    try
+      if Assigned(LBitmap) then
+      begin
+        if LWidth = 0 then
+          LWidth := LBitmap.Width;
+
+        if LHeight = 0 then
+          LHeight := LBitmap.Height;
+      end;
+    finally
+      LBitmap.Free;
+    end;
+  end;
+
+  InsertInlineImage(LDataURI, LWidth, LHeight, AAlt);
+end;
+
 procedure TS4YHTMLEditor.InsertInlineImage(const ASource: string; AWidth: Integer = 0; AHeight: Integer = 0; const AAlt: string = '');
 var
   LParagraph: TS4YHTMLParagraph;
@@ -9073,6 +9807,161 @@ begin
   DoLayout;
   DoChanged;
   SetCaretPosition(TS4YDocumentPosition.At(LFirstCellIndex, 0, 0), False);
+end;
+
+function TS4YHTMLEditor.AdjacentTableID(ATableParagraphIndex, AParagraphIndex: Integer): Integer;
+var
+  LTableParagraph: TS4YHTMLParagraph;
+  LTableID: Integer;
+begin
+  // The outermost table of the first paragraph, when the second paragraph is not inside it; 0 otherwise. A table
+  // inside a cell is not selected alone: its cell could stay without paragraphs.
+  Result := 0;
+
+  if (ATableParagraphIndex < 0) or (ATableParagraphIndex >= FDocument.Paragraphs.Count) or (AParagraphIndex < 0) or
+    (AParagraphIndex >= FDocument.Paragraphs.Count) then
+    Exit;
+
+  LTableParagraph := FDocument.Paragraphs[ATableParagraphIndex];
+
+  if not LTableParagraph.IsTableCell then
+    Exit;
+
+  if LTableParagraph.IsNestedTableCell then
+    LTableID := LTableParagraph.TableContainers[0].TableID
+  else
+    LTableID := LTableParagraph.TableID;
+
+  if not FDocument.Paragraphs[AParagraphIndex].BelongsToTable(LTableID) then
+    Result := LTableID;
+end;
+
+procedure TS4YHTMLEditor.ClearSelectedTable;
+begin
+  if FSelectedTableID = 0 then
+    Exit;
+
+  FSelectedTableID := 0;
+  InvalidateRender;
+end;
+
+procedure TS4YHTMLEditor.DeleteTable;
+var
+  LParagraph: TS4YHTMLParagraph;
+begin
+  if FSelectedTableID <> 0 then
+  begin
+    DeleteTableByID(FSelectedTableID);
+    Exit;
+  end;
+
+  if not FCaretPosition.IsValid or (FCaretPosition.ParagraphIndex >= FDocument.Paragraphs.Count) then
+    Exit;
+
+  // The outermost table of the caret: a table inside a cell goes with the table that contains it
+  LParagraph := FDocument.Paragraphs[FCaretPosition.ParagraphIndex];
+
+  if not LParagraph.IsTableCell then
+    Exit;
+
+  if LParagraph.IsNestedTableCell then
+    DeleteTableByID(LParagraph.TableContainers[0].TableID)
+  else
+    DeleteTableByID(LParagraph.TableID);
+end;
+
+procedure TS4YHTMLEditor.DeleteTableByID(ATableID: Integer);
+var
+  LFirstIndex: Integer;
+  LLastIndex: Integer;
+  LParagraph: TS4YHTMLParagraph;
+  LKeepCaret: Boolean;
+begin
+  if FReadOnly then
+    Exit;
+
+  // The paragraphs of the table, also the ones of the tables inside its cells, follow each other
+  LFirstIndex := -1;
+  LLastIndex := -1;
+
+  for var I := 0 to FDocument.Paragraphs.Count - 1 do
+  begin
+    if FDocument.Paragraphs[I].BelongsToTable(ATableID) then
+    begin
+      if LFirstIndex < 0 then
+        LFirstIndex := I;
+
+      LLastIndex := I;
+    end;
+  end;
+
+  if LFirstIndex < 0 then
+    Exit;
+
+  SaveUndo;
+  FSelectedTableID := 0;
+  LKeepCaret := FCaretPosition.IsValid and (FCaretPosition.ParagraphIndex < LFirstIndex);
+
+  for var I := LLastIndex downto LFirstIndex do
+    FDocument.Paragraphs.Delete(I);
+
+  // A caret before the table, as with Delete, stays where it is. Otherwise it goes to the paragraph after the table;
+  // at the end of the document, or before another table, a new empty paragraph takes the place of the table.
+  if not LKeepCaret and ((LFirstIndex >= FDocument.Paragraphs.Count) or
+    FDocument.Paragraphs[LFirstIndex].IsTableCell) then
+  begin
+    LParagraph := TS4YHTMLParagraph.Create;
+    LParagraph.BlockType := btParagraph;
+    FDocument.Paragraphs.Insert(LFirstIndex, LParagraph);
+  end;
+
+  ResetSelection;
+  DoLayout;
+  DoChanged;
+
+  if LKeepCaret then
+    SetCaretPosition(FCaretPosition, False)
+  else
+    SetCaretPosition(TS4YDocumentPosition.At(LFirstIndex, 0, 0), False);
+
+  EnsureCaretVisible;
+end;
+
+function TS4YHTMLEditor.SelectAdjacentTable(Forward: Boolean): Boolean;
+var
+  LParagraphIndex: Integer;
+  LTableID: Integer;
+begin
+  // Backspace at the start of a paragraph selects the table before it, Delete at its end the table after it
+  Result := False;
+
+  if FReadOnly or FHasSelection or not FCaretPosition.IsValid or
+    (FCaretPosition.ParagraphIndex >= FDocument.Paragraphs.Count) then
+    Exit;
+
+  LParagraphIndex := FCaretPosition.ParagraphIndex;
+
+  if Forward then
+  begin
+    if DocumentPositionToAbsChar(FCaretPosition) < TextServiceTextOf(LParagraphIndex, LParagraphIndex).Length then
+      Exit;
+
+    LTableID := AdjacentTableID(LParagraphIndex + 1, LParagraphIndex);
+  end
+  else
+  begin
+    if DocumentPositionToAbsChar(FCaretPosition) > 0 then
+      Exit;
+
+    LTableID := AdjacentTableID(LParagraphIndex - 1, LParagraphIndex);
+  end;
+
+  if LTableID = 0 then
+    Exit;
+
+  FSelectedTableID := LTableID;
+  InvalidateRender;
+  Result := True;
 end;
 
 procedure TS4YHTMLEditor.GetTableBounds(ATableID: Integer; out AFirstIndex, ALastIndex: Integer);
@@ -9831,7 +10720,7 @@ begin
   if FHasSelection then
     DeleteSelection;
 
-  LParser := TS4YHTMLParser.Create;
+  LParser := CreateParser;
   try
     LInsertedDocument := LParser.Parse(AHTML);
   finally
@@ -10023,6 +10912,7 @@ begin
   RebuildPlaceholderList;
   DoLayout;
   InvalidateRender;
+  NotifyLinkModified;
   DoNotifyState;
 end;
 
@@ -10049,6 +10939,7 @@ begin
   RebuildPlaceholderList;
   DoLayout;
   InvalidateRender;
+  NotifyLinkModified;
   DoNotifyState;
 end;
 
@@ -10847,7 +11738,7 @@ begin
   else
     LFragment := Value;
 
-  SetHTML(LFragment);
+  ReplaceContent(LFragment);
 end;
 
 function TS4YHTMLEditor.GetFullHTML: string;
@@ -10905,7 +11796,7 @@ begin
     (FDocument.Paragraphs[0].IndentLevel = 0) and (FDocument.Paragraphs[0].Alignment = haLeft) then
     Exit('');
 
-  LGenerator := TS4YHTMLGenerator.Create;
+  LGenerator := CreateGenerator;
   try
     LGenerator.Pretty := FPrettyHTML;
     LGenerator.ImageSourceConverter := AImageSourceConverter;
@@ -10917,6 +11808,7 @@ begin
     LPlaceholderStyle.HorizontalPadding := FPlaceholderAppearance.HorizontalPadding;
     LPlaceholderStyle.VerticalPadding := FPlaceholderAppearance.VerticalPadding;
     LPlaceholderStyle.Bold := FPlaceholderAppearance.Bold;
+    LPlaceholderStyle.HTMLStyle := FPlaceholderHTMLStyle;
     LGenerator.PlaceholderStyle := LPlaceholderStyle;
     Result := LGenerator.Generate(FDocument);
   finally
@@ -10925,6 +11817,15 @@ begin
 end;
 
 procedure TS4YHTMLEditor.SetHTML(const Value: string);
+begin
+  // The value a link of the LiveBindings gives back after taking it from the editor keeps caret and undo history
+  if Value = GetHTML then
+    Exit;
+
+  ReplaceContent(Value);
+end;
+
+procedure TS4YHTMLEditor.ReplaceContent(const AHTML: string);
 var
   LParser: TS4YHTMLParser;
   LNewDocument: TS4YHTMLDocument;
@@ -10934,9 +11835,9 @@ begin
   FRedoStack.Clear;
   FImageCache.Clear;
   FRefusedImages.Clear;
-  LParser := TS4YHTMLParser.Create;
+  LParser := CreateParser;
   try
-    LNewDocument := LParser.Parse(Value);
+    LNewDocument := LParser.Parse(AHTML);
 
     if LNewDocument.Paragraphs.Count = 0 then
     begin
@@ -10981,16 +11882,477 @@ begin
   Result := True;
 end;
 
+// -- Text service of the platform (virtual keyboard of Android and iOS) --------
+
+const
+  // An image, a line break or a placeholder in the text of the text service: the offsets of the text stay the ones
+  // of DocumentPositionToAbsChar, and the keyboard does not take them for letters of a word.
+  C_TEXT_SERVICE_OBJECT_CHAR = #$FFFC;
+
+procedure TS4YHTMLEditor.ApplyTextInput;
+var
+  LOldText: string;
+  LNewText: string;
+  LInsertedText: string;
+  LDeletedText: string;
+  LPrefixLength: Integer;
+  LSuffixLength: Integer;
+  LCaretOffset: Integer;
+begin
+  if (FTextService = nil) or FReadOnly or (FTextServiceFirstParagraph < 0) or
+    (FTextServiceLastParagraph >= FDocument.Paragraphs.Count) then
+    Exit;
+
+  // The keyboard gives the whole text after its change: a letter, a word chosen among the suggestions, a correction
+  // that rewrites the word before the caret, a line break for Enter. The part that changed is what is between the
+  // text that is the same at the start and the one that is the same at the end.
+  LOldText := FTextServiceText;
+  LNewText := FTextService.Text;
+  FApplyingTextInput := True;
+  try
+    if LNewText <> LOldText then
+    begin
+      LPrefixLength := 0;
+
+      while (LPrefixLength < LOldText.Length) and (LPrefixLength < LNewText.Length) and
+        (LOldText.Chars[LPrefixLength] = LNewText.Chars[LPrefixLength]) do
+        Inc(LPrefixLength);
+
+      LSuffixLength := 0;
+
+      while (LSuffixLength < LOldText.Length - LPrefixLength) and (LSuffixLength < LNewText.Length - LPrefixLength) and
+        (LOldText.Chars[LOldText.Length - 1 - LSuffixLength] = LNewText.Chars[LNewText.Length - 1 - LSuffixLength]) do
+        Inc(LSuffixLength);
+
+      LDeletedText := LOldText.Substring(LPrefixLength, LOldText.Length - LPrefixLength - LSuffixLength);
+      LInsertedText := LNewText.Substring(LPrefixLength, LNewText.Length - LPrefixLength - LSuffixLength);
+      LInsertedText := LInsertedText.Replace(C_TEXT_SERVICE_OBJECT_CHAR, '');
+      SaveUndo;
+      FCaretPosition := TextServicePositionOf(LPrefixLength);
+
+      // A line break deleted joins two paragraphs, one inserted starts a new paragraph: the paragraphs of the text
+      // service change with them, its text stays the one of the keyboard
+      if LDeletedText <> '' then
+      begin
+        FSelectionStart := FCaretPosition;
+        FSelectionEnd := TextServicePositionOf(LOldText.Length - LSuffixLength);
+        FHasSelection := True;
+        DeleteSelection;
+        Dec(FTextServiceLastParagraph, LDeletedText.CountChar(#10));
+      end
+      else
+        ResetSelection;
+
+      FInsertStyleSet := False;
+
+      if LInsertedText <> '' then
+      begin
+        InsertString(LInsertedText);
+        Inc(FTextServiceLastParagraph, LInsertedText.CountChar(#10));
+      end
+      else
+      begin
+        DoLayout;
+        DoChanged;
+      end;
+
+      FTextServiceParagraphCount := FDocument.Paragraphs.Count;
+      FTextServiceText := TextServiceTextOf(FTextServiceFirstParagraph, FTextServiceLastParagraph);
+    end;
+
+    // The caret where the keyboard put it
+    LCaretOffset := EnsureRange(FTextService.CaretPosition.X, 0, FTextServiceText.Length);
+    FCaretPosition := TextServicePositionOf(LCaretOffset);
+    ResetSelection;
+  finally
+    FApplyingTextInput := False;
+  end;
+
+  UpdateCaretXY;
+  EnsureCaretVisible;
+  InvalidateRender;
+  DoNotifyState;
+end;
+
+procedure TS4YHTMLEditor.CMGesture(var EventInfo: TGestureEventInfo);
+var
+  LLocalPoint: TPointF;
+  LHitPosition: TS4YDocumentPosition;
+begin
+  if EventInfo.GestureID <> igiLongTap then
+  begin
+    inherited;
+    Exit;
+  end;
+
+  LLocalPoint := AbsoluteToLocal(EventInfo.Location);
+
+  // The finger that stays selects the word under it, or puts the caret there: the touch is not a scroll and its
+  // release is not a tap. At the end the menu of the platform appears.
+  if TInteractiveGestureFlag.gfBegin in EventInfo.Flags then
+  begin
+    if FTouchPressed then
+      EndTouch(LLocalPoint.X, LLocalPoint.Y);
+
+    FTouchLongPress := True;
+
+    if Length(FFrags) = 0 then
+      DoLayout;
+
+    LHitPosition := HitTest(LLocalPoint.X, LLocalPoint.Y);
+    FTouchSelection := True;
+    SelectWordAt(LHitPosition);
+
+    if not FHasSelection then
+      SetCaretPosition(LHitPosition, False);
+
+    UpdateSelectionHandles;
+  end;
+
+  if TInteractiveGestureFlag.gfEnd in EventInfo.Flags then
+    ShowTouchMenu;
+end;
+
+procedure TS4YHTMLEditor.DeleteSelectionText;
+begin
+  if not FHasSelection then
+    Exit;
+
+  SaveUndo;
+  DeleteSelection;
+end;
+
+procedure TS4YHTMLEditor.DisableKeyboardOnTouch;
+{$IFDEF ANDROID}
+var
+  LEditText: JFMXEditText;
+{$ENDIF}
+begin
+  // On Android the hidden native field of the text service lies over the editor and shows the keyboard at each touch,
+  // also when the finger scrolls the document: the editor shows it itself, at a tap. The text service sets the field
+  // when the editor gets the focus, just before DoEnter.
+  {$IFDEF ANDROID}
+  if (FTextService = nil) or (PlatformAndroid = nil) or (PlatformAndroid.TextInputManager = nil) then
+    Exit;
+
+  LEditText := PlatformAndroid.TextInputManager.GetEditText;
+
+  if LEditText <> nil then
+    LEditText.setNeededToShowSoftKeyboardOnTouch(False);
+  {$ENDIF}
+end;
+
+procedure TS4YHTMLEditor.GoToTextBegin;
+begin
+  SetCaretPosition(DocumentStart, False);
+  EnsureCaretVisible;
+end;
+
+procedure TS4YHTMLEditor.GoToTextEnd;
+begin
+  SetCaretPosition(DocumentEnd, False);
+  EnsureCaretVisible;
+end;
+
+procedure TS4YHTMLEditor.HideTouchMenu;
+begin
+  // A new touch closes the menu of a selection. The text service closes it when a selection begins; the end of the
+  // selection of the window service, unlike the one of the text service, does not show it again.
+  {$IFDEF ANDROID}
+  if (FTextService = nil) or (PlatformAndroid = nil) or (PlatformAndroid.WindowService = nil) then
+    Exit;
+
+  FTextService.BeginSelection;
+  PlatformAndroid.WindowService.EndSelection;
+  {$ENDIF}
+end;
+
+procedure TS4YHTMLEditor.EndIMEInput;
+begin
+  // Nothing to do: the text of the keyboard is applied by IMEStateUpdated, at each change.
+end;
+
+function TS4YHTMLEditor.GetKeyboardType: TVirtualKeyboardType;
+begin
+  Result := FKeyboardType;
+end;
+
+function TS4YHTMLEditor.GetReadOnly: Boolean;
+begin
+  Result := FReadOnly;
+end;
+
+function TS4YHTMLEditor.GetReturnKeyType: TReturnKeyType;
+begin
+  Result := FReturnKeyType;
+end;
+
+function TS4YHTMLEditor.GetSelection: string;
+begin
+  Result := GetSelectionText;
+end;
+
+function TS4YHTMLEditor.GetSelectionBounds: TRect;
+var
+  LStartPosition: TS4YDocumentPosition;
+  LEndPosition: TS4YDocumentPosition;
+  LCaretOffset: Integer;
+begin
+  // Offsets in the text of the text service, which holds only some paragraphs
+  if FHasSelection then
+  begin
+    GetSelectionRange(LStartPosition, LEndPosition);
+
+    if (LStartPosition.ParagraphIndex >= FTextServiceFirstParagraph) and
+      (LEndPosition.ParagraphIndex <= FTextServiceLastParagraph) then
+    begin
+      Result := TRect.Create(TextServiceOffsetOf(LStartPosition), 0, TextServiceOffsetOf(LEndPosition), 0);
+      Exit;
+    end;
+  end;
+
+  LCaretOffset := TextServiceOffsetOf(FCaretPosition);
+  Result := TRect.Create(LCaretOffset, 0, LCaretOffset, 0);
+end;
+
+function TS4YHTMLEditor.GetSelectionPointSize: TSizeF;
+begin
+  Result := TSizeF.Create(0, FCaretScreenH);
+end;
+
+function TS4YHTMLEditor.GetSelectionRect: TRectF;
+var
+  LStartPosition: TS4YDocumentPosition;
+  LEndPosition: TS4YDocumentPosition;
+  LStartX, LStartY, LStartHeight: Single;
+  LEndX, LEndY, LEndHeight: Single;
+  LRect: TRectF;
+begin
+  // In the coordinates of the form: the menu of the platform appears beside it. A selection on more lines takes the
+  // whole width of the text.
+  LRect := TRectF.Create(FCaretScreenX, FCaretScreenY, FCaretScreenX, FCaretScreenY + FCaretScreenH);
+
+  if FHasSelection then
+  begin
+    GetSelectionRange(LStartPosition, LEndPosition);
+
+    if DocumentPositionToXY(LStartPosition, LStartX, LStartY, LStartHeight) and
+      DocumentPositionToXY(LEndPosition, LEndX, LEndY, LEndHeight) then
+    begin
+      if SameValue(LStartY, LEndY) then
+        LRect := TRectF.Create(Min(LStartX, LEndX), LStartY, Max(LStartX, LEndX), LStartY + LStartHeight)
+      else
+        LRect := TRectF.Create(ContentLeft, LStartY, ContentLeft + AvailableWidth, LEndY + LEndHeight);
+    end;
+  end;
+
+  Result := TRectF.Create(LocalToAbsolute(LRect.TopLeft), LocalToAbsolute(LRect.BottomRight));
+end;
+
+function TS4YHTMLEditor.GetTargetClausePointF: TPointF;
+begin
+  Result := LocalToAbsolute(TPointF.Create(FCaretScreenX, FCaretScreenY + FCaretScreenH));
+end;
+
+function TS4YHTMLEditor.GetTextService: TTextService;
+var
+  LService: IFMXTextService;
+begin
+  if (FTextService = nil) and not (csDesigning in ComponentState) and
+    TPlatformServices.Current.SupportsPlatformService(IFMXTextService, LService) then
+  begin
+    FTextService := LService.GetTextServiceClass.Create(Self, True);
+    SyncTextService;
+  end;
+
+  Result := FTextService;
+end;
+
+function TS4YHTMLEditor.HasText: Boolean;
+begin
+  Result := FDocument.Paragraphs.Count > 0;
+end;
+
+procedure TS4YHTMLEditor.IMEStateUpdated;
+begin
+  ApplyTextInput;
+end;
+
+function TS4YHTMLEditor.IsPassword: Boolean;
+begin
+  Result := False;
+end;
+
+procedure TS4YHTMLEditor.Replace(const AStartPos: Integer; const ALength: Integer; const AStr: string);
+begin
+  // The offsets are the ones of the text of the text service, as for a correction of the spelling
+  if (FTextService = nil) or FReadOnly then
+    Exit;
+
+  SaveUndo;
+  FSelectionStart := TextServicePositionOf(AStartPos);
+  FSelectionEnd := TextServicePositionOf(AStartPos + ALength);
+  FCaretPosition := FSelectionStart;
+  FHasSelection := PositionCompare(FSelectionStart, FSelectionEnd) <> 0;
+  DeleteSelection;
+  ResetSelection;
+
+  if AStr <> '' then
+    InsertString(AStr);
+end;
+
+procedure TS4YHTMLEditor.SelectWordAtCaret;
+begin
+  SelectWordAt(FCaretPosition);
+end;
+
+procedure TS4YHTMLEditor.SetKeyboardType(Value: TVirtualKeyboardType);
+begin
+  FKeyboardType := Value;
+end;
+
+procedure TS4YHTMLEditor.SetReturnKeyType(Value: TReturnKeyType);
+begin
+  FReturnKeyType := Value;
+end;
+
+procedure TS4YHTMLEditor.ShowTouchMenu;
+begin
+  // The menu of the platform with Cut, Copy, Paste and Select all, beside the selection; its items call ITextActions
+  {$IF DEFINED(ANDROID) or DEFINED(IOS)}
+  if FTextService = nil then
+    Exit;
+
+  SyncTextService;
+  FTextService.BeginSelection;
+  FTextService.EndSelection;
+  {$ENDIF}
+end;
+
+procedure TS4YHTMLEditor.ShowVirtualKeyboard;
+{$IF DEFINED(ANDROID) or DEFINED(IOS)}
+var
+  LKeyboardService: IFMXVirtualKeyboardService;
+{$ENDIF}
+begin
+  {$IF DEFINED(ANDROID) or DEFINED(IOS)}
+  if TPlatformServices.Current.SupportsPlatformService(IFMXVirtualKeyboardService, LKeyboardService) then
+    LKeyboardService.ShowVirtualKeyboard(Self);
+  {$ENDIF}
+end;
+
+procedure TS4YHTMLEditor.StartIMEInput;
+begin
+  // Nothing to do: the text of the keyboard is applied by IMEStateUpdated, at each change.
+end;
+
+procedure TS4YHTMLEditor.SyncTextService;
+var
+  LParagraphIndex: Integer;
+begin
+  // While the text of the keyboard is applied, the text service already has the new text
+  if (FTextService = nil) or FApplyingTextInput then
+    Exit;
+
+  // The paragraphs of the text service stay the same while the caret is in them and the editor has not added or
+  // removed paragraphs; otherwise the text service gets the paragraph of the caret only
+  LParagraphIndex := FCaretPosition.ParagraphIndex;
+
+  if (LParagraphIndex < FTextServiceFirstParagraph) or (LParagraphIndex > FTextServiceLastParagraph) or
+    (FTextServiceParagraphCount <> FDocument.Paragraphs.Count) then
+  begin
+    FTextServiceFirstParagraph := LParagraphIndex;
+    FTextServiceLastParagraph := LParagraphIndex;
+    FTextServiceParagraphCount := FDocument.Paragraphs.Count;
+  end;
+
+  FTextServiceText := TextServiceTextOf(FTextServiceFirstParagraph, FTextServiceLastParagraph);
+  FTextService.Text := FTextServiceText;
+  FTextService.CaretPosition := TPoint.Create(TextServiceOffsetOf(FCaretPosition), 0);
+end;
+
+function TS4YHTMLEditor.TextServiceOffsetOf(const APosition: TS4YDocumentPosition): Integer;
+begin
+  // The paragraphs before the one of the position, each one followed by its line break
+  Result := 0;
+
+  if not APosition.IsValid or (APosition.ParagraphIndex < FTextServiceFirstParagraph) then
+    Exit;
+
+  for var LParagraphIndex := FTextServiceFirstParagraph to Min(APosition.ParagraphIndex, FTextServiceLastParagraph + 1) - 1 do
+    Inc(Result, TextServiceTextOf(LParagraphIndex, LParagraphIndex).Length + 1);
+
+  Inc(Result, DocumentPositionToAbsChar(APosition));
+end;
+
+function TS4YHTMLEditor.TextServicePositionOf(AOffset: Integer): TS4YDocumentPosition;
+var
+  LParagraphIndex: Integer;
+  LRemaining: Integer;
+  LLength: Integer;
+begin
+  // The paragraph where the offset falls, and the offset inside it; past the end, the end of the last paragraph
+  LParagraphIndex := FTextServiceFirstParagraph;
+  LRemaining := Max(0, AOffset);
+  LLength := TextServiceTextOf(LParagraphIndex, LParagraphIndex).Length;
+
+  while (LRemaining > LLength) and (LParagraphIndex < FTextServiceLastParagraph) do
+  begin
+    Dec(LRemaining, LLength + 1);
+    Inc(LParagraphIndex);
+    LLength := TextServiceTextOf(LParagraphIndex, LParagraphIndex).Length;
+  end;
+
+  Result := AbsCharToDocumentPosition(LParagraphIndex, Min(LRemaining, LLength));
+end;
+
+function TS4YHTMLEditor.TextServiceTextOf(AFirstParagraph, ALastParagraph: Integer): string;
+var
+  LBuilder: TStringBuilder;
+begin
+  Result := '';
+
+  if (AFirstParagraph < 0) or (ALastParagraph >= FDocument.Paragraphs.Count) then
+    Exit;
+
+  LBuilder := TStringBuilder.Create;
+  try
+    for var LParagraphIndex := AFirstParagraph to ALastParagraph do
+    begin
+      if LParagraphIndex > AFirstParagraph then
+        LBuilder.Append(#10);
+
+      for var LRun in FDocument.Paragraphs[LParagraphIndex].Runs do
+      begin
+        if LRun.IsImage or LRun.IsLineBreak or LRun.IsPlaceholder then
+          LBuilder.Append(C_TEXT_SERVICE_OBJECT_CHAR, LRun.Text.Length)
+        else
+          LBuilder.Append(LRun.Text);
+      end;
+    end;
+
+    Result := LBuilder.ToString;
+  finally
+    LBuilder.Free;
+  end;
+end;
+
 procedure TS4YHTMLEditor.DoChanged;
 begin
+  SyncTextService;
+
   if Assigned(FOnChange) then
     FOnChange(Self);
 
-  TBindings.Notify(Self, 'HTML');
+  NotifyLinkModified;
 end;
 
 procedure TS4YHTMLEditor.DoNotifyState;
 begin
+  ClearSelectedTable;
+  SyncTextService;
+  UpdateSelectionHandles;
+
   if Assigned(FOnStateChange) then
     FOnStateChange(Self, GetState);
 end;
@@ -11190,13 +12552,72 @@ begin
   // FontChanged fires automatically via FFont.OnChanged
 end;
 
-procedure TS4YHTMLEditor.FontChanged(Sender: TObject);
+function TS4YHTMLEditor.BaseTextStyle: TS4YHTMLTextStyle;
 begin
-  // Keep FInsertStyle in sync so that new text typed into an empty/default
-  // document reflects the font chosen in the Object Inspector.
-  FInsertStyle.FontName := FFont.Family;
-  FInsertStyle.FontSize := FFont.Size;
-  FInsertStyleSet := False;
+  Result.Init(FFont.Family, FFont.Size);
+end;
+
+function TS4YHTMLEditor.CreateGenerator: TS4YHTMLGenerator;
+begin
+  Result := TS4YHTMLGenerator.Create;
+  Result.BaseFontName := FFont.Family;
+  Result.BaseFontSize := FFont.Size;
+end;
+
+function TS4YHTMLEditor.CreateParser: TS4YHTMLParser;
+begin
+  Result := TS4YHTMLParser.Create;
+  Result.BaseFontName := FFont.Family;
+  Result.BaseFontSize := FFont.Size;
+end;
+
+procedure TS4YHTMLEditor.RebaseDocumentFont(const AOldFontName: string; AOldFontSize: Single);
+var
+  LParagraph: TS4YHTMLParagraph;
+  LRun: TS4YHTMLRun;
+  LTextStyle: TS4YHTMLTextStyle;
+begin
+  // The text that used the old base font follows the new one; the text with a font or a size of its own stays
+  for LParagraph in FDocument.Paragraphs do
+    for LRun in LParagraph.Runs do
+    begin
+      LTextStyle := LRun.Style;
+
+      if (LTextStyle.FontName = AOldFontName) and SameValue(LTextStyle.FontSize, AOldFontSize, 0.01) then
+      begin
+        LTextStyle.FontName := FFont.Family;
+        LTextStyle.FontSize := FFont.Size;
+        LRun.Style := LTextStyle;
+      end;
+    end;
+
+  if (FInsertStyle.FontName = AOldFontName) and SameValue(FInsertStyle.FontSize, AOldFontSize, 0.01) then
+  begin
+    FInsertStyle.FontName := FFont.Family;
+    FInsertStyle.FontSize := FFont.Size;
+  end;
+end;
+
+procedure TS4YHTMLEditor.FontChanged(Sender: TObject);
+var
+  LOldFontName: string;
+  LOldFontSize: Single;
+begin
+  // Only the family and the size are the base font of the document
+  if (FBaseFontName = FFont.Family) and SameValue(FBaseFontSize, FFont.Size, 0.01) then
+    Exit;
+
+  LOldFontName := FBaseFontName;
+  LOldFontSize := FBaseFontSize;
+  FBaseFontName := FFont.Family;
+  FBaseFontSize := FFont.Size;
+
+  if FDocument <> nil then
+    RebaseDocumentFont(LOldFontName, LOldFontSize);
+
+  FLayoutEngine.ClearMeasureCache;
+  DoLayout;
+  InvalidateRender;
 end;
 
 end.

@@ -41,7 +41,7 @@ uses
   FMX.Types,
   Soft4You.FMX.Controls.FlexBox.Engine,
   Soft4You.FMX.Controls.FlexBox.ItemBase,
-  Soft4You.FMX.Controls.FlexBox.SizeConstraints,
+  Soft4You.FMX.Controls.Types,
   Soft4You.FMX.Controls.FlexBox.Types;
 
 type
@@ -68,7 +68,7 @@ type
     FMargins: TBounds;
     FOrder: Integer;
     FOverrides: TS4YItemOverrides;
-    FSizeConstraints: TS4YFlexSizeConstraints;
+    FSizeConstraints: TS4YSizeConstraints;
     FVisible: Boolean;
     FWidth: Single;
 
@@ -88,7 +88,7 @@ type
     procedure SetMargins(Value: TBounds);
     procedure SetOrder(Value: Integer);
     procedure SetOverrides(Value: TS4YItemOverrides);
-    procedure SetSizeConstraints(Value: TS4YFlexSizeConstraints);
+    procedure SetSizeConstraints(Value: TS4YSizeConstraints);
     procedure SizeConstraintsChanged(Sender: TObject);
     procedure SetVisible(Value: Boolean);
     procedure SetWidth(Value: Single);
@@ -133,7 +133,7 @@ type
     /// <summary>Which properties of the item the element overrides; the others keep their own values.</summary>
     property Overrides: TS4YItemOverrides read FOverrides write SetOverrides default [];
     /// <summary>Limits of the size of the item while the breakpoint is active. Each one applies when Overrides contains the matching flag (ioMinWidth, ioMaxWidth, ioMinHeight, ioMaxHeight); 0 means no limit.</summary>
-    property SizeConstraints: TS4YFlexSizeConstraints read FSizeConstraints write SetSizeConstraints;
+    property SizeConstraints: TS4YSizeConstraints read FSizeConstraints write SetSizeConstraints;
     /// <summary>Visibility of the item while the breakpoint is active. It applies when Overrides contains ioVisible.</summary>
     property Visible: Boolean read FVisible write SetVisible default True;
     /// <summary>Width of the item while the breakpoint is active. It applies when Overrides contains ioWidth.</summary>
@@ -314,7 +314,7 @@ begin
   FHeight := C_DEFAULT_ITEM_SIZE;
   FMargins := TBounds.Create(TRectF.Empty);
   FMargins.OnChange := MarginsChanged;
-  FSizeConstraints := TS4YFlexSizeConstraints.Create;
+  FSizeConstraints := TS4YSizeConstraints.Create;
   FSizeConstraints.OnChange := SizeConstraintsChanged;
   FVisible := True;
   FWidth := C_DEFAULT_ITEM_SIZE;
@@ -577,7 +577,7 @@ begin
   end;
 end;
 
-procedure TS4YFlexItemOverride.SetSizeConstraints(Value: TS4YFlexSizeConstraints);
+procedure TS4YFlexItemOverride.SetSizeConstraints(Value: TS4YSizeConstraints);
 begin
   FSizeConstraints.Assign(Value);
 end;

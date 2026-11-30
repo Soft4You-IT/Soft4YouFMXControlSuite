@@ -1,5 +1,7 @@
 # TS4YBadge for FireMonkey
 
+![TS4YBadge](../Screenshots/badge.png)
+
 A badge like the notification counter of a smartphone icon: a small circle that shows a number, or a short text, over another control.
 
 - **Numeric badge** (`BadgeStyle = bdgsNumeric`, the default): `CurrentValue` is shown inside a circle. With `CurrentValue = 0` the badge is hidden. Above `MaxValue` (default 99) it shows `MaxValue+`, for example `99+`.
@@ -21,12 +23,14 @@ Add the folder `Sources\Badge` to the Delphi library path to compile your own pr
 |---|---|
 | `Sources\Badge\Soft4You.FMX.Controls.Badge.pas` | The control |
 | `Sources\Badge\Soft4You.FMX.Controls.Badge.Register.pas` | Registration in the Tool Palette (design time) |
-| `Sources\Badge\Soft4You.FMX.Controls.Badge.Win.rc` / `.Mac.rc` | Resource scripts that link the style as the resource `S4YBadgeStyle` |
-| `Sources\Badge\Soft4You.FMX.Controls.Badge.Win.style` / `.Mac.style` | Default style of the badge (the two are identical) |
+| `Sources\Badge\Soft4You.FMX.Controls.Badge.Win.rc` / `.Mac.rc` / `.Android.rc` / `.iOS.rc` | Resource scripts that link the style as the resource `S4YBadgeStyle` |
+| `Sources\Badge\Soft4You.FMX.Controls.Badge.Win.style` / `.Mac.style` / `.Android.style` / `.iOS.style` | Default style of the badge (the four are identical) |
 | `Graphics\Badge\TS4YBadge.svg` | Vector master of the icon of the Tool Palette |
 | `Graphics\Badge\TS4YBadge.bmp`, `BadgeDesign.rc` | Icon of the Tool Palette (24x24 bitmap) and the resource script that links it |
 
-The style resource is linked into the package (`{$R *.win.res}` or `{$R *.mac.res}` in the unit), so the badge looks the same without any other file. The packages compile it from the `.rc` file into the folder `Resources`, which your projects need in the library path. With another `StyleLookup` the badge uses that style instead.
+The style resource is linked into the package (`{$R *.win.res}` or `{$R *.mac.res}` in the unit), so the badge looks the same without any other file. The packages compile it from the `.rc` file into the folder `Resources`, which your projects need in the library path.
+
+The badge uses the style named by `StyleLookup` or, when it is empty or no style has that name, the one named `S4YBadgeStyle`, looked for in the `TStyleBook` of the form and in the active style. The style linked into the package is used when none of them has it. To change the look of all the badges of an application, add to a style book a style named `S4YBadgeStyle`, with the parts `background` and `text`: the default style, `Sources\Badge\Soft4You.FMX.Controls.Badge.Win.style`, can be used as a model.
 
 ## Properties
 

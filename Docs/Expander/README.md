@@ -1,5 +1,7 @@
 # TS4YExpander for FireMonkey
 
+![TS4YExpander](../Screenshots/expander.png)
+
 An expander (a collapsible panel with a header) that extends the standard FMX `TExpander` with an icon in the header, an optional height animation, a click on the whole header and a badge counter on the header.
 
 Unit: `Soft4You.FMX.Controls.Expander` (in `Sources\Expander`). It uses `TS4YBadge` (`Soft4You.FMX.Controls.Badge`) for the badge, so the two controls are always installed together.
@@ -16,12 +18,14 @@ Add the folder `Sources\Expander` (and `Sources\Badge`) to the Delphi library pa
 |---|---|
 | `Sources\Expander\Soft4You.FMX.Controls.Expander.pas` | The control |
 | `Sources\Expander\Soft4You.FMX.Controls.Expander.Register.pas` | Registration in the Tool Palette (design time) |
-| `Sources\Expander\Soft4You.FMX.Controls.Expander.Win.rc` / `.Mac.rc` | Resource scripts that link the style as the resource `S4YExpanderStyle` |
-| `Sources\Expander\Soft4You.FMX.Controls.Expander.Win.style` / `.Mac.style` | Default style of the expander (the two are identical) |
+| `Sources\Expander\Soft4You.FMX.Controls.Expander.Win.rc` / `.Mac.rc` / `.Android.rc` / `.iOS.rc` | Resource scripts that link the style as the resource `S4YExpanderStyle` |
+| `Sources\Expander\Soft4You.FMX.Controls.Expander.Win.style` / `.Mac.style` / `.Android.style` / `.iOS.style` | Default style of the expander (the four are identical) |
 | `Graphics\Expander\TS4YExpander.svg` | Vector master of the icon of the Tool Palette |
 | `Graphics\Expander\TS4YExpander.bmp`, `ExpanderDesign.rc` | Icon of the Tool Palette (24x24 bitmap) and the resource script that links it |
 
 The style resource is linked into the package (`{$R *.win.res}` or `{$R *.mac.res}` in the unit), so the control looks the same without any other file. The packages compile it from the `.rc` file into the folder `Resources`, which your projects need in the library path. The style has the elements the control looks for by name: `header` (the clickable header), `icon` (a `TGlyph` for the icon) and `badge` (a `TS4YBadge`). With another `StyleLookup` the control uses that style instead, and the elements that it does not have are simply not shown.
+
+The expander uses the style named by `StyleLookup` or, when it is empty or no style has that name, the one named `S4YExpanderStyle`, looked for in the `TStyleBook` of the form and in the active style; it never takes the style of `TExpander`. The style linked into the package is used when none of them has it. To change the look of all the expanders of an application, add to a style book a style named `S4YExpanderStyle`: the default style, `Sources\Expander\Soft4You.FMX.Controls.Expander.Win.style`, can be used as a model.
 
 ## What it adds to TExpander
 
@@ -34,6 +38,7 @@ The style resource is linked into the package (`{$R *.win.res}` or `{$R *.mac.re
 | `Images`, `ImageIndex` | none, -1 | Image list and image shown in the icon of the header |
 | `ShowIcon` | `True` | Shows or hides the icon |
 | `BadgeSettings` | see below | Badge of the header |
+| `OnExpandedChanged` | | Fires after the control expanded or collapsed, when `Height` is the final one: at once, or, with `Animated`, when the animation ends. A change made while an animation runs replaces it, and the event fires once, when the last animation ends. It replaces the event of `TExpander`, which fires before the height is set |
 
 The properties of `TExpander` (`IsExpanded`, `Text`, `Align`, `Margins`, ...) work as usual.
 

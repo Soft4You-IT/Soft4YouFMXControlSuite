@@ -21,17 +21,13 @@ uses
   System.UIConsts;
 
 const
-  /// <summary>Default font family of the editor. Empty means the platform default font (Segoe UI, Helvetica Neue, Roboto).</summary>
-  S_EDITOR_FONT_NAME = ''; // '' = platform default (Segoe UI / Helvetica / Roboto)
-  /// <summary>Default font size of the editor, in points.</summary>
-  C_EDITOR_FONT_SIZE = 12.0; // pt
-
-  // Preset font sizes
+  // Preset font sizes, for a base font of 12 pt (C_FONT_SIZE_MEDIUM): they are also the unit of the proportions of the
+  // headings and of the steps of the font size to the base font
   /// <summary>Preset font size: very small, in points.</summary>
   C_FONT_SIZE_VERY_SMALL = 8.0;
   /// <summary>Preset font size: small, in points.</summary>
   C_FONT_SIZE_SMALL      = 10.0;
-  /// <summary>Preset font size: medium (the default size), in points.</summary>
+  /// <summary>Preset font size: medium, in points. It is the size the other presets and the sizes of the headings are in proportion to.</summary>
   C_FONT_SIZE_MEDIUM     = 12.0;
   /// <summary>Preset font size: large, in points.</summary>
   C_FONT_SIZE_LARGE      = 14.0;
@@ -47,6 +43,8 @@ resourcestring
   S_FONT_SIZE_LARGE      = 'Large';
   S_FONT_SIZE_VERY_LARGE = 'Very large';
   S_FONT_SIZE_HUGE       = 'Huge';
+  S_IMAGE_FILE_NOT_FOUND = 'Image file not found: %s';
+  S_IMAGE_TYPE_UNSUPPORTED = 'Unsupported image file type: %s';
 
 const
   /// <summary>Color of the border of a table cell when the table has borders and the cell does not say otherwise.</summary>
@@ -97,6 +95,35 @@ type
   /// ipmDocument: relative to the folder of the document (DocumentPath).
   /// </remarks>
   TS4YImagePathMode = (ipmApplication, ipmDocument);
+
+  /// <summary>
+  /// The kind of an image source.
+  /// </summary>
+  /// <remarks>
+  /// iskLocal: a file system path or a file: URL.
+  /// iskRemote: an http: or https: address.
+  /// iskEmbedded: a data: URI.
+  /// iskOther: any other scheme, for example cid:.
+  /// </remarks>
+  TS4YImageSourceKind = (iskLocal, iskRemote, iskEmbedded, iskOther);
+
+  /// <summary>
+  /// An image of a document, as listed by TS4YHTMLEditor.GetImages.
+  /// </summary>
+  TS4YImageInfo = record
+    /// <summary>The source as written in the document.</summary>
+    Source: string;
+    /// <summary>The kind of the source.</summary>
+    Kind: TS4YImageSourceKind;
+    /// <summary>For a local source, the path of the file according to ImagePathMode and DocumentPath; empty for the other kinds.</summary>
+    FilePath: string;
+    /// <summary>Width in pixels that the document holds for the image: the one in the HTML or the natural one once loaded; 0 when unknown.</summary>
+    Width: Integer;
+    /// <summary>Height in pixels that the document holds for the image: the one in the HTML or the natural one once loaded; 0 when unknown.</summary>
+    Height: Integer;
+    /// <summary>False for a local file that LocalImageAccess does not allow; True for every other image. OnBeforeLoadImage is not asked.</summary>
+    IsAllowed: Boolean;
+  end;
 
   /// <summary>
   /// Which local files an image source may point to.
@@ -172,8 +199,12 @@ type
     BackgroundColor: TAlphaColor; // claNull = transparent
     /// <summary>Target of the hyperlink the text belongs to. Empty means the text is not a link.</summary>
     LinkURL: string;
-    /// <summary>Sets the style to the editor defaults: default font and size, no emphasis, no colors, no link.</summary>
-    procedure Init;
+    /// <summary>Sets the style to the default font of the platform (family and size of a new TFont), no emphasis, no colors, no link.</summary>
+    procedure Init; overload;
+    /// <summary>Sets the style to the given base font: no emphasis, no colors, no link.</summary>
+    /// <param name="AFontName">Font family of the base style. Empty means the default font of the platform.</param>
+    /// <param name="AFontSize">Font size of the base style, in points.</param>
+    procedure Init(const AFontName: string; AFontSize: Single); overload;
     /// <summary>
     /// Compares two styles.
     /// </summary>
@@ -185,6 +216,16 @@ type
   // ===========================================================================
   // Placeholder generation style (passed from TS4YHTMLEditor to TS4YHTMLGenerator)
   // ===========================================================================
+
+  /// <summary>
+  /// How the placeholders are written in the generated HTML.
+  /// </summary>
+  /// <remarks>
+  /// phsChip: as an element with the look of the chip (colors, border, padding), as the editor shows it.
+  /// phsNone: as plain text, like any other text of the document: no element of its own and no bold or colors of the
+  /// chip, only the emphasis and the colors that the user gave to the placeholder.
+  /// </remarks>
+  TS4YPlaceholderHTMLStyle = (phsChip, phsNone);
 
   /// <summary>
   /// Appearance of the placeholders in the generated HTML.
@@ -207,7 +248,9 @@ type
     VerticalPadding: Single;
     /// <summary>Draw the placeholder text in bold.</summary>
     Bold: Boolean;
-    /// <summary>Clears all fields (colors claNull, sizes 0, not bold).</summary>
+    /// <summary>How the placeholders are written: with the look of the chip or as plain text.</summary>
+    HTMLStyle: TS4YPlaceholderHTMLStyle;
+    /// <summary>Clears all fields (colors claNull, sizes 0, not bold, written as a chip).</summary>
     procedure Init;
   end;
 
@@ -603,12 +646,30 @@ type
   end;
 
 /// <summary>
-/// Returns the standard font size presets, from very small to huge.
+/// Gives the default font of the platform: family and size of a new TFont.
+/// </summary>
+/// <param name="AFontName">The font family.</param>
+/// <param name="AFontSize">The font size, in points.</param>
+procedure GetDefaultBaseFont(out AFontName: string; out AFontSize: Single);
+
+/// <summary>
+/// Returns the standard font size presets, from very small to huge, for a base font of 12 pt.
 /// </summary>
 /// <remarks>
 /// The captions are localizable resource strings.
 /// </remarks>
-function FontSizePresets: TArray<TS4YFontSizePreset>;
+function FontSizePresets: TArray<TS4YFontSizePreset>; overload;
+
+/// <summary>
+/// Returns the font size presets, from very small to huge, in proportion to a base font size.
+/// </summary>
+/// <param name="ABaseFontSize">Size of the base font, in points: it is the size of the normal preset.</param>
+/// <remarks>
+/// The sizes are the standard ones (8, 10, 12, 14, 18 and 24 pt for a base of 12 pt) multiplied by the base size and
+/// divided by 12, as percentages of the base font (67%, 83%, 100%, 117%, 150% and 200%), rounded to whole points
+/// because the HTML has no fraction of a point. The captions are localizable resource strings.
+/// </remarks>
+function FontSizePresets(ABaseFontSize: Single): TArray<TS4YFontSizePreset>; overload;
 
 // ===========================================================================
 // Helpers
@@ -657,6 +718,12 @@ function IsRemoteImageSource(const ASource: string): Boolean;
 /// <returns>True for file: URLs and for relative or absolute paths; False for data:, cid: and other schemes.</returns>
 function IsLocalImageSource(const ASource: string): Boolean;
 /// <summary>
+/// Tells the kind of an image source.
+/// </summary>
+/// <param name="ASource">The image source.</param>
+/// <returns>iskLocal, iskRemote, iskEmbedded (data:) or iskOther (any other scheme, such as cid:).</returns>
+function GetImageSourceKind(const ASource: string): TS4YImageSourceKind;
+/// <summary>
 /// Finds the path or URL that an image source is read from.
 /// </summary>
 /// <param name="ASource">The image source as written in the document.</param>
@@ -693,11 +760,22 @@ function PathToFileUrl(const APath: string): string;
 /// <param name="ASource">The image source.</param>
 /// <returns>A file: URL resolved against the current directory when the source is a relative path; anything else unchanged.</returns>
 function ImageSourceToFileUrl(const ASource: string): string;
+/// <summary>
+/// Reads an image file and writes it as a data: URI.
+/// </summary>
+/// <param name="AFileName">Path of an image file: .png, .jpg, .jpeg, .gif, .bmp or .svg.</param>
+/// <returns>The URI, for example data:image/jpeg;base64,... with the bytes of the file as they are and the base64 text on one line.</returns>
+/// <remarks>
+/// The MIME type comes from the extension. An exception is raised when the file does not exist or has another extension.
+/// </remarks>
+function ImageFileToDataURI(const AFileName: string): string;
 
 implementation
 
 uses
-  System.IOUtils;
+  System.IOUtils,
+  System.NetEncoding,
+  FMX.Graphics;
 
 // -----------------------------------------------------------------------------
 // DarkenColor
@@ -865,6 +943,18 @@ begin
   Result := StartsWithCI(ASource, 'file:') or ((ASource <> '') and not HasUrlScheme(ASource));
 end;
 
+function GetImageSourceKind(const ASource: string): TS4YImageSourceKind;
+begin
+  if IsRemoteImageSource(ASource) then
+    Result := iskRemote
+  else if IsLocalImageSource(ASource) then
+    Result := iskLocal
+  else if StartsWithCI(ASource, 'data:') then
+    Result := iskEmbedded
+  else
+    Result := iskOther;
+end;
+
 function ResolveImagePath(const ASource, ADocumentPath: string; AMode: TS4YImagePathMode): string;
 begin
   if StartsWithCI(ASource, 'file:') then
@@ -972,6 +1062,46 @@ begin
 end;
 
 // Relative local path -> file: URL resolved against the current directory; anything else unchanged
+// The image type comes from the extension; the bytes of the file are not changed
+function ImageFileToDataURI(const AFileName: string): string;
+var
+  LExtension: string;
+  LMimeType: string;
+  LBytes: TBytes;
+  LEncoder: TBase64Encoding;
+begin
+  LExtension := LowerCase(TPath.GetExtension(AFileName));
+
+  if LExtension = '.png' then
+    LMimeType := 'image/png'
+  else if (LExtension = '.jpg') or (LExtension = '.jpeg') then
+    LMimeType := 'image/jpeg'
+  else if LExtension = '.gif' then
+    LMimeType := 'image/gif'
+  else if LExtension = '.bmp' then
+    LMimeType := 'image/bmp'
+  else if LExtension = '.svg' then
+    LMimeType := 'image/svg+xml'
+  else
+    raise EArgumentException.CreateFmt(S_IMAGE_TYPE_UNSUPPORTED, [AFileName]);
+
+  if not TFile.Exists(AFileName) then
+    raise EFileNotFoundException.CreateFmt(S_IMAGE_FILE_NOT_FOUND, [AFileName]);
+
+  LBytes := TFile.ReadAllBytes(AFileName);
+  Result := 'data:' + LMimeType + ';base64,';
+
+  if Length(LBytes) = 0 then
+    Exit;
+
+  LEncoder := TBase64Encoding.Create(0);
+  try
+    Result := Result + LEncoder.EncodeBytesToString(@LBytes[0], Length(LBytes));
+  finally
+    LEncoder.Free;
+  end;
+end;
+
 function ImageSourceToFileUrl(const ASource: string): string;
 begin
   Result := ASource;
@@ -994,15 +1124,36 @@ end;
 // FontSizePresets
 // -----------------------------------------------------------------------------
 
+procedure GetDefaultBaseFont(out AFontName: string; out AFontSize: Single);
+var
+  LFont: TFont;
+begin
+  LFont := TFont.Create;
+  try
+    AFontName := LFont.Family;
+    AFontSize := LFont.Size;
+  finally
+    LFont.Free;
+  end;
+end;
+
 function FontSizePresets: TArray<TS4YFontSizePreset>;
 begin
+  Result := FontSizePresets(C_FONT_SIZE_MEDIUM);
+end;
+
+function FontSizePresets(ABaseFontSize: Single): TArray<TS4YFontSizePreset>;
+var
+  LScale: Single;
+begin
+  LScale := ABaseFontSize / C_FONT_SIZE_MEDIUM;
   Result := [
-    TS4YFontSizePreset.Create(C_FONT_SIZE_VERY_SMALL, S_FONT_SIZE_VERY_SMALL),
-    TS4YFontSizePreset.Create(C_FONT_SIZE_SMALL,       S_FONT_SIZE_SMALL),
-    TS4YFontSizePreset.Create(C_FONT_SIZE_MEDIUM,      S_FONT_SIZE_MEDIUM),
-    TS4YFontSizePreset.Create(C_FONT_SIZE_LARGE,       S_FONT_SIZE_LARGE),
-    TS4YFontSizePreset.Create(C_FONT_SIZE_VERY_LARGE,  S_FONT_SIZE_VERY_LARGE),
-    TS4YFontSizePreset.Create(C_FONT_SIZE_HUGE,        S_FONT_SIZE_HUGE)
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_VERY_SMALL * LScale), S_FONT_SIZE_VERY_SMALL),
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_SMALL * LScale),      S_FONT_SIZE_SMALL),
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_MEDIUM * LScale),     S_FONT_SIZE_MEDIUM),
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_LARGE * LScale),      S_FONT_SIZE_LARGE),
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_VERY_LARGE * LScale), S_FONT_SIZE_VERY_LARGE),
+    TS4YFontSizePreset.Create(Round(C_FONT_SIZE_HUGE * LScale),       S_FONT_SIZE_HUGE)
   ];
 end;
 
@@ -1026,6 +1177,7 @@ begin
   HorizontalPadding := 0;
   VerticalPadding := 0;
   Bold := False;
+  HTMLStyle := phsChip;
 end;
 
 // -----------------------------------------------------------------------------
@@ -1033,9 +1185,18 @@ end;
 // -----------------------------------------------------------------------------
 
 procedure TS4YHTMLTextStyle.Init;
+var
+  LFontName: string;
+  LFontSize: Single;
 begin
-  FontName := S_EDITOR_FONT_NAME;
-  FontSize := C_EDITOR_FONT_SIZE;
+  GetDefaultBaseFont(LFontName, LFontSize);
+  Init(LFontName, LFontSize);
+end;
+
+procedure TS4YHTMLTextStyle.Init(const AFontName: string; AFontSize: Single);
+begin
+  FontName := AFontName;
+  FontSize := AFontSize;
   Bold := False;
   Italic := False;
   Underline := False;

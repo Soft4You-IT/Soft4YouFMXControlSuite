@@ -1,5 +1,7 @@
 # TS4YHTMLEditor — Soft4You FMX HTML Editor
 
+![TS4YHTMLEditor](../Screenshots/htmleditor.png)
+
 WYSIWYG HTML editor component for Delphi FireMonkey (FMX). 100% native Delphi — no WebBrowser and no COM/OLE dependencies. No third-party dependency is required: SVG images are rendered through an event or a renderer of your choice, and an optional unit based on [Skia4Delphi](https://github.com/skia4delphi/skia4delphi) is provided.
 
 This document describes the HTML editor of the Soft4You FMX Control Suite. For the installation of the packages and the other controls, see the [README in the root of the repository](../../README.md).
@@ -101,7 +103,7 @@ end;
 
 ### HTML entities
 
-`&amp;` `&lt;` `&gt;` `&quot;` `&apos;` `&nbsp;` `&copy;` `&reg;` `&trade;` `&mdash;` `&ndash;` `&hellip;` `&#N;` `&#xN;`
+`&amp;` `&lt;` `&gt;` `&quot;` `&apos;`, the named entities of Latin-1 (`&nbsp;` to `&yuml;`, such as `&egrave;`, `&copy;`, `&reg;`), `&euro;`, `&trade;`, `&hellip;`, `&mdash;`, `&ndash;`, `&bull;`, the typographic quotes (`&lsquo;` `&rsquo;` `&sbquo;` `&ldquo;` `&rdquo;` `&bdquo;`), `&dagger;`, `&permil;`, `&lsaquo;`, `&rsaquo;`, `&OElig;`, `&oelig;`, `&Scaron;`, `&scaron;`, `&Yuml;`, `&circ;`, `&tilde;`, `&ensp;`, `&emsp;`, `&thinsp;`, the arrows `&larr;` `&uarr;` `&rarr;` `&darr;`, `&minus;`, `&infin;`, `&ne;`, `&le;`, `&ge;`, and the numeric ones `&#N;` `&#xN;`. Names are case sensitive (`&Egrave;` and `&egrave;` are different) and an entity is decoded once, so `&amp;egrave;` is the text `&egrave;`. An unknown entity stays as written.
 
 ---
 
@@ -116,18 +118,21 @@ end;
 | `AutoLoadRemoteImages` | `Boolean` | `True` | Load images whose `src` is `http://` or `https://`. When `False` they are drawn as placeholders until `LoadRemoteImages` is called |
 | `BackgroundColor` | `TAlphaColor` | `claWhite` | Editor canvas background color |
 | `DocumentPath` | `string` | `''` | Folder that relative image paths are resolved against when `ImagePathMode = ipmDocument`. Set by `LoadFromFile`; see [Images and files](#images-and-files) |
-| `Font` | `TFont` | platform default | Default font for new text |
+| `Font` | `TFont` | platform default, 12 pt | Base font of the document: the text without a font of its own, also when loaded from HTML, and the text typed into an empty document; the generated HTML does not repeat it |
 | `FontColor` | `TAlphaColor` | `claBlack` | Default text color, used where a run has no color of its own |
 | `ImagePathMode` | `TS4YImagePathMode` | `ipmApplication` | How relative local image paths are resolved: `ipmApplication` (process working directory) or `ipmDocument` (relative to `DocumentPath`) |
+| `KeyboardType` | `TVirtualKeyboardType` | `Default` | Virtual keyboard shown on Android and iOS (letters, numbers, e-mail address, ...) |
 | `Language` | `string` | `''` | Document language attribute (used in `FullHTML` export) |
 | `LineSpacing` | `Single` | `1.0` | Line-height multiplier (1.0 = natural height, 1.5 = 1.5× line spacing) |
 | `LocalImageAccess` | `TS4YLocalImageAccess` | `liaAnywhere` | Which local files images may be read from: `liaAnywhere` (any readable file) or `liaDocumentFolder` (only inside `DocumentPath`); see [Images and files](#images-and-files) |
 | `ParagraphSpacing` | `Single` | `6.0` | Extra vertical space in px added between block elements |
 | `PlaceholderAppearance` | `TS4YPlaceholderAppearance` | — | Visual style of placeholder chips |
+| `PlaceholderHTMLStyle` | `TS4YPlaceholderHTMLStyle` | `phsChip` | How the placeholders are written in `HTML`: `phsChip` as an element with the look of the chip, `phsNone` as plain text (only the bold and the colors that the user gave the placeholder), for the HTML that a template engine fills in. The look in the editor does not change |
 | `PlaceholderPrefix` | `string` | `''` | Prefix that identifies a placeholder run in raw text |
 | `PlaceholderSuffix` | `string` | `''` | Suffix that identifies a placeholder run in raw text |
 | `PrettyHTML` | `Boolean` | `False` | Emit indented HTML from the generator |
 | `ReadOnly` | `Boolean` | `False` | Blocks the user's typing, deleting, paste and the editing shortcuts; selection, copy and link clicks still work. It does not block the editing methods called from code; see the [Developer Guide](DeveloperGuide.md#4-read-only-mode) |
+| `ReturnKeyType` | `TReturnKeyType` | `Default` | Label of the key of the virtual keyboard of Android and iOS that ends a line (Enter, Go, Next, Done, ...); whatever its label, it starts a new paragraph |
 | `ShowBorder` | `Boolean` | `True` | Draws a 1px border around the control |
 | `Title` | `string` | `''` | Document title (used in `FullHTML` export) |
 
@@ -196,7 +201,7 @@ end;
 | `ToggleStrikeOut` | Toggle strikethrough |
 | `ToggleSuperscript` | Toggle superscript |
 | `ToggleSubscript` | Toggle subscript |
-| `IncreaseFontSize` | Increase font size one step |
+| `IncreaseFontSize` | Increase font size one step (the steps are percentages of `Font.Size`: 67%, 83%, 100%, 117%, 150%, 200%) |
 | `DecreaseFontSize` | Decrease font size one step |
 | `SetCurrentFontName(Name)` | Apply font family to selection or caret |
 | `SetCurrentFontSize(Size)` | Apply font size (pt) to selection or caret |
@@ -224,12 +229,14 @@ end;
 | `InsertHorizontalRule([Color, Thickness])` | Insert a horizontal rule |
 | `InsertImage(Src[, Width, Height, Alt])` | Insert an image at the caret (currently inserted as an inline run, the same as `InsertInlineImage`) |
 | `InsertInlineImage(Src[, Width, Height, Alt])` | Insert an inline image (as a run inside a paragraph) |
+| `InsertEmbeddedImage(FileName[, Width, Height, Alt])` | Read an image file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.svg`) and insert it as a `data:` URI with the bytes of the file as they are; nothing is inserted if `LocalImageAccess` or `OnBeforeLoadImage` refuses the file, see [Embedded images](#embedded-images) |
 | `UpdateImage(Src[, Width, Height, Alt])` | Replace the image under the caret (use `State.IsImage` to check) |
 | `InsertTable([Rows, Cols])` | Insert an empty table (default 2×2) |
 | `InsertTableRow` | Insert a new row after the row containing the caret (does nothing in a table with merged cells) |
 | `DeleteTableRow` | Delete the row containing the caret (does nothing in a table with merged cells) |
 | `InsertTableColumn` | Insert a new column after the column containing the caret (does nothing in a table with merged cells) |
 | `DeleteTableColumn` | Delete the column containing the caret (does nothing in a table with merged cells) |
+| `DeleteTable` | Delete a whole table: the one selected with `Backspace` or `Delete` next to it, otherwise the one containing the caret; a table inside a cell goes with the table that contains it |
 | `SetTableCellBackgroundColor(Color)` | Background color of the cell at the caret, or of every cell that the selection touches (`claNull` removes it) |
 | `SetTableCellBorder(Sides, Border)` | Border of some sides of the cell(s): `Sides` is a set of `tsTop`, `tsRight`, `tsBottom`, `tsLeft`, `Border` a `TS4YTableBorderSide` (`.Solid(Width, Color)`, `.Default` or `.None`); the other sides keep theirs |
 | `SetTableCellPadding(Padding)` | Padding of the cell(s), a `TS4YTablePadding` (`TS4YTablePadding.Default` goes back to the default) |
@@ -280,6 +287,8 @@ end;
 |---|---|
 | `CharCount` | Total number of text characters in the document (images and placeholders excluded) |
 | `WordCount` | Number of words (whitespace-delimited) in the document |
+| `PlainText` | The whole document as plain text, see [Plain text](#plain-text) |
+| `PlainTextWidth` | Longest line of `PlainText` in characters (0 = no wrapping, the default) |
 | `SelText` | Plain text of the current selection (`''` when no selection) |
 | `SelHTML` | HTML fragment of the current selection (`''` when no selection) |
 
@@ -313,6 +322,31 @@ Search highlights the match via the normal selection. Each successive `FindNext`
 
 ---
 
+## Plain text
+
+`PlainText` (and `TS4YHTMLDocument.ToPlainText`, on which it is built) writes the document as plain text, for example for the text part of an e-mail. Each block is separated from the next by an empty line, except where noted:
+
+| Element | Plain text |
+|---|---|
+| Paragraph, heading | The text, followed by an empty line |
+| Body text (`btBodyText`) | The text; consecutive body text blocks are on consecutive lines |
+| Preformatted text | The lines on consecutive lines, an empty line between two lines is kept |
+| List item | `- ` (bulleted) or `1. ` (numbered), indented by two spaces for each level, on consecutive lines; a bulleted list and a numbered list that follow each other are separated by an empty line |
+| Block quote | `> ` before each line (once more for each level of nesting) |
+| Link | `text (address)`; the address alone when it is the same as the text; `mailto:` is removed |
+| Image | Its alternative text |
+| Horizontal rule | A line of 40 dashes (as wide as `PlainTextWidth`, when it is set) |
+| Line break (`<br>`) | A line break of the text |
+| Placeholder | Its display text, or its text when it has none |
+| Table | One line for each row, with the cells separated by a tab (also empty cells and the positions covered by a merged cell); the paragraphs of a cell, and a table nested in it, are joined by a space; a row without text is skipped |
+| Empty paragraph | Skipped |
+
+The text has no line break at the end.
+
+By default the lines are not wrapped. With `PlainTextWidth` (or the parameter of `ToPlainText`) greater than 0, for example 72 or 78 for the text part of an e-mail, paragraphs, headings, list items and quotes that are longer go to the next line between two words. The prefix of a list item or of a quote counts in the width; a list item continues under its text and a quote repeats `> `. A word longer than the width, such as an address, is never split. Preformatted text and the rows of a table are not wrapped.
+
+> **Maintenance note.** Every change to the tables (new kinds of cells or of content in a cell, merged cells, other ways to lay out or to write a table) must be checked against `ToPlainText` and, if needed, `ToPlainText` must be updated: it reads `TableID`, `TableRow`, `TableCol` and `TableContainers` of the paragraphs, and the cells covered by a merged cell have no paragraph.
+
 ## Images and files
 
 ### Image sources
@@ -325,6 +359,14 @@ Search highlights the match via the normal selection. Each successive `FindNext`
 - Other schemes (for example `cid:`) are not loaded by the editor: supply the bitmap in `OnLoadImage`.
 
 `AutoLoadLocalImages` and `AutoLoadRemoteImages` control whether local and remote images are loaded automatically; `LoadLocalImages` and `LoadRemoteImages` load them on request.
+
+### Embedded images
+
+`InsertEmbeddedImage(FileName[, Width, Height, Alt])` reads an image file and inserts it at the caret as a `data:` URI, so the document does not depend on the file: the saved HTML can be sent or moved anywhere. The image type comes from the extension (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.svg`), the bytes of the file are kept as they are (a JPEG stays a JPEG) and the base64 text is on one line, as it must be inside an attribute. Without `Width` and `Height` the size of the image is used; without `Alt` the image has no alternative text. A relative path is resolved as for any other image source (see `ImagePathMode`).
+
+The file is read only if `LocalImageAccess` and `OnBeforeLoadImage` (context `ilcInsert`) allow it; otherwise nothing is inserted. A file that does not exist or has another extension raises an exception. `OnBeforeLoadImage` is fired once, for the file; the natural size is read from the file, so it does not depend on what the application decides about `data:` sources (which it is asked about again when the image is drawn and saved). An SVG file is drawn with `OnRenderSVG` or `DefaultSVGRenderer`, as in [SVG images](#svg-images).
+
+To get only the URI, for example to build the `<img>` for `InsertHTML`, call the function `ImageFileToDataURI(FileName)` of the unit `Soft4You.HTML.Types`; it makes the same checks of the file and of the extension, but none of `LocalImageAccess`.
 
 ### SVG images
 
@@ -381,6 +423,33 @@ TS4YHTMLEditor.DefaultSVGRenderer :=
 ```
 
 To draw SVG images as "not found" again (for example to compare), leave `OnRenderSVG` empty and set `TS4YHTMLEditor.DefaultSVGRenderer := nil`.
+
+### Listing and rewriting the image sources
+
+To know which images a document uses, for example before sending it, and to rewrite their `src` without changing the document:
+
+- `GetImages` returns one `TS4YImageInfo` for each different source, in the order of the document: `Source` as written, `Kind` (`iskLocal` for paths and `file:` URLs, `iskRemote` for `http:` and `https:`, `iskEmbedded` for `data:`, `iskOther` for other schemes such as `cid:`), `FilePath` (for a local source, the file according to `ImagePathMode` and `DocumentPath`), `Width` and `Height` as the document holds them (the size in the HTML or the natural size once loaded, 0 if unknown, 200 x 120 for an image that is not loaded automatically and has no size in the HTML) and `IsAllowed`. Nothing is loaded and no event is fired.
+- `IsAllowed` is `False` for a local file that `LocalImageAccess` does not allow, `True` for everything else; `OnBeforeLoadImage` is not asked. When the HTML comes from others, attach or read only the images with `IsAllowed = True`: the list would otherwise give the application a way to read files that the editor itself refuses to load.
+- `HasRemoteImages` tells whether at least one image comes from an `http:` or `https:` address.
+- `GetHTMLWithImageSources(Converter)` and `GetFullHTMLWithImageSources(Converter)` return the same text as `HTML` and `FullHTML`, with each `src` replaced by what the `Converter` function returns for it. The function receives the source as it is in the document, even a relative path, and its result is written as it is, with no HTML escaping. The document is not changed.
+
+```delphi
+var
+  LAttachments: TList<TS4YImageInfo>;
+begin
+  for var LImage in HTMLEditor.GetImages do
+  begin
+    if LImage.IsAllowed and (LImage.Kind in [iskLocal, iskEmbedded]) then
+      LAttachments.Add(LImage);
+  end;
+
+  LHTML := HTMLEditor.GetFullHTMLWithImageSources(
+    function(ASource: string): string
+    begin
+      Result := ContentIdOf(ASource); // for example 'cid:image1'
+    end);
+end;
+```
 
 ### Relative paths: `ImagePathMode`
 
@@ -489,7 +558,7 @@ A refused image is not read; `OnLoadImage` still fires with a `nil` bitmap so a 
 | `Tab` / `Shift+Tab` | In a table: next / previous cell (`Tab` in the last cell appends a row). Elsewhere: normal focus change |
 | `Enter` | Insert paragraph break (inside a table cell: a new paragraph of the cell) |
 | `Shift+Enter` | Insert line break (`<br>`) |
-| `Backspace` / `Delete` | Delete character or selection |
+| `Backspace` / `Delete` | Delete character or selection. At the start of the paragraph after a table (`Backspace`) or at the end of the paragraph before it (`Delete`) the first press selects the table and the second deletes it |
 | `Ctrl+Backspace` | Delete word left |
 
 The keys the editor does not use (function keys, `Ctrl` + letter combinations it does not define, modifier keys alone) are left to the form, which receives them in its `OnKeyDown` event, and the `ShortCut` of an action of the application, such as `Ctrl+S`, works while the editor has the focus. The function keys F1-F11 are the exception for the actions in Delphi 11 only (10.4, 12 and 13 are not affected): FMX does not match them with the `ShortCut` of an action, so handle them in the `OnKeyDown` of the form (the demo does so for `F3` and `Shift+F3`).
