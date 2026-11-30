@@ -24,6 +24,7 @@ Add the folder `Sources\Tooltip` to the Delphi library path to compile your own 
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Types.pas` | `TS4YTooltipPlacement` and `TS4YTooltipAnchor` |
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Placement.pas` | Where the tooltip goes: the calculation, with no components |
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.View.pas` | The box of the tooltip |
+| `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Layer.pas` | The layer over the form, shared with the popover |
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Native.pas` | What is taken from the platform: the delay, and turning off the native tooltip |
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Strings.pas` | The texts that the user can see |
 | `Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Register.pas` | Registration in the Tool Palette |

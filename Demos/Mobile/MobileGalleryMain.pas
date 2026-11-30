@@ -38,6 +38,9 @@ uses
   Soft4You.FMX.Controls.Snackbar.Types,
   Soft4You.FMX.Controls.Skeleton,
   Soft4You.FMX.Controls.Rating,
+  Soft4You.FMX.Controls.Popover,
+  Soft4You.FMX.Controls.Popover.Types,
+  MobileGalleryPopoverFrame,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
   Soft4You.FMX.Controls.Tag.Types,
@@ -236,6 +239,19 @@ type
     ReadOnlyRating: TS4YRating;
     RatingRandomButton: TButton;
     RatingClearButton: TButton;
+    PopoverTab: TTabItem;
+    PopoverScrollBox: TVertScrollBox;
+    PopoverTitleLabel: TLabel;
+    PopoverHintLabel: TLabel;
+    PopoverRow: TLayout;
+    PopoverLeftButton: TButton;
+    PopoverRightButton: TButton;
+    PopoverInfoButton: TButton;
+    PopoverStatusLabel: TLabel;
+    PopoverTouchPanel: TRectangle;
+    PopoverTouchLabel: TLabel;
+    OptionsPopover: TS4YPopover;
+    InfoPopover: TS4YPopover;
     GallerySkeleton: TS4YSkeleton;
     SkeletonTimer: TTimer;
     GallerySnackbar: TS4YSnackbar;
@@ -331,6 +347,10 @@ type
     procedure SuccessSnackbarButtonClick(Sender: TObject);
     procedure CloseToastButtonClick(Sender: TObject);
     procedure GalleryRatingChange(Sender: TObject);
+    procedure PopoverClosed(Sender: TObject; const AReason: TS4YPopoverCloseReason);
+    procedure PopoverInfoButtonClick(Sender: TObject);
+    procedure PopoverOptionsButtonClick(Sender: TObject);
+    procedure PopoverTouchPanelMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Single);
     procedure RatingClearButtonClick(Sender: TObject);
     procedure RatingRandomButtonClick(Sender: TObject);
     procedure SkeletonLoadButtonClick(Sender: TObject);
@@ -622,6 +642,8 @@ begin
   // The gallery always opens on the first page, whichever page was selected when the form was saved.
   GalleryTabControl.TabIndex := 0;
   HTMLEditor.HTML := BuildDocument;
+  OptionsPopover.ContentClass := TGalleryPopoverFrame;
+  InfoPopover.ContentClass := TGalleryPopoverFrame;
   HistoryExpander.IsExpanded := False;
   FCustomers := TObjectList<TGalleryCustomer>.Create;
   FVisibleCustomers := TList<TGalleryCustomer>.Create;
@@ -744,6 +766,30 @@ procedure TMobileGalleryForm.SkeletonToggleButtonClick(Sender: TObject);
 begin
   SkeletonTimer.Enabled := False;
   GallerySkeleton.Active := not GallerySkeleton.Active;
+end;
+
+procedure TMobileGalleryForm.PopoverClosed(Sender: TObject; const AReason: TS4YPopoverCloseReason);
+const
+  C_REASONS: array[TS4YPopoverCloseReason] of string = ('code', 'outside touch', 'Esc', 'close button', 'another popover');
+begin
+  PopoverStatusLabel.Text := 'Status: closed by ' + C_REASONS[AReason];
+end;
+
+procedure TMobileGalleryForm.PopoverInfoButtonClick(Sender: TObject);
+begin
+  InfoPopover.Toggle(TControl(Sender));
+end;
+
+procedure TMobileGalleryForm.PopoverOptionsButtonClick(Sender: TObject);
+begin
+  // The same popover for both buttons: the frame tells which one opened it
+  OptionsPopover.Toggle(TControl(Sender));
+end;
+
+procedure TMobileGalleryForm.PopoverTouchPanelMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Single);
+begin
+  // The point of the touch, in the coordinates of the form
+  OptionsPopover.OpenAt(Self, PopoverTouchPanel.LocalToAbsolute(TPointF.Create(X, Y)));
 end;
 
 procedure TMobileGalleryForm.GalleryRatingChange(Sender: TObject);

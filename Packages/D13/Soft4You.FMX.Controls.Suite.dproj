@@ -262,10 +262,15 @@
         <DCCReference Include="..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Placement.pas"/>
+        <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Layer.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Native.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Strings.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.View.pas"/>
         <DCCReference Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.pas"/>
+        <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Strings.pas"/>
+        <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.View.pas"/>
+        <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -488,6 +493,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.iOS.rc">
             <Form>Soft4You.FMX.Controls.Tooltip.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Mac.rc">
+            <Form>Soft4You.FMX.Controls.Popover.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Win.rc">
+            <Form>Soft4You.FMX.Controls.Popover.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Android.rc">
+            <Form>Soft4You.FMX.Controls.Popover.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.iOS.rc">
+            <Form>Soft4You.FMX.Controls.Popover.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>

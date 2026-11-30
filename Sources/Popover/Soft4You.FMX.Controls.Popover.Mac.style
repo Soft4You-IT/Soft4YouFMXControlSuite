@@ -1,0 +1,84 @@
+object TLayout
+  StyleName = 'S4YPopoverStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 240.000000000000000000
+  Size.Height = 160.000000000000000000
+  Size.PlatformDefault = False
+  object TCalloutRectangle
+    StyleName = 'background'
+    CalloutLength = 8.000000000000000000
+    CalloutWidth = 16.000000000000000000
+    HitTest = False
+    Padding.Left = 14.000000000000000000
+    Padding.Top = 12.000000000000000000
+    Padding.Right = 14.000000000000000000
+    Padding.Bottom = 12.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 160.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xFFF6F6F6
+    Stroke.Color = xFFC6C6C8
+    Stroke.Thickness = 1.000000000000000000
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object TShadowEffect
+      Distance = 2.000000000000000000
+      Direction = 90.000000000000000000
+      Softness = 0.300000000000000000
+      Opacity = 0.250000000000000000
+      ShadowColor = xFF000000
+    end
+  end
+  object TRectangle
+    StyleName = 'header'
+    HitTest = False
+    Size.Width = 240.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Kind = None
+    Stroke.Kind = None
+  end
+  object TText
+    StyleName = 'title'
+    HitTest = False
+    Size.Width = 160.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    Color = xFF1D1D1F
+    Font.Size = 13.000000000000000000
+    Font.Style = [fsBold]
+    HorzTextAlign = Leading
+    VertTextAlign = Center
+    Text = 'title'
+    Trimming = Character
+  end
+  object TLayout
+    StyleName = 'closebutton'
+    Cursor = crHandPoint
+    Size.Width = 28.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    object TPath
+      StyleName = 'closeicon'
+      Align = Center
+      HitTest = False
+      Size.Width = 12.000000000000000000
+      Size.Height = 12.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Color = xFF6E6E73
+      Stroke.Kind = None
+      WrapMode = Fit
+    end
+  end
+  object TRectangle
+    StyleName = 'separator'
+    HitTest = False
+    Size.Width = 240.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Fill.Color = xFFDADADC
+    Stroke.Kind = None
+  end
+end

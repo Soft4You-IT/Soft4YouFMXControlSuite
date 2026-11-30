@@ -12,6 +12,9 @@ unit Soft4You.FMX.Controls.Tooltip.Native;
 
 interface
 
+/// <summary>True while the user presses Esc. Only Windows knows it: elsewhere it is always False.</summary>
+function IsEscapePressed: Boolean;
+
 /// <summary>True while the user presses a mouse button or Esc, which hides the tooltip. Only Windows knows it: elsewhere it is always False.</summary>
 function IsHideRequested: Boolean;
 
@@ -48,6 +51,11 @@ begin
   Result := True;
 end;
 
+function IsEscapePressed: Boolean;
+begin
+  Result := (GetAsyncKeyState(VK_ESCAPE) and C_KEY_DOWN) <> 0;
+end;
+
 function IsHideRequested: Boolean;
 begin
   Result := ((GetAsyncKeyState(VK_LBUTTON) and C_KEY_DOWN) <> 0) or ((GetAsyncKeyState(VK_RBUTTON) and C_KEY_DOWN) <> 0) or
@@ -67,6 +75,11 @@ end;
 {$ELSE}
 const
   C_DEFAULT_SHOW_DELAY = 500;
+
+function IsEscapePressed: Boolean;
+begin
+  Result := False;
+end;
 
 function IsHideRequested: Boolean;
 begin

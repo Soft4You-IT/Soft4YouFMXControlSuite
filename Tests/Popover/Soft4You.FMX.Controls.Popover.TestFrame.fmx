@@ -1,0 +1,14 @@
+object TestFrame: TTestFrame
+  Size.Width = 200.000000000000000000
+  Size.Height = 100.000000000000000000
+  Size.PlatformDefault = False
+  object InnerButton: TButton
+    Position.X = 10.000000000000000000
+    Position.Y = 10.000000000000000000
+    Size.Width = 80.000000000000000000
+    Size.Height = 24.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Text = 'Inner'
+  end
+end

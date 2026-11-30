@@ -30,6 +30,7 @@ Supported platforms: **Windows, macOS, iOS, Android**. Developed and tested on W
 |  | `TS4YSkeleton` | Grey shapes, with a band of light that crosses them, that take the place of the content of a container while its data are loaded. The shapes are made from the controls of the container (lines for the labels, circles, rectangles), with rules for a control or a class, an event and manual shapes tied to a control | [Docs\Skeleton](Docs/Skeleton/README.md) |
 |  | `TS4YRating` | A rating made of stars, to show a value (with decimals: the last star is filled in proportion) or to let the user choose it with the mouse, the finger and the keyboard, in whole stars, half stars, tenths or any value. The stars fill smoothly when the value changes; the shape and the colors come from the style | [Docs\Rating](Docs/Rating/README.md) |
 |  | `TS4YTooltip` | The tooltips of the application: a box with an arrow, a title and a text, that shows the `Hint` of the controls in place of the native tooltip. One component in a form is enough for all the controls; the box goes where there is room and its look comes from the style | [Docs\Tooltip](Docs/Tooltip/README.md) |
+|  | `TS4YPopover` | A box with an arrow, next to a control, that shows a frame of the application: a filter, a small form, a menu. The frame is an ordinary frame, designed in the designer of the frames; the popover opens from the code, where you choose, and closes with a click outside or Esc. The box goes where there is room and its look comes from the style | [Docs\Popover](Docs/Popover/README.md) |
 |  | `TS4YLayout`, `TS4YFlowLayout` | Layouts that take the size of their content. `TS4YLayout` is a `TLayout` with `AutoSize` and limits on its size; `TS4YFlowLayout` is a `TFlowLayout` whose height follows its lines of controls, so that what is below it moves when the controls wrap | [Docs\Layouts](Docs/Layouts/README.md) |
 |  | `TS4YComboBox` | A `TComboBox` that the user cannot change when it is read only or when its binding is not in edit mode: the mouse wheel, the drop down and the keys do nothing | [Docs\ComboBox](Docs/ComboBox/README.md) |
 |  | `TS4YButton` | A button that is both a `TButton` and a `TSpeedButton`: focus, `Default` and `Cancel`, toggle with groups of buttons that release each other, and it can be put inside a `TEdit` as one of its buttons | [Docs\Button](Docs/Button/README.md) |
@@ -62,6 +63,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Skeleton` | Unit of the skeleton (`TS4YSkeleton`), with the clock shared by the skeletons and the cover that draws the shapes |
 | `Sources\Rating` | Unit of the rating (`TS4YRating`), with its styles and resource scripts |
 | `Sources\Tooltip` | Units of the tooltip (`TS4YTooltip`), with its styles and resource scripts |
+| `Sources\Popover` | Units of the popover (`TS4YPopover`), with its styles and resource scripts; it uses units of `Sources\Tooltip` |
 | `Sources\Expander` | Units of the Expander control (`TS4YExpander`), with its styles and resource scripts |
 | `Sources\ColorSelector` | Units of the ColorSelector control (`TS4YColorSelector`) and the types of its event |
 | `Sources\StepProgressBar` | Units of the StepProgressBar control (`TS4YStepProgressBar`) and its types, with its styles and resource scripts |
@@ -70,7 +72,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Gauges` | Units of the gauges (`TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`) and their types, with their styles and resource scripts |
 | `Sources\Design` | Design-time unit shared by all the controls of the suite (IDE splash screen and About box) |
 | `Packages\D11`, `D12`, `D13` | Runtime and design-time packages and their project group, one folder for each Delphi version (11, 12, 13) |
-| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
+| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
 | `Graphics` | Source artwork: one folder for each control with its Tool Palette icon (24x24 bitmap, its SVG master and the resource script `XxxDesign.rc` compiled into the design-time package); `Soft4YouFMXControlSuite.svg` is the master of the icon of the suite, shown in the IDE splash screen and About box (`S4YSplash.bmp` and `S4YAbout.bmp`, 24x24), compiled with `Soft4You.FMX.Controls.SuiteD.rc` into `Soft4You.FMX.Controls.SuiteD.dcr` of each `Packages` folder |
 | `Demos\HTMLEditor` | Sample FMX applications: `Desktop` (full demo), `Test` (HTML test files), `Icons` (toolbar icons of the desktop demo) |
 | `Demos\FlexBox` | Sample FMX dashboard built with `TS4YFlexBox` |
@@ -88,6 +90,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Demos\Skeleton` | Sample FMX application with `TS4YSkeleton`: a profile that is loaded for two seconds under the skeleton, and the settings (animation, direction, time, radius, height of the lines, colors, opacity, dark background) |
 | `Demos\Rating` | Sample FMX application with `TS4YRating`: an editable rating and the settings (value, number of stars, step, size, space, animation, colors, clear, read only), read only ratings with decimals a large rating with half stars and a rating bound to a list of objects with the LiveBindings |
 | `Demos\Tooltip` | Sample FMX application with `TS4YTooltip`: controls with hints (title and text, only the text, a long text, near the edges of the form) and the settings (placement, anchor, delays, width, arrow, fade in) |
+| `Demos\Popover` | Sample FMX application with `TS4YPopover` and three frames of the application: filters with a header and a close button, an info frame that three buttons share, and a menu that opens at the mouse |
 | `Demos\Mobile` | Gallery of all the controls for the phones (Android, and Windows to try it on the computer): one page for each family of controls, changed with a swipe, with the HTML editor and the virtual keyboard, the filters of the grid, the expanders and the camera button of the avatar to use by hand, and gauges, charts and steps moved by timers |
 | `Demos\Grid` | Sample FMX application with `TS4YGrid`: a list of objects filtered by the application with the operators of the filters, with the settings of the filter row, of the footer and of the order, a `TFDMemTable` filtered and sorted through the LiveBindings, and a dark style of a style book |
 | `Docs\HTMLEditor` | Documentation of the HTML editor: [`README.md`](Docs/HTMLEditor/README.md) (installation, properties, methods, events), [`DeveloperGuide.md`](Docs/HTMLEditor/DeveloperGuide.md) (how to use the control, behaviour and warnings), `Architecture.md` (internals) |
@@ -106,6 +109,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Docs\Skeleton` | Documentation of the skeleton: [`README.md`](Docs/Skeleton/README.md) |
 | `Docs\Rating` | Documentation of the rating: [`README.md`](Docs/Rating/README.md) |
 | `Docs\Tooltip` | Documentation of the tooltip: [`README.md`](Docs/Tooltip/README.md) |
+| `Docs\Popover` | Documentation of the popover: [`README.md`](Docs/Popover/README.md) |
 | `Docs\Expander` | Documentation of the Expander control: [`README.md`](Docs/Expander/README.md) |
 | `Docs\StepProgressBar` | Documentation of the StepProgressBar control: [`README.md`](Docs/StepProgressBar/README.md) |
 | `Docs\Gauges` | Documentation of the gauges: [`README.md`](Docs/Gauges/README.md) |
@@ -123,6 +127,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Tests\Skeleton` | DUnitX tests of `TS4YSkeleton` |
 | `Tests\Rating` | DUnitX tests of `TS4YRating` |
 | `Tests\Tooltip` | DUnitX tests of `TS4YTooltip` |
+| `Tests\Popover` | DUnitX tests of `TS4YPopover` |
 
 ---
 
@@ -147,7 +152,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\Popover`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 

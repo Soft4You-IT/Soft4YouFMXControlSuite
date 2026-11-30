@@ -1,0 +1,32 @@
+object GalleryPopoverFrame: TGalleryPopoverFrame
+  Size.Width = 260.000000000000000000
+  Size.Height = 150.000000000000000000
+  Size.PlatformDefault = False
+  object InfoLabel: TLabel
+    Align = Top
+    Size.Width = 260.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.WordWrap = True
+    Text = 'Info'
+  end
+  object OptionCheckBox: TCheckBox
+    Align = Top
+    Margins.Top = 6.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Text = 'An option that is kept'
+  end
+  object DoneButton: TButton
+    Align = Top
+    Margins.Top = 6.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Text = 'Done'
+    OnClick = DoneButtonClick
+  end
+end

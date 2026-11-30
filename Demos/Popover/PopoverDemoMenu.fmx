@@ -1,0 +1,35 @@
+object MenuFrame: TMenuFrame
+  Size.Width = 150.000000000000000000
+  Size.Height = 96.000000000000000000
+  Size.PlatformDefault = False
+  object CopyButton: TButton
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 150.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Text = 'Copy'
+    OnClick = ChoiceButtonClick
+  end
+  object PasteButton: TButton
+    Position.X = 0.000000000000000000
+    Position.Y = 34.000000000000000000
+    Size.Width = 150.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Text = 'Paste'
+    OnClick = ChoiceButtonClick
+  end
+  object SelectAllButton: TButton
+    Position.X = 0.000000000000000000
+    Position.Y = 68.000000000000000000
+    Size.Width = 150.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Text = 'Select all'
+    OnClick = ChoiceButtonClick
+  end
+end

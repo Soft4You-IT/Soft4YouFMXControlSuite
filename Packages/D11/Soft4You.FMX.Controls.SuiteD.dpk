@@ -62,6 +62,7 @@ contains
   Soft4You.FMX.Controls.Skeleton.Register in '..\..\Sources\Skeleton\Soft4You.FMX.Controls.Skeleton.Register.pas',
   Soft4You.FMX.Controls.Rating.Register in '..\..\Sources\Rating\Soft4You.FMX.Controls.Rating.Register.pas',
   Soft4You.FMX.Controls.Tooltip.Register in '..\..\Sources\Tooltip\Soft4You.FMX.Controls.Tooltip.Register.pas',
+  Soft4You.FMX.Controls.Popover.Register in '..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Register.pas',
   Soft4You.FMX.Controls.Tag.Register in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Register.pas',
   Soft4You.FMX.Controls.Layouts.Register in '..\..\Sources\Layouts\Soft4You.FMX.Controls.Layouts.Register.pas',
   Soft4You.FMX.Controls.ComboBox.Register in '..\..\Sources\ComboBox\Soft4You.FMX.Controls.ComboBox.Register.pas',

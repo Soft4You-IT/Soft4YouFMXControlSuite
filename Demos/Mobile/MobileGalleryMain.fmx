@@ -2089,7 +2089,117 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object PopoverTab: TTabItem
+        IsSelected = False
+        Text = 'Popover'
+        object PopoverScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object PopoverTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YPopover'
+          end
+          object PopoverHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 88
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'The two Options buttons share a popover with a header and a close button; Info has one with no header. Touch the panel below to open it at the finger. A touch outside closes it and goes no further.'
+          end
+          object PopoverRow: TLayout
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            object PopoverLeftButton: TButton
+              Align = Left
+              Margins.Top = 8
+              Size.Width = 170
+              Size.Height = 44
+              Size.PlatformDefault = False
+              Text = 'Options (left)'
+              OnClick = PopoverOptionsButtonClick
+            end
+            object PopoverRightButton: TButton
+              Align = Right
+              Margins.Top = 8
+              Size.Width = 170
+              Size.Height = 44
+              Size.PlatformDefault = False
+              Text = 'Options (right)'
+              OnClick = PopoverOptionsButtonClick
+            end
+          end
+          object PopoverInfoButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Info (no header)'
+            OnClick = PopoverInfoButtonClick
+          end
+          object PopoverStatusLabel: TLabel
+            Align = Top
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 40
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Status: nothing opened yet'
+          end
+          object PopoverTouchPanel: TRectangle
+            Align = Top
+            Fill.Color = xFFEEF2F7
+            Margins.Top = 12
+            Size.Width = 368
+            Size.Height = 280
+            Size.PlatformDefault = False
+            Stroke.Color = xFFB8C2CF
+            XRadius = 8.000000000000000000
+            YRadius = 8.000000000000000000
+            OnMouseDown = PopoverTouchPanelMouseDown
+            object PopoverTouchLabel: TLabel
+              Align = Client
+              HitTest = False
+              Size.Width = 368
+              Size.Height = 280
+              Size.PlatformDefault = False
+              TextSettings.HorzAlign = Center
+              Text = 'Touch here'
+            end
+          end
+        end
+      end
     end
+  end
+  object OptionsPopover: TS4YPopover
+    ShowCloseButton = True
+    Title = 'Options'
+    OnClose = PopoverClosed
+    Left = 184
+    Top = 24
+  end
+  object InfoPopover: TS4YPopover
+    OnClose = PopoverClosed
+    Left = 224
+    Top = 24
   end
   object GalleryToast: TS4YToast
     OnClose = GalleryToastClose
