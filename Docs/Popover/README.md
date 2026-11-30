@@ -172,4 +172,4 @@ The default styles follow the platforms: a light box with a border on Windows an
 - A popover that is open does not follow its control if the control moves or the form is resized: close it and open it again.
 - The box stays inside the form; it does not go out of it, as the window of a menu does.
 - Esc closes the popover on Windows only: the other platforms have no key that closes it, except the close button, the click outside and the code.
-- Windows is the platform where the popover is tried. On Android and iOS it is made for the finger (the area that takes the clicks takes the touches) but it has not been tried on a device; on macOS it has not been tried.
+- Windows is the platform where the popover is tried, and Android, in the gallery of the phones, on a device. On Android and iOS it is made for the finger (the area that takes the clicks takes the touches); on iOS and macOS it has not been tried.

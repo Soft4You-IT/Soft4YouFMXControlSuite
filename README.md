@@ -194,7 +194,7 @@ The suite has a single version, the same for the two packages and for every vers
 
 | Part | Changes when |
 |---|---|
-| `Major` | A change is not compatible with the previous version: for example a published property renamed or removed, which stops the forms that use it from loading |
+| `Major` | A rework or a structural change of the suite. A smaller change that is not compatible with the previous version, such as a type renamed, goes in the section **Breaking changes** of the [CHANGELOG](CHANGELOG.md) and changes the `Minor` |
 | `Minor` | New controls or features. **Even** in the releases, **odd** in the development builds |
 | `Release` | A release with fixes only |
 | `Build` | Always `0` |
