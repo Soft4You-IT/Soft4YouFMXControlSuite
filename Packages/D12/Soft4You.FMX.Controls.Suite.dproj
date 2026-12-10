@@ -273,6 +273,8 @@
         <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Strings.pas"/>
         <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.View.pas"/>
         <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.pas"/>
+        <DCCReference Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Types.pas"/>
+        <DCCReference Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -507,6 +509,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.iOS.rc">
             <Form>Soft4You.FMX.Controls.Popover.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Mac.rc">
+            <Form>Soft4You.FMX.Controls.Alert.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Win.rc">
+            <Form>Soft4You.FMX.Controls.Alert.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Android.rc">
+            <Form>Soft4You.FMX.Controls.Alert.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.iOS.rc">
+            <Form>Soft4You.FMX.Controls.Alert.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>

@@ -36,6 +36,9 @@
         <Projects Include="Rating\S4YRatingTests.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Alert\S4YAlertTests.dproj">
+            <Dependencies/>
+        </Projects>
         <Projects Include="Tooltip\S4YTooltipTests.dproj">
             <Dependencies/>
         </Projects>
@@ -131,6 +134,15 @@
     <Target Name="S4YRatingTests:Make">
         <MSBuild Projects="Rating\S4YRatingTests.dproj" Targets="Make"/>
     </Target>
+    <Target Name="S4YAlertTests">
+        <MSBuild Projects="Alert\S4YAlertTests.dproj"/>
+    </Target>
+    <Target Name="S4YAlertTests:Clean">
+        <MSBuild Projects="Alert\S4YAlertTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="S4YAlertTests:Make">
+        <MSBuild Projects="Alert\S4YAlertTests.dproj" Targets="Make"/>
+    </Target>
     <Target Name="S4YSkeletonTests">
         <MSBuild Projects="Skeleton\S4YSkeletonTests.dproj"/>
     </Target>
@@ -168,13 +180,13 @@
         <MSBuild Projects="Card\S4YCardTests.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests;S4YCardTests;S4YToastTests;S4YSnackbarTests;S4YSkeletonTests;S4YRatingTests;S4YTooltipTests;S4YPopoverTests"/>
+        <CallTarget Targets="S4YFlexBoxTests;S4YBlockScrollBoxTests;S4YLayoutsTests;S4YComboBoxTests;S4YButtonTests;S4YExpanderTests;S4YCardTests;S4YToastTests;S4YSnackbarTests;S4YSkeletonTests;S4YRatingTests;S4YAlertTests;S4YTooltipTests;S4YPopoverTests"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean;S4YCardTests:Clean;S4YToastTests:Clean;S4YSnackbarTests:Clean;S4YSkeletonTests:Clean;S4YRatingTests:Clean;S4YTooltipTests:Clean;S4YPopoverTests:Clean"/>
+        <CallTarget Targets="S4YFlexBoxTests:Clean;S4YBlockScrollBoxTests:Clean;S4YLayoutsTests:Clean;S4YComboBoxTests:Clean;S4YButtonTests:Clean;S4YExpanderTests:Clean;S4YCardTests:Clean;S4YToastTests:Clean;S4YSnackbarTests:Clean;S4YSkeletonTests:Clean;S4YRatingTests:Clean;S4YAlertTests:Clean;S4YTooltipTests:Clean;S4YPopoverTests:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make;S4YCardTests:Make;S4YToastTests:Make;S4YSnackbarTests:Make;S4YSkeletonTests:Make;S4YRatingTests:Make;S4YTooltipTests:Make;S4YPopoverTests:Make"/>
+        <CallTarget Targets="S4YFlexBoxTests:Make;S4YBlockScrollBoxTests:Make;S4YLayoutsTests:Make;S4YComboBoxTests:Make;S4YButtonTests:Make;S4YExpanderTests:Make;S4YCardTests:Make;S4YToastTests:Make;S4YSnackbarTests:Make;S4YSkeletonTests:Make;S4YRatingTests:Make;S4YAlertTests:Make;S4YTooltipTests:Make;S4YPopoverTests:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
