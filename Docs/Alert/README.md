@@ -106,3 +106,4 @@ The control places the parts itself: the icon at the left, the close button at t
 - The alert has no time: it stays until it is closed. For a message that goes away by itself, use the toast or the snackbar.
 - The action button is a text, without an icon, and the alert has one action only.
 - The close animation changes the height: with an `Align` that fixes the height (Client, Left, Right, Contents...) the alert does not shrink and disappears at the end of the animation.
+- FireMonkey places the controls with `Align` Top in the order of their vertical position. When an alert closes, the controls below move up; if the next control has a smaller `Margins.Top` than the alert, it ends up above the place of the alert, and the alert shown again comes after it. Give the space between the alerts with `Margins.Bottom`, or with equal top margins, so that a closed alert comes back in its place.

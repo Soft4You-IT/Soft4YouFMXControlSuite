@@ -2187,6 +2187,124 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object AlertTab: TTabItem
+        IsSelected = False
+        Text = 'Alert'
+        object AlertScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object AlertTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YAlert'
+          end
+          object AlertHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Margins.Bottom = 4
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'The alerts are part of the page: closing one moves up what is below. On a narrow screen the action goes below the text.'
+          end
+          object UpdateAlert: TS4YAlert
+            Align = Top
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            ActionText = 'Restart'
+            Closable = True
+            Text = 'Version 2.4 adds the export to PDF. Restart to update.'
+            Title = 'New version available'
+            OnAction = GalleryAlertAction
+            OnClose = GalleryAlertClose
+          end
+          object OfflineAlert: TS4YAlert
+            Align = Top
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            ActionText = 'Details'
+            Kind = akWarning
+            Text = 'You can keep working. Orders are sent when you are back online.'
+            Title = 'Offline'
+            OnAction = GalleryAlertAction
+            OnClose = GalleryAlertClose
+          end
+          object ConnectionAlert: TS4YAlert
+            Align = Top
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            ActionText = 'Retry'
+            Closable = True
+            Kind = akDanger
+            Text = 'Changes are kept on this device and sent when the server answers.'
+            Title = 'The connection was lost'
+            OnAction = GalleryAlertAction
+            OnClose = GalleryAlertClose
+          end
+          object PaymentAlert: TS4YAlert
+            Align = Top
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            Closable = True
+            Kind = akSuccess
+            Text = 'Payment received: invoice 2026-0412 is paid.'
+            OnAction = GalleryAlertAction
+            OnClose = GalleryAlertClose
+          end
+          object DemoModeAlert: TS4YAlert
+            Align = Top
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 64
+            Size.PlatformDefault = False
+            ActionText = 'Leave'
+            Closable = True
+            Text = 'Demo mode: nothing is saved.'
+            Variant = avFilled
+            OnAction = GalleryAlertAction
+            OnClose = GalleryAlertClose
+          end
+          object AlertStatusLabel: TLabel
+            Align = Top
+            Margins.Top = 4
+            Size.Width = 368
+            Size.Height = 40
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Status: nothing pressed yet'
+          end
+          object AlertRestoreButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'Show the alerts again'
+            OnClick = AlertRestoreButtonClick
+          end
+        end
+      end
     end
   end
   object OptionsPopover: TS4YPopover
