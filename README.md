@@ -22,13 +22,14 @@ The controls by category. A control is in more than one when it does more than o
 | **Editing and input** | [`TS4YButton`](Docs/Button/README.md), [`TS4YChip`](Docs/Tag/README.md), [`TS4YChipEdit`](Docs/Tag/README.md), [`TS4YChipGroup`](Docs/Tag/README.md), [`TS4YColorSelector`](Docs/ColorSelector/README.md), [`TS4YComboBox`](Docs/ComboBox/README.md), [`TS4YGrid`](Docs/Grid/README.md), [`TS4YHTMLEditor`](Docs/HTMLEditor/README.md), [`TS4YRating`](Docs/Rating/README.md) |
 | **Indicators** | [`TS4YBadge`](Docs/Badge/README.md), [`TS4YChip`](Docs/Tag/README.md), [`TS4YCircularGauge`](Docs/Gauges/README.md), [`TS4YCircularMeter`](Docs/Gauges/README.md), [`TS4YLinearGauge`](Docs/Gauges/README.md), [`TS4YLinearMeter`](Docs/Gauges/README.md), [`TS4YRating`](Docs/Rating/README.md), [`TS4YSkinCircularGauge`](Docs/Gauges/README.md), [`TS4YSkinLinearGauge`](Docs/Gauges/README.md), [`TS4YStepProgressBar`](Docs/StepProgressBar/README.md), [`TS4YTag`](Docs/Tag/README.md) |
 | **Layout and containers** | [`TS4YBlockScrollBox`](Docs/BlockScrollBox/README.md), [`TS4YCard`](Docs/Card/README.md), [`TS4YExpander`](Docs/Expander/README.md), [`TS4YFlexBox`](Docs/FlexBox/README.md), [`TS4YFlexItem`](Docs/FlexBox/README.md), [`TS4YFlowLayout`](Docs/Layouts/README.md), [`TS4YLayout`](Docs/Layouts/README.md), [`TS4YPopover`](Docs/Popover/README.md) |
-| **Messages and feedback** | [`TS4YPopover`](Docs/Popover/README.md), [`TS4YSkeleton`](Docs/Skeleton/README.md), [`TS4YSnackbar`](Docs/Snackbar/README.md), [`TS4YToast`](Docs/Toast/README.md), [`TS4YTooltip`](Docs/Tooltip/README.md) |
+| **Messages and feedback** | [`TS4YAlert`](Docs/Alert/README.md), [`TS4YPopover`](Docs/Popover/README.md), [`TS4YSkeleton`](Docs/Skeleton/README.md), [`TS4YSnackbar`](Docs/Snackbar/README.md), [`TS4YToast`](Docs/Toast/README.md), [`TS4YTooltip`](Docs/Tooltip/README.md) |
 | **Data and content** | [`TS4YAvatar`](Docs/Avatar/README.md), [`TS4YBarChart`](Docs/Charts/README.md), [`TS4YGrid`](Docs/Grid/README.md), [`TS4YLineChart`](Docs/Charts/README.md), [`TS4YPieChart`](Docs/Charts/README.md) |
 
 All the controls, in alphabetical order.
 
 | Control | Description | Documentation |
 |---|---|---|
+| `TS4YAlert` | A message inside the page, with an icon and a color for its kind (information, success, warning, danger), a title, an action button and a close button, that stays until it is closed. Unlike the toast and the snackbar it is a control of the form: it moves the content below when it appears, and when it closes its height goes to zero with an animation. Tonal or filled, with the look from the style | [Docs\Alert](Docs/Alert/README.md)<br>[Screenshot](Docs/Screenshots/alert.png) |
 | `TS4YAvatar` | Picture of a person, or the initials of the name on a color chosen from it, round or square, with a ring, a status dot and a camera button to change the picture | [Docs\Avatar](Docs/Avatar/README.md)<br>[Screenshot](Docs/Screenshots/avatar.png) |
 | `TS4YBadge` | Badge like the notification counter of a smartphone icon: a number or a short text over another control | [Docs\Badge](Docs/Badge/README.md)<br>[Screenshot](Docs/Screenshots/badge.png) |
 | `TS4YBarChart` | Bar chart, with vertical or horizontal bars, categories and series side by side, axes, values written, a legend, animation and a click on a bar; filled in the Object Inspector, in code or by the LiveBindings, with the look from a style | [Docs\Charts](Docs/Charts/README.md)<br>[Screenshot](Docs/Screenshots/charts.png) |
@@ -88,6 +89,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Rating` | Unit of the rating (`TS4YRating`), with its styles and resource scripts |
 | `Sources\Tooltip` | Units of the tooltip (`TS4YTooltip`), with its styles and resource scripts |
 | `Sources\Popover` | Units of the popover (`TS4YPopover`), with its styles and resource scripts; it uses units of `Sources\Tooltip` |
+| `Sources\Alert` | Units of the alert (`TS4YAlert`) and its types, with its styles and resource scripts |
 | `Sources\Expander` | Units of the Expander control (`TS4YExpander`), with its styles and resource scripts |
 | `Sources\ColorSelector` | Units of the ColorSelector control (`TS4YColorSelector`) and the types of its event |
 | `Sources\StepProgressBar` | Units of the StepProgressBar control (`TS4YStepProgressBar`) and its types, with its styles and resource scripts |
@@ -96,7 +98,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Sources\Gauges` | Units of the gauges (`TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`) and their types, with their styles and resource scripts |
 | `Sources\Design` | Design-time unit shared by all the controls of the suite (IDE splash screen and About box) |
 | `Packages\D11`, `D12`, `D13` | Runtime and design-time packages and their project group, one folder for each Delphi version (11, 12, 13) |
-| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
+| `Resources` | Resources compiled by the packages from the `.rc` files (styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Alert, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, Tool Palette icons, version information); created when the packages are built, not in the repository |
 | `Graphics` | Source artwork: one folder for each control with its Tool Palette icon (24x24 bitmap, its SVG master and the resource script `XxxDesign.rc` compiled into the design-time package); `Soft4YouFMXControlSuite.svg` is the master of the icon of the suite, shown in the IDE splash screen and About box (`S4YSplash.bmp` and `S4YAbout.bmp`, 24x24), compiled with `Soft4You.FMX.Controls.SuiteD.rc` into `Soft4You.FMX.Controls.SuiteD.dcr` of each `Packages` folder |
 | `Demos\HTMLEditor` | Sample FMX applications: `Desktop` (full demo), `Test` (HTML test files), `Icons` (toolbar icons of the desktop demo) |
 | `Demos\FlexBox` | Sample FMX dashboard built with `TS4YFlexBox` |
@@ -115,6 +117,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Demos\Rating` | Sample FMX application with `TS4YRating`: an editable rating and the settings (value, number of stars, step, size, space, animation, colors, clear, read only), read only ratings with decimals a large rating with half stars and a rating bound to a list of objects with the LiveBindings |
 | `Demos\Tooltip` | Sample FMX application with `TS4YTooltip`: controls with hints (title and text, only the text, a long text, near the edges of the form) and the settings (placement, anchor, delays, width, arrow, fade in) |
 | `Demos\Popover` | Sample FMX application with `TS4YPopover` and three frames of the application: filters with a header and a close button, an info frame that three buttons share, and a menu that opens at the mouse |
+| `Demos\Alert` | Sample FMX application with `TS4YAlert`: an alert with the settings (kind, variant, title, message, action and its position, width, animation, close button, icon, an `OnClose` that keeps it open) and examples of the kinds and of the two variants, which close and move the content below |
 | `Demos\Mobile` | Gallery of all the controls for the phones (Android, and Windows to try it on the computer): one page for each family of controls, changed with a swipe, with the HTML editor and the virtual keyboard, the filters of the grid, the expanders and the camera button of the avatar to use by hand, and gauges, charts and steps moved by timers |
 | `Demos\Grid` | Sample FMX application with `TS4YGrid`: a list of objects filtered by the application with the operators of the filters, with the settings of the filter row, of the footer and of the order, a `TFDMemTable` filtered and sorted through the LiveBindings, and a dark style of a style book |
 | `Docs\HTMLEditor` | Documentation of the HTML editor: [`README.md`](Docs/HTMLEditor/README.md) (installation, properties, methods, events), [`DeveloperGuide.md`](Docs/HTMLEditor/DeveloperGuide.md) (how to use the control, behaviour and warnings), `Architecture.md` (internals) |
@@ -134,6 +137,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Docs\Rating` | Documentation of the rating: [`README.md`](Docs/Rating/README.md) |
 | `Docs\Tooltip` | Documentation of the tooltip: [`README.md`](Docs/Tooltip/README.md) |
 | `Docs\Popover` | Documentation of the popover: [`README.md`](Docs/Popover/README.md) |
+| `Docs\Alert` | Documentation of the alert: [`README.md`](Docs/Alert/README.md) |
 | `Docs\Expander` | Documentation of the Expander control: [`README.md`](Docs/Expander/README.md) |
 | `Docs\StepProgressBar` | Documentation of the StepProgressBar control: [`README.md`](Docs/StepProgressBar/README.md) |
 | `Docs\Gauges` | Documentation of the gauges: [`README.md`](Docs/Gauges/README.md) |
@@ -152,6 +156,7 @@ All the controls are built into the same two packages and appear in the Tool Pal
 | `Tests\Rating` | DUnitX tests of `TS4YRating` |
 | `Tests\Tooltip` | DUnitX tests of `TS4YTooltip` |
 | `Tests\Popover` | DUnitX tests of `TS4YPopover` |
+| `Tests\Alert` | DUnitX tests of `TS4YAlert` |
 
 ---
 
@@ -176,7 +181,7 @@ The suite has two packages, in a folder for each version of Delphi (`Packages\D1
 2. Build the runtime package `Soft4You.FMX.Controls.Suite`.
 3. Build and install the design-time package `Soft4You.FMX.Controls.SuiteD`. It registers the controls, their property editors and the splash screen and About box of the suite.
    The 64-bit IDE (Delphi 12.3 and newer) loads only packages built for Windows 64-bit: select the **Windows 64-bit** platform for both packages, build them, and install `Soft4You.FMX.Controls.SuiteD` from the 64-bit IDE. The 32-bit IDE needs the **Windows 32-bit** build, as before.
-4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\Popover`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
+4. Add the folders of the controls you use (`Sources\HTMLEditor`, `Sources\FlexBox`, `Sources\Layouts`, `Sources\ComboBox`, `Sources\Button`, `Sources\Card`, `Sources\Toast`, `Sources\Snackbar`, `Sources\Skeleton`, `Sources\Rating`, `Sources\Tooltip`, `Sources\Popover`, `Sources\Alert`, `Sources\BlockScrollBox`, `Sources\Badge`, `Sources\Avatar`, `Sources\Tag`, `Sources\Expander`, `Sources\ColorSelector`, `Sources\StepProgressBar`, `Sources\Gauges`, `Sources\Charts`, `Sources\Grid`) to the Delphi library path; the FlexBox also needs `Sources\BlockScrollBox` and `Sources\Layouts`, to compile your own projects with their units. Add also the folder `Resources`: the packages compile into it the resources with the styles of the Badge, the Avatar, the Card, the Toast, the Snackbar, the Rating, the Tooltip, the Popover, the Alert, the Tag and the Chip, the Expander, the StepProgressBar, the gauges and the charts, so build the packages before your projects. The demos find the units of the repository through the search path of their project.
 
 The compiled units and the demo executables are written in `Bin`; the `.bpl` and `.dcp` files of the packages go to the shared folders of the IDE.
 
@@ -234,7 +239,7 @@ The public API of every control is documented with DocXML comments (`/// <summar
 
 The suite is the work of Carlo Marona (Soft4You), who designs and directs it. Artificial intelligence was used for part of the controls, through [Claude](https://www.anthropic.com/claude) (Anthropic) and Claude Code:
 
-- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YCard`, `TS4YToast`, `TS4YSnackbar`, `TS4YSkeleton`, `TS4YRating`, `TS4YTooltip` and `TS4YPopover` were developed with the assistance of Claude from the start.
+- `TS4YHTMLEditor`, `TS4YFlexBox`, `TS4YStepProgressBar`, `TS4YLinearGauge`, `TS4YCircularGauge`, `TS4YLinearMeter`, `TS4YCircularMeter`, `TS4YSkinCircularGauge`, `TS4YSkinLinearGauge`, `TS4YPieChart`, `TS4YBarChart` and `TS4YLineChart`, `TS4YAvatar`, `TS4YTag`, `TS4YChip`, `TS4YChipGroup`, `TS4YChipEdit`, `TS4YCard`, `TS4YToast`, `TS4YSnackbar`, `TS4YSkeleton`, `TS4YRating`, `TS4YTooltip`, `TS4YPopover` and `TS4YAlert` were developed with the assistance of Claude from the start.
 - `TS4YBadge`, `TS4YExpander`, `TS4YColorSelector`, `TS4YGrid`, `TS4YLayout`, `TS4YFlowLayout`, `TS4YComboBox` and `TS4YButton` were first written by Carlo Marona and later refined with the assistance of Claude.
 
 ---

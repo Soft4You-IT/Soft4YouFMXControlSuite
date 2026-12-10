@@ -1,0 +1,480 @@
+object AlertDemoForm: TAlertDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YAlert demo'
+  ClientHeight = 760
+  ClientWidth = 900
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  object DemoLayout: TLayout
+    Align = Client
+    Padding.Left = 24.000000000000000000
+    Padding.Top = 24.000000000000000000
+    Padding.Right = 24.000000000000000000
+    Padding.Bottom = 24.000000000000000000
+    Size.Width = 580.000000000000000000
+    Size.Height = 760.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object PlaygroundLabel: TLabel
+      Align = Top
+      StyledSettings = [Family, FontColor]
+      Margins.Top = 0.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      Text = 'Try it: change it with the settings at the left'
+      TabOrder = 0
+    end
+    object DemoAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      ActionText = 'Restart'
+      Closable = True
+      Title = 'New version available'
+      Text = 'Version 2.4 adds the export to PDF. Restart the application to update.'
+      OnAction = DemoAlertAction
+      OnClose = DemoAlertClose
+    end
+    object CommandsLayout: TLayout
+      Align = Top
+      Position.Y = 92.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object CloseButton: TButton
+        Align = Left
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Close'
+        OnClick = CloseButtonClick
+      end
+      object ShowButton: TButton
+        Align = Left
+        Margins.Left = 12.000000000000000000
+        Position.X = 132.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Show again'
+        OnClick = ShowButtonClick
+      end
+      object EventLabel: TLabel
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Size.Width = 264.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'The events appear here'
+        TabOrder = 2
+      end
+    end
+    object ExamplesLabel: TLabel
+      Align = Top
+      StyledSettings = [Family, FontColor]
+      Margins.Top = 28.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      Text = 'In the page: close them, the content below moves up'
+      TabOrder = 2
+    end
+    object InformationAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 172.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Closable = True
+      Title = 'Payment received'
+      Text = 'Invoice 2026-0412 is now marked as paid.'
+      OnAction = ExampleAlertAction
+    end
+    object WarningAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      ActionText = 'Archive'
+      Closable = True
+      Kind = akWarning
+      Title = 'Storage almost full'
+      Text = '92% of the space is used. Old attachments can be archived.'
+      OnAction = ExampleAlertAction
+    end
+    object DangerAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 316.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      ActionText = 'Retry'
+      Closable = True
+      Kind = akDanger
+      Title = 'The connection was lost'
+      Text = 'The changes are kept on this computer and sent when the server answers.'
+      OnAction = ExampleAlertAction
+    end
+    object SuccessAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 388.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Closable = True
+      Kind = akSuccess
+      Text = 'Only a message, without a title.'
+      OnAction = ExampleAlertAction
+    end
+    object FilledInformationAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 460.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      ActionText = 'Leave'
+      Closable = True
+      Text = 'Demo mode: nothing is saved.'
+      Variant = avFilled
+      OnAction = ExampleAlertAction
+    end
+    object FilledDangerAlert: TS4YAlert
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 532.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      Closable = True
+      Kind = akDanger
+      Text = 'The license expires in 3 days.'
+      Variant = avFilled
+      OnAction = ExampleAlertAction
+    end
+    object RestoreButton: TButton
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 332.000000000000000000
+      Position.Y = 608.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Show the examples again'
+      OnClick = RestoreButtonClick
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Size.Width = 320.000000000000000000
+    Size.Height = 760.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object KindLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Kind'
+      TabOrder = 0
+    end
+    object KindComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Information'
+        'Success'
+        'Warning'
+        'Danger')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = KindComboBoxChange
+    end
+    object VariantLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 68.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Variant'
+      TabOrder = 2
+    end
+    object VariantComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Tonal'
+        'Filled')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = VariantComboBoxChange
+    end
+    object TitleLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Title (empty: only the message)'
+      TabOrder = 4
+    end
+    object TitleEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'New version available'
+      OnChangeTracking = TitleEditChangeTracking
+    end
+    object TextLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Message'
+      TabOrder = 6
+    end
+    object TextEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 200.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Version 2.4 adds the export to PDF. Restart the application to update.'
+      OnChangeTracking = TextEditChangeTracking
+    end
+    object ActionTextLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 236.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Action (empty: no action button)'
+      TabOrder = 8
+    end
+    object ActionTextEdit: TEdit
+      Align = Top
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 256.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Text = 'Restart'
+      OnChangeTracking = ActionTextEditChangeTracking
+    end
+    object ActionPositionLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 292.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Position of the action'
+      TabOrder = 10
+    end
+    object ActionPositionComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Auto (below when narrow)'
+        'At the right'
+        'Below')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      OnChange = ActionPositionComboBoxChange
+    end
+    object WidthLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 348.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Width of the alert (0: all the width)'
+      TabOrder = 12
+    end
+    object WidthSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      TabOrder = 13
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Min = 0.000000000000000000
+      Max = 2000.000000000000000000
+      Value = 0.000000000000000000
+      Increment = 20.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 368.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = WidthSpinBoxChange
+    end
+    object AnimationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 404.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Closing animation, milliseconds'
+      TabOrder = 14
+    end
+    object AnimationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      TabOrder = 15
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Min = 0.000000000000000000
+      Max = 2000.000000000000000000
+      Value = 200.000000000000000000
+      Increment = 50.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 424.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = AnimationSpinBoxChange
+    end
+    object ClosableCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 464.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 16
+      Text = 'Close button'
+      OnChange = ClosableCheckBoxChange
+    end
+    object ShowIconCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 492.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      Text = 'Icon'
+      OnChange = ShowIconCheckBoxChange
+    end
+    object KeepOpenCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 520.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 18
+      Text = 'Keep it open (OnClose refuses)'
+      OnChange = KeepOpenCheckBoxChange
+    end
+  end
+end

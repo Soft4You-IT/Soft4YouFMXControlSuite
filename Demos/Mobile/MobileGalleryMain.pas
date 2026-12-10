@@ -40,6 +40,7 @@ uses
   Soft4You.FMX.Controls.Rating,
   Soft4You.FMX.Controls.Popover,
   Soft4You.FMX.Controls.Popover.Types,
+  Soft4You.FMX.Controls.Alert,
   MobileGalleryPopoverFrame,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
@@ -250,6 +251,17 @@ type
     PopoverStatusLabel: TLabel;
     PopoverTouchPanel: TRectangle;
     PopoverTouchLabel: TLabel;
+    AlertTab: TTabItem;
+    AlertScrollBox: TVertScrollBox;
+    AlertTitleLabel: TLabel;
+    AlertHintLabel: TLabel;
+    UpdateAlert: TS4YAlert;
+    OfflineAlert: TS4YAlert;
+    ConnectionAlert: TS4YAlert;
+    PaymentAlert: TS4YAlert;
+    DemoModeAlert: TS4YAlert;
+    AlertStatusLabel: TLabel;
+    AlertRestoreButton: TButton;
     OptionsPopover: TS4YPopover;
     InfoPopover: TS4YPopover;
     GallerySkeleton: TS4YSkeleton;
@@ -346,6 +358,9 @@ type
     procedure SavingSnackbarButtonClick(Sender: TObject);
     procedure SuccessSnackbarButtonClick(Sender: TObject);
     procedure CloseToastButtonClick(Sender: TObject);
+    procedure AlertRestoreButtonClick(Sender: TObject);
+    procedure GalleryAlertAction(Sender: TObject);
+    procedure GalleryAlertClose(Sender: TObject; var CanClose: Boolean);
     procedure GalleryRatingChange(Sender: TObject);
     procedure PopoverClosed(Sender: TObject; const AReason: TS4YPopoverCloseReason);
     procedure PopoverInfoButtonClick(Sender: TObject);
@@ -790,6 +805,38 @@ procedure TMobileGalleryForm.PopoverTouchPanelMouseDown(Sender: TObject; Button:
 begin
   // The point of the touch, in the coordinates of the form
   OptionsPopover.OpenAt(Self, PopoverTouchPanel.LocalToAbsolute(TPointF.Create(X, Y)));
+end;
+
+procedure TMobileGalleryForm.AlertRestoreButtonClick(Sender: TObject);
+begin
+  // A closed alert is only invisible: it comes back in its place, with its height
+  UpdateAlert.Visible := True;
+  OfflineAlert.Visible := True;
+  ConnectionAlert.Visible := True;
+  PaymentAlert.Visible := True;
+  DemoModeAlert.Visible := True;
+  AlertStatusLabel.Text := 'Status: the alerts are shown again';
+end;
+
+procedure TMobileGalleryForm.GalleryAlertAction(Sender: TObject);
+begin
+  AlertStatusLabel.Text := 'Status: ' + TS4YAlert(Sender).ActionText + ' pressed';
+end;
+
+procedure TMobileGalleryForm.GalleryAlertClose(Sender: TObject; var CanClose: Boolean);
+var
+  LAlert: TS4YAlert;
+begin
+  LAlert := TS4YAlert(Sender);
+
+  if LAlert.Title <> '' then
+  begin
+    AlertStatusLabel.Text := 'Status: "' + LAlert.Title + '" closed';
+  end
+  else
+  begin
+    AlertStatusLabel.Text := 'Status: "' + LAlert.Text + '" closed';
+  end;
 end;
 
 procedure TMobileGalleryForm.GalleryRatingChange(Sender: TObject);

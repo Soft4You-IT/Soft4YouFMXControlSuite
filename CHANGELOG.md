@@ -2,6 +2,12 @@
 
 The changes of each release of the Soft4You FMX Control Suite, the newest first. The version numbers are explained in the section "Versioning" of the [README](README.md); each release has the sections that apply among **Added**, **Changed**, **Fixed** and **Breaking changes** (changes that can stop existing projects from compiling or forms from loading).
 
+## Unreleased
+
+### Added
+
+- `TS4YAlert`: an alert, a message inside the page with a kind (information, success, warning, danger) that gives it an icon, drawn as a path, and a color, a title in bold, a message that wraps on more lines, an optional action button (`ActionText`, `OnAction`) and an optional close button (`Closable`). It stays until the user or the code closes it. Unlike the toast and the snackbar it is a control of the form: with `Align` Top it moves the content below, its height follows the text (`AutoHeight`), and `Close` or the close button fire `OnClose`, which can keep it, then the height goes to zero with an animation (`AnimationDuration`) and the alert becomes invisible; setting `Visible` to True shows it again. Two variants: tonal, a light tint of the color of the kind with a border, and filled, the background in that color with white text. The action is at the right of the text, or below it when the alert is narrow (`ActionPosition`). The look comes from a style `S4YAlertStyle` for each platform, whose colors and icons can be changed in the style.
+
 ## 1.2.0 - 2026-11-30
 
 ### Added

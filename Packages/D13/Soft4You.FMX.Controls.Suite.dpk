@@ -113,6 +113,8 @@ contains
   Soft4You.FMX.Controls.Popover.Strings in '..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.Strings.pas',
   Soft4You.FMX.Controls.Popover.View in '..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.View.pas',
   Soft4You.FMX.Controls.Popover in '..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.pas',
+  Soft4You.FMX.Controls.Alert.Types in '..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Types.pas',
+  Soft4You.FMX.Controls.Alert in '..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.pas',
   Soft4You.FMX.Controls.Tag.Types in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas',
   Soft4You.FMX.Controls.Tag in '..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas',
   Soft4You.FMX.Controls.Chip in '..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas',
