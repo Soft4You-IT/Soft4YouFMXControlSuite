@@ -1013,6 +1013,48 @@ object MobileGalleryForm: TMobileGalleryForm
                 Caption = 'Delivered'
               end>
           end
+          object TapStepsLabel: TLabel
+            Align = Top
+            Margins.Top = 16
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Tap a step, also a little outside its marker:'
+          end
+          object TapStepsBar: TS4YStepProgressBar
+            Align = Top
+            Interactions = [stiClickMarker, stiClickLabel, stiHandCursor, stiHover]
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 90
+            Size.PlatformDefault = False
+            TabOrder = 2
+            OnStepChanged = TapStepsBarStepChanged
+            StepItems = <
+              item
+                Caption = 'Cart'
+              end
+              item
+                Caption = 'Address'
+              end
+              item
+                Caption = 'Shipping'
+              end
+              item
+                Caption = 'Payment'
+              end
+              item
+                Caption = 'Review'
+              end>
+          end
+          object TapStepsStatusLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Step: Cart'
+          end
         end
       end
       object GaugesTab: TTabItem
