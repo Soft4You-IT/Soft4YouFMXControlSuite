@@ -2305,6 +2305,184 @@ object MobileGalleryForm: TMobileGalleryForm
           end
         end
       end
+      object SegmentedTab: TTabItem
+        IsSelected = False
+        Text = 'Segmented'
+        object SegmentedScrollBox: TVertScrollBox
+          Align = Client
+          Padding.Left = 16
+          Padding.Top = 8
+          Padding.Right = 16
+          Padding.Bottom = 16
+          Size.Width = 400
+          Size.Height = 684
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object SegmentedTitleLabel: TLabel
+            Align = Top
+            StyledSettings = [Family, FontColor]
+            Size.Width = 368
+            Size.Height = 28
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'TS4YSegmentedButton'
+          end
+          object SegmentedHintLabel: TLabel
+            Align = Top
+            Margins.Top = 8
+            Margins.Bottom = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Tap an item to choose it. In the last example several items can be on at the same time.'
+          end
+          object PeriodLabel: TLabel
+            Align = Top
+            Margins.Bottom = 4
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Period: tonal, all the width'
+          end
+          object PeriodSegmented: TS4YSegmentedButton
+            Align = Top
+            Margins.Bottom = 16
+            Size.Width = 368
+            Size.Height = 36
+            Size.PlatformDefault = False
+            Items = <
+              item
+                Text = 'Day'
+              end
+              item
+                Selected = True
+                Text = 'Week'
+              end
+              item
+                Text = 'Month'
+              end
+              item
+                Text = 'Year'
+              end>
+            OnChange = GallerySegmentedChange
+          end
+          object MapTypeLabel: TLabel
+            Align = Top
+            Margins.Bottom = 4
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Map type: outlined'
+          end
+          object MapTypeSegmented: TS4YSegmentedButton
+            Align = Top
+            Margins.Bottom = 16
+            Size.Width = 368
+            Size.Height = 36
+            Size.PlatformDefault = False
+            Variant = sbvOutlined
+            Items = <
+              item
+                Selected = True
+                Text = 'Map'
+              end
+              item
+                Text = 'Satellite'
+              end
+              item
+                Text = 'Hybrid'
+              end>
+            OnChange = GallerySegmentedChange
+          end
+          object InboxLabel: TLabel
+            Align = Top
+            Margins.Bottom = 4
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Inbox: counts, a disabled item, widths from the text'
+          end
+          object InboxRow: TLayout
+            Align = Top
+            Margins.Bottom = 16
+            Size.Width = 368
+            Size.Height = 36
+            Size.PlatformDefault = False
+            object InboxSegmented: TS4YSegmentedButton
+              Size.Width = 320
+              Size.Height = 36
+              Size.PlatformDefault = False
+              SegmentWidth = sbwContent
+              Items = <
+                item
+                  Selected = True
+                  Text = 'All'
+                end
+                item
+                  Badge = '12'
+                  Text = 'Unread'
+                end
+                item
+                  Badge = '3'
+                  Text = 'Flagged'
+                end
+                item
+                  Enabled = False
+                  Text = 'Archived'
+                end>
+              OnChange = GallerySegmentedChange
+            end
+          end
+          object NotifyLabel: TLabel
+            Align = Top
+            Margins.Bottom = 4
+            Size.Width = 368
+            Size.Height = 20
+            Size.PlatformDefault = False
+            Text = 'Notify by: several items'
+          end
+          object NotifySegmented: TS4YSegmentedButton
+            Align = Top
+            Margins.Bottom = 16
+            Size.Width = 368
+            Size.Height = 36
+            Size.PlatformDefault = False
+            SelectionMode = sbmMultiple
+            Items = <
+              item
+                Selected = True
+                Text = 'Email'
+              end
+              item
+                Text = 'SMS'
+              end
+              item
+                Selected = True
+                Text = 'Push'
+              end>
+            OnChange = GallerySegmentedChange
+          end
+          object SegmentedStatusLabel: TLabel
+            Align = Top
+            Size.Width = 368
+            Size.Height = 40
+            Size.PlatformDefault = False
+            TextSettings.WordWrap = True
+            Text = 'Status: nothing changed yet'
+          end
+          object SegmentedNoChoiceButton: TButton
+            Align = Top
+            Margins.Top = 8
+            Size.Width = 368
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Text = 'No choice for the period'
+            OnClick = SegmentedNoChoiceButtonClick
+          end
+        end
+      end
     end
   end
   object OptionsPopover: TS4YPopover

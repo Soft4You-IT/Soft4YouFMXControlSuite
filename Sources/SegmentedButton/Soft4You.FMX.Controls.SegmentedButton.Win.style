@@ -1,0 +1,147 @@
+object TLayout
+  StyleName = 'S4YSegmentedButtonStyle'
+  Align = Contents
+  HitTest = False
+  Size.Width = 240.000000000000000000
+  Size.Height = 32.000000000000000000
+  Size.PlatformDefault = False
+  object TRectangle
+    StyleName = 'track'
+    HitTest = False
+    Size.Width = 240.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFF0F0F0
+    Stroke.Kind = None
+    XRadius = 4.000000000000000000
+    YRadius = 4.000000000000000000
+  end
+  object TRectangle
+    StyleName = 'thumb'
+    HitTest = False
+    Margins.Left = 2.000000000000000000
+    Margins.Top = 2.000000000000000000
+    Margins.Right = 2.000000000000000000
+    Margins.Bottom = 2.000000000000000000
+    Size.Width = 80.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFFFFFFF
+    Stroke.Color = xFFD1D1D1
+  end
+  object TRectangle
+    StyleName = 'border'
+    HitTest = False
+    Size.Width = 240.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Kind = None
+    Stroke.Color = xFFD1D1D1
+  end
+  object TText
+    StyleName = 'text'
+    HitTest = False
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Size.Width = 80.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TextSettings.Font.Size = 14.000000000000000000
+    TextSettings.FontColor = xFF424242
+  end
+  object TRectangle
+    StyleName = 'icon'
+    HitTest = False
+    Size.Width = 16.000000000000000000
+    Size.Height = 16.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Kind = None
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'focus'
+    HitTest = False
+    Size.Width = 240.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Kind = None
+    Stroke.Color = xFF0F6CBD
+    Stroke.Thickness = 2.000000000000000000
+  end
+  object TRectangle
+    StyleName = 'accentcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFF0F6CBD
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'accenttextcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFFFFFFF
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'selectedtextcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFF242424
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'tintcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFCFE4FA
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'tinttextcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFF0F548C
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'hovercolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = x0F000000
+    Stroke.Kind = None
+  end
+  object TRectangle
+    StyleName = 'disabledtextcolor'
+    HitTest = False
+    Size.Width = 1.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    Fill.Color = xFFBDBDBD
+    Stroke.Kind = None
+  end
+end

@@ -275,6 +275,8 @@
         <DCCReference Include="..\..\Sources\Popover\Soft4You.FMX.Controls.Popover.pas"/>
         <DCCReference Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.Types.pas"/>
         <DCCReference Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.pas"/>
+        <DCCReference Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.Types.pas"/>
+        <DCCReference Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Types.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.pas"/>
         <DCCReference Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Chip.pas"/>
@@ -521,6 +523,18 @@
         </RcCompile>
         <RcCompile Include="..\..\Sources\Alert\Soft4You.FMX.Controls.Alert.iOS.rc">
             <Form>Soft4You.FMX.Controls.Alert.iOS.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.Mac.rc">
+            <Form>Soft4You.FMX.Controls.SegmentedButton.Mac.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.Win.rc">
+            <Form>Soft4You.FMX.Controls.SegmentedButton.Win.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.Android.rc">
+            <Form>Soft4You.FMX.Controls.SegmentedButton.Android.res</Form>
+        </RcCompile>
+        <RcCompile Include="..\..\Sources\SegmentedButton\Soft4You.FMX.Controls.SegmentedButton.iOS.rc">
+            <Form>Soft4You.FMX.Controls.SegmentedButton.iOS.res</Form>
         </RcCompile>
         <RcCompile Include="..\..\Sources\Tag\Soft4You.FMX.Controls.Tag.Mac.rc">
             <Form>Soft4You.FMX.Controls.Tag.Mac.res</Form>

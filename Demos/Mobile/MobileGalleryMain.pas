@@ -41,6 +41,8 @@ uses
   Soft4You.FMX.Controls.Popover,
   Soft4You.FMX.Controls.Popover.Types,
   Soft4You.FMX.Controls.Alert,
+  Soft4You.FMX.Controls.SegmentedButton.Types,
+  Soft4You.FMX.Controls.SegmentedButton,
   MobileGalleryPopoverFrame,
   Soft4You.FMX.Controls.Layouts,
   Soft4You.FMX.Controls.Tag,
@@ -262,6 +264,21 @@ type
     DemoModeAlert: TS4YAlert;
     AlertStatusLabel: TLabel;
     AlertRestoreButton: TButton;
+    SegmentedTab: TTabItem;
+    SegmentedScrollBox: TVertScrollBox;
+    SegmentedTitleLabel: TLabel;
+    SegmentedHintLabel: TLabel;
+    PeriodLabel: TLabel;
+    PeriodSegmented: TS4YSegmentedButton;
+    MapTypeLabel: TLabel;
+    MapTypeSegmented: TS4YSegmentedButton;
+    InboxLabel: TLabel;
+    InboxRow: TLayout;
+    InboxSegmented: TS4YSegmentedButton;
+    NotifyLabel: TLabel;
+    NotifySegmented: TS4YSegmentedButton;
+    SegmentedStatusLabel: TLabel;
+    SegmentedNoChoiceButton: TButton;
     OptionsPopover: TS4YPopover;
     InfoPopover: TS4YPopover;
     GallerySkeleton: TS4YSkeleton;
@@ -361,6 +378,8 @@ type
     procedure AlertRestoreButtonClick(Sender: TObject);
     procedure GalleryAlertAction(Sender: TObject);
     procedure GalleryAlertClose(Sender: TObject; var CanClose: Boolean);
+    procedure GallerySegmentedChange(Sender: TObject);
+    procedure SegmentedNoChoiceButtonClick(Sender: TObject);
     procedure GalleryRatingChange(Sender: TObject);
     procedure PopoverClosed(Sender: TObject; const AReason: TS4YPopoverCloseReason);
     procedure PopoverInfoButtonClick(Sender: TObject);
@@ -837,6 +856,60 @@ begin
   begin
     AlertStatusLabel.Text := 'Status: "' + LAlert.Text + '" closed';
   end;
+end;
+
+procedure TMobileGalleryForm.GallerySegmentedChange(Sender: TObject);
+var
+  LSegmented: TS4YSegmentedButton;
+  LChoice: string;
+  LTitle: string;
+begin
+  LSegmented := TS4YSegmentedButton(Sender);
+
+  if LSegmented = PeriodSegmented then
+  begin
+    LTitle := 'Period';
+  end
+  else if LSegmented = MapTypeSegmented then
+  begin
+    LTitle := 'Map type';
+  end
+  else if LSegmented = InboxSegmented then
+  begin
+    LTitle := 'Inbox';
+  end
+  else
+  begin
+    LTitle := 'Notify by';
+  end;
+
+  LChoice := '';
+
+  for var I := 0 to LSegmented.Items.Count - 1 do
+  begin
+    if LSegmented.Selected[I] then
+    begin
+      if LChoice <> '' then
+      begin
+        LChoice := LChoice + ', ';
+      end;
+
+      LChoice := LChoice + LSegmented.Items[I].Text;
+    end;
+  end;
+
+  if LChoice = '' then
+  begin
+    LChoice := 'no choice';
+  end;
+
+  SegmentedStatusLabel.Text := 'Status: ' + LTitle + ': ' + LChoice;
+end;
+
+procedure TMobileGalleryForm.SegmentedNoChoiceButtonClick(Sender: TObject);
+begin
+  // Only the code can leave a single choice without an item: a tap always chooses one
+  PeriodSegmented.ItemIndex := -1;
 end;
 
 procedure TMobileGalleryForm.GalleryRatingChange(Sender: TObject);
