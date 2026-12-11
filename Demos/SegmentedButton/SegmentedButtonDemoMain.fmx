@@ -1,0 +1,489 @@
+object SegmentedButtonDemoForm: TSegmentedButtonDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TS4YSegmentedButton demo'
+  ClientHeight = 640
+  ClientWidth = 900
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object DemoLayout: TLayout
+    Align = Client
+    Padding.Left = 24.000000000000000000
+    Padding.Top = 24.000000000000000000
+    Padding.Right = 24.000000000000000000
+    Padding.Bottom = 24.000000000000000000
+    Size.Width = 580.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object PlaygroundLabel: TLabel
+      Align = Top
+      StyledSettings = [Family, FontColor]
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      Text = 'Try it: change it with the settings at the left'
+      TabOrder = 0
+    end
+    object PlaygroundRow: TLayout
+      Align = Top
+      Position.Y = 28.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object DemoSegmented: TS4YSegmentedButton
+        Size.Width = 240.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Images = IconImageList
+        Items = <
+          item
+            Selected = True
+            Text = 'Day'
+          end
+          item
+            Text = 'Week'
+          end
+          item
+            Text = 'Month'
+          end
+          item
+            Text = 'Year'
+          end>
+        TabOrder = 0
+        OnChange = DemoSegmentedChange
+      end
+    end
+    object CommandsLayout: TLayout
+      Align = Top
+      Margins.Top = 4.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object NoChoiceButton: TButton
+        Align = Left
+        Size.Width = 160.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'No choice (ItemIndex -1)'
+        OnClick = NoChoiceButtonClick
+      end
+      object EventLabel: TLabel
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Size.Width = 356.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'The events of the control above appear here'
+        TabOrder = 1
+      end
+    end
+    object ExamplesLabel: TLabel
+      Align = Top
+      StyledSettings = [Family, FontColor]
+      Margins.Top = 28.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 112.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      Text = 'Examples'
+      TabOrder = 3
+    end
+    object ViewLabel: TLabel
+      Align = Top
+      Margins.Bottom = 4.000000000000000000
+      Position.Y = 140.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Outlined, with icons'
+      TabOrder = 4
+    end
+    object ViewSegmented: TS4YSegmentedButton
+      Align = Top
+      Margins.Right = 232.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.Y = 164.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Images = IconImageList
+      Variant = sbvOutlined
+      Items = <
+        item
+          Hint = 'Show the items as a list'
+          ImageIndex = 0
+          Selected = True
+          Text = 'List'
+        end
+        item
+          Hint = 'Show the items as a grid'
+          ImageIndex = 1
+          Text = 'Grid'
+        end
+        item
+          Hint = 'Show the items on a map'
+          ImageIndex = 2
+          Text = 'Map'
+        end>
+      TabOrder = 5
+      ShowHint = True
+      OnChange = ExampleSegmentedChange
+    end
+    object FormatLabel: TLabel
+      Align = Top
+      Margins.Bottom = 4.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Multiple choice'
+      TabOrder = 6
+    end
+    object FormatSegmented: TS4YSegmentedButton
+      Align = Top
+      Margins.Right = 132.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.Y = 236.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      SelectionMode = sbmMultiple
+      Items = <
+        item
+          Selected = True
+          Text = 'Bold'
+        end
+        item
+          Text = 'Italic'
+        end
+        item
+          Selected = True
+          Text = 'Underline'
+        end
+        item
+          Text = 'Strike'
+        end>
+      TabOrder = 7
+      OnChange = ExampleSegmentedChange
+    end
+    object FilterLabel: TLabel
+      Align = Top
+      Margins.Bottom = 4.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'All the width, with counts (Badge)'
+      TabOrder = 8
+    end
+    object FilterSegmented: TS4YSegmentedButton
+      Align = Top
+      Margins.Bottom = 16.000000000000000000
+      Position.Y = 308.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Items = <
+        item
+          Badge = '24'
+          Text = 'All'
+        end
+        item
+          Badge = '9'
+          Selected = True
+          Text = 'Open'
+        end
+        item
+          Badge = '15'
+          Text = 'Done'
+        end>
+      TabOrder = 9
+      Hint = 'Filter the tasks by state'
+      ShowHint = True
+      OnChange = ExampleSegmentedChange
+    end
+    object AudienceLabel: TLabel
+      Align = Top
+      Margins.Bottom = 4.000000000000000000
+      Position.Y = 356.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'A disabled item, each segment as wide as its text'
+      TabOrder = 10
+    end
+    object AudienceRow: TLayout
+      Align = Top
+      Position.Y = 380.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      object AudienceSegmented: TS4YSegmentedButton
+        Size.Width = 240.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        SegmentWidth = sbwContent
+        Variant = sbvOutlined
+        Items = <
+          item
+            Selected = True
+            Text = 'Me'
+          end
+          item
+            Enabled = False
+            Text = 'Team'
+          end
+          item
+            Text = 'Everyone in the company'
+          end>
+        TabOrder = 0
+        OnChange = ExampleSegmentedChange
+      end
+    end
+    object ExamplesEventLabel: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Position.Y = 428.000000000000000000
+      Size.Width = 532.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'The events of the examples appear here'
+      TabOrder = 12
+    end
+  end
+  object SettingsPanel: TPanel
+    Align = Left
+    Size.Width = 320.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object SelectionModeLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Selection mode'
+      TabOrder = 0
+    end
+    object SelectionModeComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Single (ItemIndex)'
+        'Multiple (Selected[])')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = SelectionModeComboBoxChange
+    end
+    object VariantLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 68.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Variant'
+      TabOrder = 2
+    end
+    object VariantComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Tonal'
+        'Outlined')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = VariantComboBoxChange
+    end
+    object SegmentWidthLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Width of the segments'
+      TabOrder = 4
+    end
+    object SegmentWidthComboBox: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Equal'
+        'By content')
+      ItemIndex = 0
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = SegmentWidthComboBoxChange
+    end
+    object AnimationLabel: TLabel
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Sliding of the thumb, milliseconds'
+      TabOrder = 6
+    end
+    object AnimationSpinBox: TSpinBox
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Top
+      TabOrder = 7
+      Cursor = crIBeam
+      DecimalDigits = 0
+      Min = 0.000000000000000000
+      Max = 2000.000000000000000000
+      Value = 200.000000000000000000
+      Increment = 50.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 200.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      OnChange = AnimationSpinBoxChange
+    end
+    object AutoSizeCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 240.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'AutoSize'
+      OnChange = AutoSizeCheckBoxChange
+    end
+    object FullWidthCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 268.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Text = 'All the width (Align Top, as on a phone)'
+      OnChange = FullWidthCheckBoxChange
+    end
+    object IconsCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 296.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Icons (Images and ImageIndex)'
+      OnChange = IconsCheckBoxChange
+    end
+    object BadgesCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 324.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Text = 'Counts (Badge)'
+      OnChange = BadgesCheckBoxChange
+    end
+    object DisabledItemCheckBox: TCheckBox
+      Align = Top
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 352.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      Text = 'Second item disabled'
+      OnChange = DisabledItemCheckBoxChange
+    end
+    object EnabledCheckBox: TCheckBox
+      Align = Top
+      IsChecked = True
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 380.000000000000000000
+      Size.Width = 296.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 13
+      Text = 'Enabled'
+      OnChange = EnabledCheckBoxChange
+    end
+  end
+  object IconImageList: TImageList
+    Source = <>
+    Destination = <>
+    Left = 40
+    Top = 600
+  end
+end
