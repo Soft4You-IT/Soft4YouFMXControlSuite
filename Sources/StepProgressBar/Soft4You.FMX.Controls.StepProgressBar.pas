@@ -424,6 +424,7 @@ type
     function CalculateMarkerCenter(const AStepIndex, AStepCount: Integer): TPointF;
     function CalculateMarkerRect(const AStepIndex, AStepCount: Integer): TRectF;
     function CalculateStepCenter(const AStepIndex, AStepCount: Integer): Single;
+    function CalculateTouchRect(const AStepIndex, AStepCount: Integer): TRectF;
     procedure CalculateTrack(out ATrackStart, ATrackEnd, AMarkerCenter, ALineCenter: Single);
     function ChangeStep(const ANewStep: Integer): Boolean;
     function ClampStep(const AStep: Integer): Integer;
@@ -439,7 +440,7 @@ type
     procedure DrawPart(const APart: TControl; const ARect: TRectF);
     procedure EnsureParts;
     procedure DrawStepLabel(const AStepIndex, AStepCount: Integer);
-    function FindStepAt(const APoint: TPointF): Integer;
+    function FindStepAt(const APoint: TPointF; Touch: Boolean): Integer;
     procedure FreeParts;
     procedure GetFramesAcrossLine(out ABefore, AAfter: Single);
     function GetContentRect: TRectF;
@@ -527,7 +528,7 @@ type
     procedure Loaded; override;
     /// <summary>Makes the clicked step the current one when Interactions has stiClickMarker or stiClickLabel.</summary>
     procedure MouseClick(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
-    /// <summary>Shows the hand over the steps that a click can select when Interactions has stiHandCursor.</summary>
+    /// <summary>Shows the hand and the halo over the steps that a click can select, as Interactions asks; not for the finger.</summary>
     procedure MouseMove(Shift: TShiftState; X, Y: Single); override;
     /// <summary>Forgets Images when the image list is destroyed.</summary>
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
@@ -721,6 +722,8 @@ const
   // when the style has no part to read it from.
   C_DEFAULT_FOCUS_FRAME_SPACING = 3;
   C_DEFAULT_HOVER_FRAME_SPACING = 6;
+  // Smallest width and height of the area of a marker that a finger can touch, in pixels.
+  C_TOUCH_TARGET_SIZE = 44;
   // Space between the border of a marker and its image, as a fraction of the width and the height of the marker.
   C_MARKER_IMAGE_MARGIN = 0.2;
   // Largest change of StepProgress, in percent, drawn at once: a larger one is animated.
@@ -1685,6 +1688,35 @@ begin
     Result := LContentRect.Top + (AStepIndex + 0.5) * LContentRect.Height / AStepCount;
 end;
 
+function TS4YStepProgressBar.CalculateTouchRect(const AStepIndex, AStepCount: Integer): TRectF;
+var
+  LCellSize: Single;
+  LCenter: TPointF;
+  LContentRect: TRectF;
+  LHalfHeight: Single;
+  LHalfWidth: Single;
+begin
+  // The marker grows to the size of a finger, but not past its cell along the line: near steps keep apart.
+  Result := CalculateMarkerRect(AStepIndex, AStepCount);
+  LCenter := Result.CenterPoint;
+  LHalfWidth := Max(Result.Width, C_TOUCH_TARGET_SIZE) / 2;
+  LHalfHeight := Max(Result.Height, C_TOUCH_TARGET_SIZE) / 2;
+  LContentRect := GetContentRect;
+
+  if FOrientation = TOrientation.Horizontal then
+  begin
+    LCellSize := LContentRect.Width / AStepCount;
+    LHalfWidth := Max(Min(LHalfWidth, LCellSize / 2), Result.Width / 2);
+  end
+  else
+  begin
+    LCellSize := LContentRect.Height / AStepCount;
+    LHalfHeight := Max(Min(LHalfHeight, LCellSize / 2), Result.Height / 2);
+  end;
+
+  Result := TRectF.Create(LCenter.X - LHalfWidth, LCenter.Y - LHalfHeight, LCenter.X + LHalfWidth, LCenter.Y + LHalfHeight);
+end;
+
 procedure TS4YStepProgressBar.CalculateTrack(out ATrackStart, ATrackEnd, AMarkerCenter, ALineCenter: Single);
 var
   LContentRect: TRectF;
@@ -2219,9 +2251,10 @@ begin
   end;
 end;
 
-function TS4YStepProgressBar.FindStepAt(const APoint: TPointF): Integer;
+function TS4YStepProgressBar.FindStepAt(const APoint: TPointF; Touch: Boolean): Integer;
 var
   LIndex: Integer;
+  LMarkerRect: TRectF;
   LStepCount: Integer;
 begin
   Result := -1;
@@ -2231,7 +2264,16 @@ begin
   // Only the parts that a click can select: the markers, the labels or both.
   while (Result < 0) and (LIndex < LStepCount) do
   begin
-    if ((stiClickMarker in FInteractions) and CalculateMarkerRect(LIndex, LStepCount).Contains(APoint)) or
+    if Touch then
+    begin
+      LMarkerRect := CalculateTouchRect(LIndex, LStepCount);
+    end
+    else
+    begin
+      LMarkerRect := CalculateMarkerRect(LIndex, LStepCount);
+    end;
+
+    if ((stiClickMarker in FInteractions) and LMarkerRect.Contains(APoint)) or
       ((stiClickLabel in FInteractions) and (FLabelPosition <> slpNone) and
       CalculateLabelRect(LIndex, LStepCount).Contains(APoint)) then
       Result := LIndex;
@@ -2586,7 +2628,7 @@ begin
   if Button <> TMouseButton.mbLeft then
     Exit;
 
-  LStepIndex := FindStepAt(TPointF.Create(X, Y));
+  LStepIndex := FindStepAt(TPointF.Create(X, Y), ssTouch in Shift);
 
   if LStepIndex >= 0 then
     ChangeStep(LStepIndex);
@@ -2596,9 +2638,13 @@ procedure TS4YStepProgressBar.MouseMove(Shift: TShiftState; X, Y: Single);
 begin
   inherited;
 
-  FMousePosition := TPointF.Create(X, Y);
-  UpdateHandCursor(FMousePosition);
-  UpdateHoverStep(FMousePosition);
+  // The finger has no hover: the halo of the step under it would stay after the touch
+  if not (ssTouch in Shift) then
+  begin
+    FMousePosition := TPointF.Create(X, Y);
+    UpdateHandCursor(FMousePosition);
+    UpdateHoverStep(FMousePosition);
+  end;
 end;
 
 function TS4YStepProgressBar.NextStep: Boolean;
@@ -2949,7 +2995,7 @@ var
   LOverStep: Boolean;
 begin
   // A click on the current step changes nothing: it gets no hand.
-  LStepIndex := FindStepAt(APoint);
+  LStepIndex := FindStepAt(APoint, False);
   LOverStep := (stiHandCursor in FInteractions) and (LStepIndex >= 0) and (LStepIndex <> FCurrentStep);
 
   if LOverStep = FHandCursorShown then
@@ -2974,7 +3020,7 @@ begin
   LHoverStep := -1;
 
   if stiHover in FInteractions then
-    LHoverStep := FindStepAt(APoint);
+    LHoverStep := FindStepAt(APoint, False);
 
   if LHoverStep = FHoverStep then
     Exit;
