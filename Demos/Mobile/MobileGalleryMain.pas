@@ -193,6 +193,9 @@ type
     AnimationBar: TS4YStepProgressBar;
     VerticalStepsLabel: TLabel;
     TrackingBar: TS4YStepProgressBar;
+    TapStepsLabel: TLabel;
+    TapStepsBar: TS4YStepProgressBar;
+    TapStepsStatusLabel: TLabel;
     ToastTab: TTabItem;
     ToastScrollBox: TVertScrollBox;
     ToastTitleLabel: TLabel;
@@ -407,6 +410,7 @@ type
       var Kind: TS4YTagKind);
     procedure ShowToastButtonClick(Sender: TObject);
     procedure StepsTimerTimer(Sender: TObject);
+    procedure TapStepsBarStepChanged(Sender: TObject);
     procedure StickyToastButtonClick(Sender: TObject);
     procedure TableButtonClick(Sender: TObject);
     procedure TrackingTimerTimer(Sender: TObject);
@@ -1121,6 +1125,11 @@ begin
   // After the last step the progress starts again from the first one.
   if not AnimationBar.NextStep then
     AnimationBar.CurrentStep := 0;
+end;
+
+procedure TMobileGalleryForm.TapStepsBarStepChanged(Sender: TObject);
+begin
+  TapStepsStatusLabel.Text := 'Step: ' + TapStepsBar.Steps[TapStepsBar.CurrentStep].Caption;
 end;
 
 procedure TMobileGalleryForm.TableButtonClick(Sender: TObject);

@@ -120,6 +120,8 @@ WizardBar.Interactions := [stiClickMarker, stiClickLabel, stiHandCursor, stiKeyb
 
 Every change made by the user fires `OnStepChanging`, which can refuse it: a rule like "only back to a completed step" goes there.
 
+On Android and iOS the finger has no hover: the halo of `stiHover` and the hand of `stiHandCursor` are only for the mouse. A tap with `stiClickMarker` takes the marker in an area of at least 44 x 44 pixels around its center, the size of a finger, also when the marker is smaller; along the line the area stops at the middle between two steps, so that near steps do not overlap. The area of the labels does not change.
+
 ### Steps
 
 `Steps` (`TS4YStepList`) has always a first and a last step: a new control has three steps, *Start*, *Step* and *End*. The first and the last steps cannot be removed or moved, and no step can take their place; the list changes the steps between them:
@@ -310,3 +312,4 @@ Install the suite packages first.
 - The form file stores the steps as `StepItems`, after `CurrentStep`: the control checks the range of `CurrentStep` only when the form is loaded.
 - The `Stroke` of the marker settings starts with the thickness 1, the default of `TStrokeBrush`; the default style draws the borders with the thickness 2. Set `Stroke.Thickness` too when you replace the border of the style.
 - The images of `Images` are drawn when the control paints: after changing the image list, call `Repaint` to show the change.
+- On Windows FireMonkey does not tell the finger of a touch screen from the mouse: there the finger shows the halo and takes only the marker, as the mouse does.
